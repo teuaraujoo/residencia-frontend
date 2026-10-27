@@ -1,1 +1,81 @@
-/* Estilos específicos da tela de calendário. */
+/* Estilo geral da página */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f3f5fb;
+  color: #222;
+  margin: 20px;
+}
+
+/* Divide a tela em duas colunas */
+.container {
+  display: flex;
+  gap: 20px;
+}
+.esquerda { flex: 2; }
+.direita  { flex: 1; }
+
+/* Caixas brancas */
+.caixa {
+  background-color: white;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 20px;
+}
+
+/* Calendário: 7 colunas (uma para cada dia da semana) */
+#calendario {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+.titulo-semana {
+  text-align: center;
+  font-weight: bold;
+  font-size: 12px;
+  color: #777;
+}
+.dia {
+  height: 50px;
+  border: none;
+  border-radius: 8px;
+  background-color: #f3f5fb;
+  cursor: pointer;
+  font-size: 14px;
+}
+.dia:hover { background-color: #dbe6ff; }
+.dia.selecionado { background-color: #0b4fd6; color: white; }
+
+/* Pontinhos coloridos que indicam o tipo de evento */
+.ponto {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin: 0 1px;
+}
+
+/* Cores de cada tipo de evento */
+.prova    { background-color: #d12b2b; }
+.trabalho { background-color: #2563eb; }
+.aula     { background-color: #0e8a54; }
+
+/* Cartão de cada evento */
+.evento {
+  border-left: 5px solid gray;
+  background-color: #eef2fb;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+}
+.evento.prova    { border-color: #d12b2b; background-color: #eef2fb; }
+.evento.trabalho { border-color: #2563eb; background-color: #eef2fb; }
+.evento.aula     { border-color: #0e8a54; background-color: #eef2fb; }
+.evento small { color: #666; }
+
+/* Aviso azul */
+.aviso {
+  background-color: #0b4fd6;
+  color: white;
+  border-radius: 10px;
+  padding: 15px;
+}
