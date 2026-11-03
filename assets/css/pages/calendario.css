@@ -1,15 +1,8 @@
-/* Estilo geral da página */
-body {
-  font-family: Arial, sans-serif;
-  background-color: #f3f5fb;
-  color: #222;
-  margin: 20px;
-}
-
 /* Divide a tela em duas colunas */
 .container {
   display: flex;
   gap: 20px;
+  margin-top: 1.25rem;
 }
 .esquerda { flex: 2; }
 .direita  { flex: 1; }

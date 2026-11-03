@@ -1,716 +1,195 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Horários | Portal do Aluno</title>
 
-  <!-- Fontes e Ícones FontAwesome -->
+  <!-- Fontes e Ícones -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <!-- Estilo Único Unificado -->
+  <!-- Estilo CSS -->
   <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/pages/horarios.css">
 
-  <!-- Scripts do Projeto -->
+  <!-- Script JS -->
   <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/pages/horarios.js"></script>
 </head>
 <body>
-  <div class="app-container">
+
+  <!-- CONTAINER PRINCIPAL (Empurra o conteúdo para a direita do Menu Lateral) -->
+  <div class="main-container">
     
-    <!-- NAVBAR LATERAL ESQUERDA (SIDEBAR FIXA) -->
-    <aside class="sidebar">
-      <div>
-        <div class="sidebar-brand">
-          <i class="fa-solid fa-graduation-cap brand-icon"></i>
-          <div class="brand-info">
-            <span class="brand-title">Portal Aluno</span>
-            <span class="brand-subtitle">Graduação</span>
-          </div>
+    <main class="page-content">
+
+      <!-- CABEÇALHO DA PÁGINA -->
+      <header class="page-header">
+        <div>
+          <div class="tags-group">ROTINA <span class="bullet">•</span> GRADE CURRICULAR</div>
+          <h1>Horários</h1>
+          <p>Consulte os horários das aulas e acompanhe a sua rotina escolar.</p>
         </div>
-
-        <nav class="sidebar-menu">
-          <span class="menu-heading">MENU ACADÊMICO</span>
-          <ul>
-            <li class="active">
-              <a href="horarios.html"><i class="fa-regular fa-clock"></i> Horários</a>
-            </li>
-            <li>
-              <a href="frequencia.html"><i class="fa-solid fa-chart-simple"></i> Frequência</a>
-            </li>
-            <li>
-              <a href="notas.html"><i class="fa-regular fa-clipboard"></i> Notas</a>
-            </li>
-            <li>
-              <a href="atividades.html">
-                <i class="fa-regular fa-rectangle-list"></i> Atividades 
-                <span class="badge">4</span>
-              </a>
-            </li>
-            <li>
-              <a href="calendario.html"><i class="fa-regular fa-calendar-days"></i> Calendário</a>
-            </li>
-            <li>
-              <a href="documentos.html"><i class="fa-regular fa-folder-closed"></i> Documentos</a>
-            </li>
-          </ul>
-        </nav>
-      </div>
-
-      <div class="sidebar-footer">
-        <div class="support-card">
-          <div class="support-header">
-            <i class="fa-solid fa-headset"></i>
-            <strong>Secretaria Virtual</strong>
-          </div>
-          <p>Atendimento rápido para protocolos e suporte ao acadêmico.</p>
-          <button class="btn-support"><i class="fa-regular fa-file-lines"></i> Emitir Atestado</button>
-        </div>
-        <div class="system-version">
-          Ano Letivo 2026 • v2.4
-        </div>
-      </div>
-    </aside>
-
-    <!-- ÁREA DE CONTEÚDO PRINCIPAL -->
-    <div class="main-container">
-
-      <!-- BARRA SUPERIOR (TOPBAR) -->
-      <header class="topbar">
-        <div class="semester-pill">
-          <span class="status-indicator"></span>
-          Semestre 2026/2 — Engenharia de Software
-        </div>
-
-        <div class="topbar-actions">
-          <button class="btn-icon" aria-label="Ajuda"><i class="fa-regular fa-circle-question"></i></button>
-          <button class="btn-icon btn-notification" aria-label="Notificações">
-            <i class="fa-regular fa-bell"></i>
-            <span class="notification-badge">3</span>
-          </button>
-          <div class="user-profile">
-            <img src="https://avatar.iran.liara.run/public/boy?username=Lucas" alt="Lucas Albuquerque" class="avatar">
-            <div class="user-details">
-              <span class="user-name">Lucas Albuquerque <i class="fa-solid fa-chevron-down"></i></span>
-              <span class="user-id">Matrícula: 202301489</span>
-            </div>
+        <div class="academic-link-selector">
+          <span class="selector-label">VÍNCULO ACADÊMICO ATIVO</span>
+          <div class="selector-box">
+            <div class="avatar-initials">LA</div>
+            <select id="academic-link">
+              <option value="1">Lucas Albuquerque (Engenharia de Software)</option>
+            </select>
           </div>
         </div>
       </header>
 
-      <!-- CONTEÚDO DA PÁGINA DE HORÁRIOS -->
-      <main class="page-content">
-
-        <!-- BANNER DE STATUS DE SINCRONIZAÇÃO -->
-        <div class="status-bar">
-          <div class="status-bar-left">
-            <span class="dot green"></span>
-            <span>Ano Letivo 2026 • Segundo Semestre Letivo • Grade Oficial Publicada</span>
+      <!-- MÉTRICAS / DADOS DO ALUNO -->
+      <section class="student-info-grid">
+        <article class="info-card">
+          <div class="icon-box"><i class="fa-regular fa-user"></i></div>
+          <div class="info-meta">
+            <span class="info-label">ALUNO</span>
+            <span class="info-value">Lucas Albuquerque</span>
           </div>
-          <div class="status-bar-right">
-            <span><i class="fa-regular fa-clock"></i> Última sincronização: Hoje, 06:35</span>
-            <span class="status-approved"><i class="fa-solid fa-circle-check"></i> Horários Homologados</span>
+        </article>
+        <article class="info-card">
+          <div class="icon-box"><i class="fa-solid fa-users-rectangle"></i></div>
+          <div class="info-meta">
+            <span class="info-label">TURMA</span>
+            <span class="info-value">ES–4A</span>
+          </div>
+        </article>
+        <article class="info-card">
+          <div class="icon-box"><i class="fa-regular fa-sun"></i></div>
+          <div class="info-meta">
+            <span class="info-label">TURNO</span>
+            <span class="info-value">Matutino (07:00 – 11:30)</span>
+          </div>
+        </article>
+        <article class="info-card">
+          <div class="icon-box"><i class="fa-regular fa-calendar"></i></div>
+          <div class="info-meta">
+            <span class="info-label">ANO / SÉRIE</span>
+            <span class="info-value">4º Semestre / 2026.2</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- CARTÕES HERO (DESTAQUES) -->
+      <section class="hero-highlights">
+        <article class="hero-card next-class-card">
+          <header class="hero-card-header">
+            <span class="badge-pill light-blue"><i class="dot dot-blue" style="background-color: #60a5fa; display: inline-block; width: 6px; height: 6px; border-radius: 50%;"></i> Próxima aula em 25 min</span>
+            <span class="time-start"><i class="fa-regular fa-clock"></i> Inicia às 07:00</span>
+          </header>
+          <main class="hero-card-body">
+            <span class="sub-label">DISCIPLINA</span>
+            <h2>Matemática / Cálculo Numérico</h2>
+            <div class="class-details-grid">
+              <div class="detail-item">
+                <i class="fa-regular fa-clock"></i>
+                <div><span>Horário</span><strong>07:00 – 07:50</strong></div>
+              </div>
+              <div class="detail-item">
+                <i class="fa-regular fa-user"></i>
+                <div><span>Professor</span><strong>Prof. Carlos Silva</strong></div>
+              </div>
+              <div class="detail-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <div><span>Ambiente</span><strong>Sala 05 – Bloco B</strong></div>
+              </div>
+            </div>
+          </main>
+          <footer class="hero-card-footer">
+            <span class="biometric-info"><i class="fa-solid fa-fingerprint"></i> Biometria habilitada</span>
+          </footer>
+        </article>
+
+        <article class="hero-card notice-card">
+          <div class="notice-image-container">
+            <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=600&q=80" alt="Campus">
+            <span class="image-caption">Bloco B • Pavilhão 2</span>
+          </div>
+          <div class="notice-content">
+            <span class="notice-tag">AVISO ACADÊMICO</span>
+            <h3>Laboratório de Redes em Manutenção</h3>
+            <p>Aulas de Engenharia de Software remanejadas para a Sala 14 (Bloco C).</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- PAINEL DE CONTROLO / FILTROS -->
+      <section class="filters-and-legend">
+        <div class="filter-controls">
+          <div class="filter-group">
+            <span class="filter-label">Dia:</span>
+            <nav class="day-tabs" id="day-tabs">
+              <button class="tab-btn active" data-day="all">Todos</button>
+              <button class="tab-btn" data-day="segunda">Segunda</button>
+              <button class="tab-btn" data-day="terca">Terça</button>
+              <button class="tab-btn" data-day="quarta">Quarta</button>
+              <button class="tab-btn" data-day="quinta">Quinta</button>
+              <button class="tab-btn" data-day="sexta">Sexta</button>
+            </nav>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-discipline" class="filter-label">Disciplina:</label>
+            <select id="filter-discipline" class="filter-select">
+              <option value="all">Todas as Disciplinas</option>
+              <option value="engenharia">Engenharia de Software</option>
+              <option value="calculo">Cálculo Numérico</option>
+              <option value="redes">Redes de Computadores</option>
+              <option value="banco-dados">Banco de Dados</option>
+            </select>
+            <button id="btn-reset-filters" class="btn-action-ghost"><i class="fa-solid fa-filter-circle-xmark"></i> Limpar</button>
           </div>
         </div>
 
-        <!-- CABEÇALHO DO MÓDULO -->
-        <section class="page-header">
-          <div class="header-title-group">
-            <div class="tags-group">
-              <span class="tag-label">ROTINA</span>
-              <span class="bullet">•</span>
-              <span class="tag-label">GRADE CURRICULAR</span>
-            </div>
-            <h1>Horários</h1>
-            <p>Consulte os horários das aulas e acompanhe sua rotina escolar.</p>
+        <div class="legend-bar">
+          <span class="legend-title">STATUS:</span>
+          <div class="legend-item"><i class="dot green"></i> Em andamento</div>
+          <div class="legend-item"><i class="dot blue"></i> A seguir</div>
+          <div class="legend-item"><i class="dot orange"></i> Alterada</div>
+          <div class="legend-item"><i class="dot red"></i> Cancelada</div>
+        </div>
+      </section>
+
+      <!-- TABELA DINÂMICA -->
+      <div class="schedule-table-wrapper">
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th class="col-time">HORÁRIO</th>
+              <th>SEGUNDA</th>
+              <th>TERÇA</th>
+              <th>QUARTA</th>
+              <th>QUINTA</th>
+              <th>SEXTA</th>
+            </tr>
+          </thead>
+          <tbody id="schedule-body"></tbody>
+        </table>
+      </div>
+
+      <!-- BANNER EXPORTAÇÃO -->
+      <section class="export-banner-card">
+        <div class="banner-left">
+          <div class="banner-icon-wrapper"><i class="fa-solid fa-download"></i></div>
+          <div>
+            <h3>Exportar ou Sincronizar Grade Horária</h3>
+            <p>Baixe em PDF oficial assinado ou adicione ao Google Agenda/iCal.</p>
           </div>
+        </div>
+        <div class="banner-actions">
+          <button class="btn-banner-outline"><i class="fa-regular fa-file-pdf"></i> Baixar PDF</button>
+          <button class="btn-banner-primary"><i class="fa-solid fa-rotate"></i> Sincronizar</button>
+        </div>
+      </section>
 
-          <div class="academic-link-selector">
-            <span class="selector-label">VÍNCULO ACADÊMICO ATIVO</span>
-            <div class="selector-box">
-              <span class="avatar-initials">LA</span>
-              <select id="academic-link">
-                <option value="1">Lucas Albuquerque (Engenharia de Software)</option>
-              </select>
-            </div>
-          </div>
-        </section>
-
-        <!-- DADOS DO ALUNO -->
-        <section class="student-info-grid">
-          <div class="info-card">
-            <div class="icon-box"><i class="fa-regular fa-user"></i></div>
-            <div class="info-meta">
-              <span class="info-label">ALUNO</span>
-              <strong class="info-value">Lucas Albuquerque</strong>
-            </div>
-          </div>
-
-          <div class="info-card">
-            <div class="icon-box"><i class="fa-solid fa-users-rectangle"></i></div>
-            <div class="info-meta">
-              <span class="info-label">TURMA</span>
-              <strong class="info-value">ES–4A</strong>
-            </div>
-          </div>
-
-          <div class="info-card">
-            <div class="icon-box"><i class="fa-regular fa-sun"></i></div>
-            <div class="info-meta">
-              <span class="info-label">TURNO</span>
-              <strong class="info-value">Matutino (07:00 – 11:30)</strong>
-            </div>
-          </div>
-
-          <div class="info-card">
-            <div class="icon-box"><i class="fa-regular fa-calendar"></i></div>
-            <div class="info-meta">
-              <span class="info-label">ANO / SÉRIE</span>
-              <strong class="info-value">4º Semestre / 2026.2</strong>
-            </div>
-          </div>
-        </section>
-
-        <!-- HERO CARDS (PRÓXIMA AULA E AVISO ACADÊMICO) -->
-        <section class="hero-highlights">
-          <!-- CARD PRÓXIMA AULA -->
-          <div class="hero-card next-class-card">
-            <div class="hero-card-header">
-              <span class="badge-pill light-blue"><i class="dot blue"></i> Próxima aula em 25 minutos</span>
-              <span class="time-start"><i class="fa-regular fa-clock"></i> Inicia às 07:00</span>
-            </div>
-
-            <div class="hero-card-body">
-              <span class="sub-label">DISCIPLINA</span>
-              <h2>Matemática / Cálculo Numérico</h2>
-
-              <div class="class-details-grid">
-                <div class="detail-item">
-                  <i class="fa-regular fa-clock"></i>
-                  <div>
-                    <span>Horário</span>
-                    <strong>07:00 – 07:50</strong>
-                  </div>
-                </div>
-
-                <div class="detail-item">
-                  <i class="fa-regular fa-user"></i>
-                  <div>
-                    <span>Professor</span>
-                    <strong>Prof. Carlos Silva</strong>
-                  </div>
-                </div>
-
-                <div class="detail-item">
-                  <i class="fa-solid fa-location-dot"></i>
-                  <div>
-                    <span>Ambiente / Sala</span>
-                    <strong>Sala 05 – Bloco B</strong>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="hero-card-footer">
-              <span class="biometric-info"><i class="fa-solid fa-fingerprint"></i> Presença biométrica habilitada na porta</span>
-              <button class="btn-hero"><i class="fa-regular fa-map"></i> Ver no Mapa do Campus</button>
-            </div>
-          </div>
-
-          <!-- CARD AVISO ACADÊMICO -->
-          <div class="hero-card notice-card">
-            <div class="notice-image-container">
-              <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=600&q=80" alt="Instalações do Campus">
-              <span class="image-caption">Bloco B • Pavilhão 2</span>
-            </div>
-            <div class="notice-content">
-              <span class="notice-tag">AVISO ACADÊMICO</span>
-              <h3>Laboratório de Redes e Bancada 3 em Manutenção Preventiva</h3>
-              <p>As aulas teóricas de Engenharia de Software foram remanejadas para a Sala 14 (Bloco C) esta semana.</p>
-              <a href="#" class="notice-link">Consultar mapa de salas atualizado <i class="fa-solid fa-arrow-right"></i></a>
-            </div>
-          </div>
-        </section>
-
-        <!-- FILTROS E LEGENDA -->
-        <section class="filters-and-legend">
-          <div class="filter-controls">
-            <div class="filter-group">
-              <span class="filter-label">Dia:</span>
-              <div class="day-tabs">
-                <button class="tab-btn active">Todos</button>
-                <button class="tab-btn">Segunda-feira</button>
-                <button class="tab-btn">Terça-feira</button>
-                <button class="tab-btn">Quarta-feira</button>
-                <button class="tab-btn">Quinta-feira</button>
-                <button class="tab-btn">Sexta-feira</button>
-              </div>
-            </div>
-
-            <div class="filter-group right">
-              <span class="filter-label">Disciplina:</span>
-              <select class="filter-select">
-                <option>Todas as Disciplinas</option>
-                <option>Engenharia de Software</option>
-                <option>Cálculo Numérico</option>
-                <option>Redes de Computadores</option>
-                <option>Banco de Dados</option>
-                <option>Tutoria / Mentoria</option>
-              </select>
-
-              <button class="btn-action-outline"><i class="fa-solid fa-table-cells"></i> Visualizar semana completa</button>
-              <button class="btn-action-ghost"><i class="fa-solid fa-filter-circle-xmark"></i> Limpar filtros</button>
-            </div>
-          </div>
-
-          <div class="legend-bar">
-            <span class="legend-title">LEGENDA DE STATUS:</span>
-            <span class="legend-item"><i class="dot green"></i> Em andamento (Atual)</span>
-            <span class="legend-item"><i class="dot blue"></i> A seguir (Próxima)</span>
-            <span class="legend-item"><i class="dot orange"></i> Novo Horário / Sala Alterada</span>
-            <span class="legend-item"><i class="dot red"></i> Cancelada</span>
-            <span class="legend-item"><i class="fa-solid fa-utensils"></i> Intervalo / Recreio</span>
-          </div>
-        </section>
-
-        <!-- TABELA DE HORÁRIOS DA SEMANA -->
-        <section class="schedule-table-wrapper">
-          <table class="schedule-table">
-            <thead>
-              <tr>
-                <th class="col-time">HORÁRIO</th>
-                <th>SEGUNDA-FEIRA</th>
-                <th>TERÇA-FEIRA</th>
-                <th>QUARTA-FEIRA</th>
-                <th>QUINTA-FEIRA</th>
-                <th>SEXTA-FEIRA</th>
-              </tr>
-            </thead>
-            <tbody>
-              <!-- 1º HORÁRIO -->
-              <tr>
-                <td class="cell-time">
-                  <strong>07:00</strong>
-                  <span>07:50</span>
-                  <small>1º HORÁRIO</small>
-                </td>
-                <td>
-                  <div class="subject-card card-next">
-                    <div class="card-top">
-                      <h4>Cálculo Numérico</h4>
-                      <span class="badge-status badge-blue">A SEGUIR</span>
-                    </div>
-                    <span class="meta-item"><i class="fa-regular fa-user"></i> Prof. Carlos Silva</span>
-                    <span class="meta-item"><i class="fa-solid fa-location-dot"></i> Sala 05 – Bloco B</span>
-                  </div>
-                </td>
-                <td>
-                  <div class="subject-card">
-                    <div class="card-top">
-                      <h4>Banco de Dados</h4>
-                      <span class="badge-status badge-gray">TEÓRICA</span>
-                    </div>
-                    <span class="meta-item"><i class="fa-regular fa-user"></i> Profa. Renata Lima</span>
-                    <span class="meta-item"><i class="fa-solid fa-location-dot"></i> Sala 03 – Bloco B</span>
-                  </div>
-                </td>
-                <td>
-                  <div class="subject-card card-orange">
-                    <div class="card-top">
-                      <h4 class="text-orange">Engenharia de Software</h4>
-                      <span class="badge-status badge-orange">SALA ALTERADA</span>
-                    </div>
-                    <span class="meta-item"><i class="fa-regular fa-user"></i> Prof. Marcos Mendes</span>
-                    <span class="meta-item text-orange bold"><i class="fa-solid fa-right-left"></i> Sala 14 (Bloco C)</span>
-                    <span class="note-item">Remanejado da Sala 08</span>
-                  </div>
-                </td>
-                <td>
-                  <div class="subject-card">
-                    <div class="card-top">
-                      <h4>Redes de Computadores</h4>
-                      <span class="badge-status badge-gray">TEÓRICA</span>
-                    </div>
-                    <span class="meta-item"><i class="fa-regular fa-user"></i> Prof. Daniel Torres</span>
-                    <span class="meta-item"><i class="fa-solid fa-location-dot"></i> Sala 02 – Bloco A</span>
-                  </div>
-                </td>
-                <td>
-                  <div class="subject-card card-red">
-                    <div class="card-top">
-                      <h4 class="text-red">Cálculo Numérico</h4>
-                      <span class="badge-status badge-red">CANCELADA</span>
-                    </div>
-                    <span class="meta-item"><i class="fa-regular fa-user"></i> Prof. Carlos Silva</span>
-                    <span class="note-item text-red"><i class="fa-solid fa-circle-info"></i> Participação em Banca Examinadora</span>
-                  </div>
-                </td>
-              </tr>
-
-              <!-- 2º HORÁRIO -->
-              <tr>
-                <td class="cell-time">
-                  <strong>07:50</strong>
-                  <span>08:40</span>
-                  <small>2º HORÁRIO</small>
-                </td>
-                <td>
-                  <div class="subject-card card-green">
-                    <div class="card-top">
-                      <h4 class="text-green">Cálculo Numérico</h4>
-                      <span class="badge-status badge-green"><i class="fa-solid fa-circle"></i> EM ANDAMENTO</span>
-                    </div>
-                    <span class="meta-item"><i class="fa-regular fa-user"></i> Prof. Carlos Silva</span>
-                    <span class="meta-item"><i class="fa-solid fa-location-dot"></i> Sala 05 – Bloco B</span>
-                  </div>
-                </td>
-                <td>
-                  <div class="subject-card">
-                    <div class="card-top">
-                      <h4>Banco de Dados</h4>
-                      <span class="badge-status badge-purple">LABORATÓRIO</span>
-                    </div>
-                    <span class="meta-item"><i class="fa-regular fa-user"></i> Profa. Renata Lima</span>
-                    <span class="meta-item"><i class="fa-solid fa-flask"></i> Laboratório 3 – Info</span>
-                  </div>
-                </td>
-                <td>
-                  <div class="subject-card">
-                    <div class="card-top">
-                      <h4>Engenharia de Software</h4>
-                      <span class="badge-status badge-gray">TEÓRICA</span>
-                    </div>
-                    <span class="meta-item"><i class="fa-regular fa-user"></i> Prof. Marcos Mendes</span>
-                    <span class="meta-item"><i class="fa-solid fa-location-dot"></i> Sala 14 – Bloco C</span>
-                  </div>
-                </td>
-                <td>
-                  <div class="subject-card">
-                    <div class="card-top">
-                      <h4>Redes de Computadores</h4>
-                      <span class="badge-status badge-purple">LABORATÓRIO</span>
-                    </div>
-                    <span class="meta-item"><i class="fa-regular fa-user"></i> Prof. Daniel Torres</span>
-                    <span class="meta-item"><i class="fa-solid fa-flask"></i> Laboratório 1 – Redes</span>
-                  </div>
-                </td>
-                <td>
-                  <div class="subject-card">
-                    <div class="card-top">
-                      <h4>Banco de Dados</h4>
-                      <span class="badge-status badge-light-blue">PROJETO</span>
-                    </div>
-                    <span class="meta-item"><i class="fa-regular fa-user"></i> Profa. Renata Lima</span>
-                    <span class="meta-item"><i class="fa-solid fa-location-dot"></i> Sala 05 – Bloco B</span>
-                  </div>
-                </td>
-              </tr>
-
-              <!-- LINHA DE INTERVALO -->
-              <tr class="row-break">
-                <td class="cell-time break-time">08:40 – 09:00</td>
-                <td colspan="5" class="cell-break-content">
-                  <i class="fa-solid fa-utensils"></i> INTERVALO • RECREIO • CONVIVÊNCIA UNIVERSITÁRIA (20 MIN) <i class="fa-solid fa-utensils"></i>
-                </td>
-              </tr>
-
-              <!-- 3º HORÁRIO -->
-              <tr>
-                <td class="cell-time">
-                  <strong>09:00</strong>
-                  <span>09:50</span>
-                  <small>3º HORÁRIO</small>
-                </td>
-                <td>
-                  <div class="subject-card">
-                    <div class="card-top">
-                      <h4>Engenharia de Software</h4>
-                      <span class="badge-status badge-gray">TEÓRICA</span>
-                    </div>
-                    <span class="meta-item"><i class="fa-regular fa-user"></i> Prof. Marcos Mendes</span>
-                    <span class="meta-item"><i class="fa-solid fa-location-dot"></i> Sala 08 – Bloco B</span>
-                  </div>
-                </td>
-                <td>
-                  <div class="subject-card">
-                    <div class="card-top">
-                      <h4>Redes de Computadores</h4>
-                      <span class="badge-status badge-gray">TEÓRICA</span>
-                    </div>
-                    <span class="meta-item"><i class="fa-regular fa-user"></i> Prof. Daniel Torres</span>
-                    <span class="meta-item"><i class="fa-solid fa-location-dot"></i> Sala 02 – Bloco A</span>
-                  </div>
-                </td>
-                <td>
-                  <div class="subject-card card-orange">
-                    <div class="card-top">
-                      <h4 class="text-orange">Banco de Dados</h4>
-                      <span class="badge-status badge-orange">NOVO HORÁRIO</span>
-                    </div>
-                    <span class="meta-item"><i class="fa-regular fa-user"></i> Profa. Renata Lima</span>
-                    <span class="meta-item text-orange"><i class="fa-solid fa-flask"></i> Lab 3 • Reposição de Carga</span>
-                  </div>
-                </td>
-                <td>
-                  <div class="subject-card">
-                    <div class="card-top">
-                      <h4>Cálculo Numérico</h4>
-                      <span class="badge-status badge-gray">TEÓRICA</span>
-                    </div>
-                    <span class="meta-item"><i class="fa-regular fa-user"></i> Prof. Carlos Silva</span>
-                    <span class="meta-item"><i class="fa-solid fa-location-dot"></i> Sala 05 – Bloco B</span>
-                  </div>
-                </td>
-                <td>
-                  <div class="subject-card">
-                    <div class="card-top">
-                      <h4>Engenharia de Software</h4>
-                      <span class="badge-status badge-purple">LABORATÓRIO</span>
-                    </div>
-                    <span class="meta-item"><i class="fa-regular fa-user"></i> Prof. Marcos Mendes</span>
-                    <span class="meta-item"><i class="fa-solid fa-laptop-code"></i> Lab 4 – Desenvolvimento</span>
-                  </div>
-                </td>
-              </tr>
-
-              <!-- 4º HORÁRIO -->
-              <tr>
-                <td class="cell-time">
-                  <strong>09:50</strong>
-                  <span>10:40</span>
-                  <small>4º HORÁRIO</small>
-                </td>
-                <td>
-                  <div class="subject-card">
-                    <div class="card-top">
-                      <h4>Engenharia de Software</h4>
-                      <span class="badge-status badge-gray">TEÓRICA</span>
-                    </div>
-                    <span class="meta-item"><i class="fa-regular fa-user"></i> Prof. Marcos Mendes</span>
-                    <span class="meta-item"><i class="fa-solid fa-location-dot"></i> Sala 08 – Bloco B</span>
-                  </div>
-                </td>
-                <td>
-                  <div class="subject-card">
-                    <div class="card-top">
-                      <h4>Redes de Computadores</h4>
-                      <span class="badge-status badge-gray">TEÓRICA</span>
-                    </div>
-                    <span class="meta-item"><i class="fa-regular fa-user"></i> Prof. Daniel Torres</span>
-                    <span class="meta-item"><i class="fa-solid fa-location-dot"></i> Sala 02 – Bloco A</span>
-                  </div>
-                </td>
-                <td>
-                  <div class="subject-card">
-                    <div class="card-top">
-                      <h4>Banco de Dados</h4>
-                      <span class="badge-status badge-purple">LABORATÓRIO</span>
-                    </div>
-                    <span class="meta-item"><i class="fa-regular fa-user"></i> Profa. Renata Lima</span>
-                    <span class="meta-item"><i class="fa-solid fa-flask"></i> Laboratório 3 – Info</span>
-                  </div>
-                </td>
-                <td>
-                  <div class="subject-card card-red">
-                    <div class="card-top">
-                      <h4 class="text-red">Cálculo Numérico</h4>
-                      <span class="badge-status badge-red">CANCELADA</span>
-                    </div>
-                    <span class="meta-item"><i class="fa-regular fa-user"></i> Prof. Carlos Silva</span>
-                    <span class="note-item text-red"><i class="fa-solid fa-hospital-user"></i> Atestado Médico Docente</span>
-                  </div>
-                </td>
-                <td>
-                  <div class="subject-card">
-                    <div class="card-top">
-                      <h4>Engenharia de Software</h4>
-                      <span class="badge-status badge-purple">LABORATÓRIO</span>
-                    </div>
-                    <span class="meta-item"><i class="fa-regular fa-user"></i> Prof. Marcos Mendes</span>
-                    <span class="meta-item"><i class="fa-solid fa-laptop-code"></i> Lab 4 – Desenvolvimento</span>
-                  </div>
-                </td>
-              </tr>
-
-              <!-- 5º HORÁRIO -->
-              <tr>
-                <td class="cell-time">
-                  <strong>10:40</strong>
-                  <span>11:30</span>
-                  <small>5º HORÁRIO</small>
-                </td>
-                <td>
-                  <div class="subject-card">
-                    <div class="card-top">
-                      <h4>Tutoria / Mentoria</h4>
-                      <span class="badge-status badge-info">ORIENTAÇÃO</span>
-                    </div>
-                    <span class="meta-item"><i class="fa-regular fa-user"></i> Coordenação ES</span>
-                    <span class="meta-item"><i class="fa-solid fa-door-open"></i> Sala de Reuniões 01</span>
-                  </div>
-                </td>
-                <td>
-                  <div class="dashed-box">
-                    <i class="fa-regular fa-bookmark"></i>
-                    <span>Horário Livre / Estudo</span>
-                    <small>Biblioteca Central aberta</small>
-                  </div>
-                </td>
-                <td>
-                  <div class="subject-card">
-                    <div class="card-top">
-                      <h4>Redes de Computadores</h4>
-                      <span class="badge-status badge-info">PRÁTICA</span>
-                    </div>
-                    <span class="meta-item"><i class="fa-regular fa-user"></i> Prof. Daniel Torres</span>
-                    <span class="meta-item"><i class="fa-solid fa-flask"></i> Lab 1 – Redes</span>
-                  </div>
-                </td>
-                <td>
-                  <div class="subject-card">
-                    <div class="card-top">
-                      <h4>Banco de Dados</h4>
-                      <span class="badge-status badge-gray">TEÓRICA</span>
-                    </div>
-                    <span class="meta-item"><i class="fa-regular fa-user"></i> Profa. Renata Lima</span>
-                    <span class="meta-item"><i class="fa-solid fa-location-dot"></i> Sala 03 – Bloco B</span>
-                  </div>
-                </td>
-                <td>
-                  <div class="dashed-box">
-                    <i class="fa-regular fa-house"></i>
-                    <span>Fim de Expediente Letivo</span>
-                    <small>Bom fim de semana!</small>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
-
-        <!-- SEÇÃO VISTA MOBILE -->
-        <section class="mobile-schedule-section">
-          <div class="section-badge-header">
-            <span class="blue-tag"><i class="fa-solid fa-mobile-screen"></i> VISUALIZAÇÃO MOBILE ADAPTADA</span>
-            <h2>Rotina Diária Encadeada (Vista Mobile)</h2>
-            <p>Selecione o dia para consultar a sequência cronológica completa</p>
-          </div>
-
-          <div class="mobile-day-selector">
-            <button class="mobile-tab-btn active">
-              <strong>HOJE</strong>
-              <span>Seg</span>
-            </button>
-            <button class="mobile-tab-btn">
-              <strong>AMANHÃ</strong>
-              <span>Ter</span>
-            </button>
-            <button class="mobile-tab-btn">
-              <strong>17 SET</strong>
-              <span>Qua</span>
-            </button>
-            <button class="mobile-tab-btn">
-              <strong>18 SET</strong>
-              <span>Qui</span>
-            </button>
-            <button class="mobile-tab-btn">
-              <strong>19 SET</strong>
-              <span>Sex</span>
-            </button>
-          </div>
-
-          <div class="mobile-timeline">
-            <div class="timeline-card">
-              <div class="card-time-row">
-                <span class="time-range">07:00 – 07:50</span>
-                <span class="badge-status badge-blue">A SEGUIR</span>
-              </div>
-              <h3>Cálculo Numérico</h3>
-              <div class="card-meta">
-                <span><i class="fa-regular fa-user"></i> Prof. Carlos Silva</span>
-                <span><i class="fa-solid fa-location-dot"></i> Sala 05 - Bloco B</span>
-              </div>
-            </div>
-
-            <div class="timeline-card active-card">
-              <div class="card-time-row">
-                <span class="time-range">07:50 – 08:40</span>
-                <span class="badge-status badge-green"><i class="fa-solid fa-circle"></i> EM ANDAMENTO</span>
-              </div>
-              <h3>Cálculo Numérico</h3>
-              <div class="card-meta">
-                <span><i class="fa-regular fa-user"></i> Prof. Carlos Silva</span>
-                <span><i class="fa-solid fa-location-dot"></i> Sala 05 - Bloco B</span>
-              </div>
-            </div>
-
-            <div class="timeline-break">
-              <i class="fa-solid fa-utensils"></i>
-              <span>Intervalo / Recreio</span>
-              <small>Área de alimentação • 20 minutos</small>
-              <strong class="break-time-badge">08:40 – 09:00</strong>
-            </div>
-
-            <div class="timeline-card">
-              <div class="card-time-row">
-                <span class="time-range">09:00 – 09:50</span>
-                <span class="badge-status badge-gray">TEÓRICA</span>
-              </div>
-              <h3>Engenharia de Software</h3>
-              <div class="card-meta">
-                <span><i class="fa-regular fa-user"></i> Prof. Marcos Mendes</span>
-                <span><i class="fa-solid fa-location-dot"></i> Sala 08 - Bloco B</span>
-              </div>
-            </div>
-
-            <div class="timeline-card">
-              <div class="card-time-row">
-                <span class="time-range">09:50 – 10:40</span>
-                <span class="badge-status badge-gray">TEÓRICA</span>
-              </div>
-              <h3>Engenharia de Software</h3>
-              <div class="card-meta">
-                <span><i class="fa-regular fa-user"></i> Prof. Marcos Mendes</span>
-                <span><i class="fa-solid fa-location-dot"></i> Sala 08 - Bloco B</span>
-              </div>
-            </div>
-
-            <div class="timeline-card">
-              <div class="card-time-row">
-                <span class="time-range">10:40 – 11:30</span>
-                <span class="badge-status badge-info">ORIENTAÇÃO</span>
-              </div>
-              <h3>Tutoria / Mentoria Acadêmica</h3>
-              <div class="card-meta">
-                <span><i class="fa-regular fa-user"></i> Coordenação ES</span>
-                <span><i class="fa-solid fa-door-open"></i> Sala de Reuniões 01</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- BANNER DE EXPORTAÇÃO -->
-        <section class="export-banner-card">
-          <div class="banner-left">
-            <div class="banner-icon-wrapper">
-              <i class="fa-solid fa-download"></i>
-            </div>
-            <div>
-              <h3>Exportar ou Sincronizar Grade Horária</h3>
-              <p>Baixe a versão em PDF oficial assinada digitalmente ou adicione ao Google Agenda/iCal.</p>
-            </div>
-          </div>
-
-          <div class="banner-actions">
-            <button class="btn-banner-outline"><i class="fa-regular fa-file-pdf"></i> Baixar PDF</button>
-            <button class="btn-banner-primary"><i class="fa-solid fa-rotate"></i> Sincronizar Calendário</button>
-          </div>
-        </section>
-
-      </main>
-    </div>
+    </main>
   </div>
+
 </body>
 </html>
