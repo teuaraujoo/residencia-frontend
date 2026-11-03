@@ -158,4 +158,31 @@ async function inicializarLayoutPadrao() {
   }
 }
 
+function garantirIconesEFontes() {
+  const possuiIconeAba = document.querySelector('link[rel*="icon"]');
+  if (!possuiIconeAba) {
+    const linkIconeAba = document.createElement("link");
+    linkIconeAba.rel = "shortcut icon";
+    linkIconeAba.href = "../assets/images/graduation-cap-solid.png";
+    linkIconeAba.type = "image/png";
+    document.head.appendChild(linkIconeAba);
+  }
+
+  const possuiFontAwesome = document.querySelector('link[href*="font-awesome"]');
+  if (!possuiFontAwesome) {
+    const linkIcones = document.createElement("link");
+    linkIcones.rel = "stylesheet";
+    linkIcones.href = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css";
+    document.head.appendChild(linkIcones);
+  }
+
+  const possuiFonteInter = document.querySelector('link[href*="family=Inter"]');
+  if (!possuiFonteInter) {
+    const linkFonte = document.createElement("link");
+    linkFonte.rel = "stylesheet";
+    linkFonte.href = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap";
+    document.head.appendChild(linkFonte);
+  }
+}
+
 inicializarLayoutPadrao();

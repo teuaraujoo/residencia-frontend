@@ -1,19 +1,19 @@
 const eventos = [
-  { dia: 3,  tipo: "aula",     titulo: "Aula de Arquitetura de Software",       horario: "19:00 - 21:00", local: "Sala 102" },
-  { dia: 6,  tipo: "trabalho", titulo: "Entrega do Trabalho Prático 1",          horario: "23:59",         local: "AVA" },
-  { dia: 10, tipo: "trabalho", titulo: "Lista de Exercícios 3",                  horario: "23:59",         local: "AVA" },
-  { dia: 13, tipo: "prova",    titulo: "Prova Oficial 1: Redes",                 horario: "10:00 - 12:00", local: "Sala 201 Bloco B" },
-  { dia: 18, tipo: "prova",    titulo: "Prova Bimestral de Engenharia de Software", horario: "08:00 - 10:00", local: "Sala 102 - Bloco Central" },
-  { dia: 18, tipo: "aula",     titulo: "Reunião de Alinhamento do TCC",          horario: "14:00 - 15:00", local: "Sala Virtual Meet" },
-  { dia: 20, tipo: "prova",    titulo: "Prova Oficial 2: Cálculo Numérico",      horario: "10:00",         local: "Sala 204 Bloco B" },
-  { dia: 23, tipo: "trabalho", titulo: "Entrega do Trabalho Prático 2: Banco de Dados", horario: "23:59",  local: "AVA" },
-  { dia: 25, tipo: "trabalho", titulo: "Apresentação de Seminário de Redes",     horario: "08:30",         local: "Auditório 2" },
-  { dia: 26, tipo: "aula",     titulo: "Reunião Geral com a Coordenação",        horario: "16:00",         local: "Auditório Central" },
-  { dia: 30, tipo: "trabalho", titulo: "Banca Prévia de TCC",                    horario: "14:00",         local: "Sala de Reuniões 03" }
+  { dia: 3, tipo: "aula", titulo: "Aula de Arquitetura de Software", horario: "19:00 - 21:00", local: "Sala 102" },
+  { dia: 6, tipo: "trabalho", titulo: "Entrega do Trabalho Prático 1", horario: "23:59", local: "AVA" },
+  { dia: 10, tipo: "trabalho", titulo: "Lista de Exercícios 3", horario: "23:59", local: "AVA" },
+  { dia: 13, tipo: "prova", titulo: "Prova Oficial 1: Redes", horario: "10:00 - 12:00", local: "Sala 201 Bloco B" },
+  { dia: 18, tipo: "prova", titulo: "Prova Bimestral de Engenharia de Software", horario: "08:00 - 10:00", local: "Sala 102 - Bloco Central" },
+  { dia: 18, tipo: "aula", titulo: "Reunião de Alinhamento do TCC", horario: "14:00 - 15:00", local: "Sala Virtual Meet" },
+  { dia: 20, tipo: "prova", titulo: "Prova Oficial 2: Cálculo Numérico", horario: "10:00", local: "Sala 204 Bloco B" },
+  { dia: 23, tipo: "trabalho", titulo: "Entrega do Trabalho Prático 2: Banco de Dados", horario: "23:59", local: "AVA" },
+  { dia: 25, tipo: "trabalho", titulo: "Apresentação de Seminário de Redes", horario: "08:30", local: "Auditório 2" },
+  { dia: 26, tipo: "aula", titulo: "Reunião Geral com a Coordenação", horario: "16:00", local: "Auditório Central" },
+  { dia: 30, tipo: "trabalho", titulo: "Banca Prévia de TCC", horario: "14:00", local: "Sala de Reuniões 03" }
 ];
 
-
-let diaSelecionado = 18;
+const hoje = new Date()
+let diaSelecionado = hoje.getDay() + 1;
 
 function desenharCalendario() {
   const calendario = document.getElementById("calendario");
@@ -72,7 +72,7 @@ function mostrarEventosDoDia() {
       area.innerHTML += `
         <div class="evento ${e.tipo}">
           <strong>${e.titulo}</strong><br>
-          <small>🕒 ${e.horario} &nbsp; 📍 ${e.local}</small>
+          <small> ${e.horario} &nbsp;  ${e.local}</small>
         </div>`;
     }
   }
@@ -95,7 +95,7 @@ function mostrarProximos() {
         <div class="evento ${e.tipo}">
           <small>${e.dia}/11</small><br>
           <strong>${e.titulo}</strong><br>
-          <small>🕒 ${e.horario} • ${e.local}</small>
+          <small> ${e.horario} • ${e.local}</small>
         </div>`;
       contador++;
     }
