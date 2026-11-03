@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Documentos Escolares</title>
+<style>
+:root{--blue:#2169c9;--ink:#1a5fc0;--sub:#7b93b3;--bg:#fbfdff;--card:#fff;--line:#d3e3f6;--tint:#e6f0fc;--ok:#1e9e5a;--warn:#d98a0b;--bad:#d64545;--txt:#23354f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--blue:#1b4f9e;--ink:#7db0f5;--sub:#8fa6c4;--bg:#0f1824;--card:#16222f;--line:#274058;--tint:#1d3149;--txt:#dce7f5}}
+:root[data-theme="dark"]{--blue:#1b4f9e;--ink:#7db0f5;--sub:#8fa6c4;--bg:#0f1824;--card:#16222f;--line:#274058;--tint:#1d3149;--txt:#dce7f5}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--txt);font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;display:flex;justify-content:center}
+#app{width:100%;max-width:430px;height:100%;display:flex;flex-direction:column;background:var(--bg);position:relative}
+header{background:var(--blue);color:#fff;display:flex;align-items:center;gap:14px;padding:16px 18px;min-height:64px}
+header h1{font-size:21px;margin:0;flex:1;font-weight:700}
+header button{background:none;border:0;color:#fff;display:flex;padding:4px;cursor:pointer}
+main{flex:1;overflow-y:auto;padding:18px 18px 24px}
+h2{color:var(--ink);font-size:24px;margin:8px 0 16px}
+h3{color:var(--ink);font-size:17px;margin:20px 0 10px}
+svg{display:block}
+.search{display:flex;align-items:center;gap:10px;background:var(--tint);border:1px solid var(--line);border-radius:14px;padding:0 14px;margin-bottom:18px;color:var(--ink)}
+.search input{flex:1;border:0;background:none;font-size:16px;padding:15px 0;color:var(--txt);outline:none}
+.item{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px;cursor:pointer;color:inherit;font:inherit}
+.item:focus-visible,.btn:focus-visible,nav button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.ico{width:54px;height:54px;border-radius:14px;background:var(--tint);color:var(--ink);display:flex;align-items:center;justify-content:center;flex:none}
+.item b{display:block;color:var(--ink);font-size:18px}
+.item small{color:var(--sub);font-size:15px}
+.item .t{flex:1}
+.chev{color:var(--ink)}
+.btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;background:var(--blue);color:#fff;border:0;border-radius:14px;padding:17px;font-size:18px;font-weight:600;cursor:pointer;margin-top:6px}
+.btn.alt{background:var(--tint);color:var(--ink);border:1.5px solid var(--line)}
+.row{display:flex;gap:10px}.row .btn{font-size:16px;padding:14px}
+nav{display:flex;border-top:1px solid var(--line);background:var(--bg)}
+nav button{flex:1;background:none;border:0;padding:10px 0 8px;color:var(--ink);font-size:15px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;border-bottom:4px solid transparent;margin:0 22px;border-radius:2px}
+nav button.on{border-bottom-color:var(--ink);font-weight:600}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.kv:last-child{border:0}.kv span{color:var(--sub)}.kv b{text-align:right}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 6px;text-align:center;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--sub);font-weight:600}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;background:var(--tint);color:var(--ink)}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.bar{height:9px;background:var(--tint);border-radius:9px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:9px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.stat{background:var(--tint);border-radius:16px;padding:16px}
+.stat b{font-size:28px;color:var(--ink);display:block}.stat span{color:var(--sub);font-size:14px}
+label{display:block;font-size:14px;color:var(--sub);margin:14px 0 6px}
+select,textarea,input.f{width:100%;font:inherit;font-size:16px;padding:13px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--txt)}
+.paper{background:#fff;color:#1b2430;border:1.5px solid var(--line);border-radius:6px;padding:22px 18px;font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:15px}
+.paper h4{text-align:center;margin:0 0 14px;font-size:17px}
+.paper .sig{margin-top:26px;text-align:center;font-size:13px;border-top:1px solid #999;padding-top:6px}
+.toast{position:absolute;left:18px;right:18px;bottom:84px;background:var(--txt);color:var(--bg);padding:14px 16px;border-radius:12px;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.sw{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.sw input{width:22px;height:22px;accent-color:var(--blue)}
+.empty{text-align:center;color:var(--sub);padding:30px 0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+var I={
+doc:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>',
+chev:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+back:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+search:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>',
+cap:'<svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l11 6 9-4.9V16h2V9zM5 13.2V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.8z"/></svg>',
+plus:'<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M12 7v10M7 12h10" stroke-linecap="round"/></svg>',
+home:'<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></svg>',
+docf:'<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h8l5 5v15H6zM8 12v1.8h8V12zm0 4v1.8h8V16z"/></svg>',
+user:'<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 21c0-5 4-7.5 9-7.5s9 2.5 9 7.5z"/></svg>',
+dl:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>',
+sh:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 11l7.6-3.8M8.2 13l7.6 3.8"/></svg>'};
+
+var aluno={nome:"Maria Eduarda Silva",mat:"2026012345",turma:"3º Ano B",nivel:"Ensino Médio",escola:"Colégio Estadual Santa Luzia",turno:"Manhã",nasc:"14/05/2009",resp:"Helena Silva"};
+var docs=[
+{id:"hist",t:"Histórico Escolar",s:"Documento acadêmico"},
+{id:"decl",t:"Declaração de Matrícula",s:"Documento acadêmico"},
+{id:"bol",t:"Boletim Escolar",s:"Notas e desempenho"},
+{id:"freq",t:"Atestado de Frequência",s:"Documento acadêmico"}];
+var pedidos=[];
+var boletim=[["Português",8.5,7.8,9.0,8.2],["Matemática",7.0,6.5,7.8,7.2],["História",9.0,8.7,8.9,9.3],["Geografia",8.0,7.5,8.4,8.1],["Biologia",6.5,7.1,6.8,7.4],["Inglês",9.5,9.2,9.8,9.6],["Educação Física",10,10,9.5,10]];
+var freq=[["Português",80,76],["Matemática",80,74],["História",40,38],["Geografia",40,37],["Biologia",60,55],["Inglês",40,40],["Educação Física",40,39]];
+var hist=[["2024","1º Ano",8.1,94,"Aprovada"],["2025","2º Ano",8.4,96,"Aprovada"],["2026","3º Ano",8.3,93,"Em curso"]];
+var media=function(a){return a.slice(1).reduce(function(x,y){return x+y},0)/4};
+
+var st={v:"docs",q:"",toast:"",dark:false,notif:true};
+function go(v){st.v=v;st.toast="";render();document.querySelector("main")&&(document.querySelector("main").scrollTop=0)}
+function tip(m){st.toast=m;render();setTimeout(function(){st.toast="";render()},2200)}
+function tab(){return {inicio:"inicio",perfil:"perfil"}[st.v]||"docs"}
+function head(title,back,right){return '<header>'+(back?'<button aria-label="Voltar" onclick="go(\''+back+'\')">'+I.back+'</button>':'')+'<h1>'+title+'</h1>'+(right||'')+'</header>'}
+function acts(){return '<div class="row" style="margin-top:14px"><button class="btn" onclick="tip(\'Download iniciado (PDF)\')">'+I.dl+'Baixar PDF</button><button class="btn alt" onclick="tip(\'Link de compartilhamento copiado\')">'+I.sh+'Enviar</button></div>'}
+function hoje(){return "03/11/2026"}
+
+function vDocs(){
+ var q=st.q.toLowerCase();
+ var all=docs.concat(pedidos);
+ var l=all.filter(function(d){return (d.t+d.s).toLowerCase().indexOf(q)>-1});
+ var h=head("Documentos Escolares",null,'<span style="margin-left:auto">'+I.cap+'</span>');
+ var m='<div class="search">'+I.search+'<input id="q" placeholder="Pesquisar documento..." value="'+st.q+'" oninput="st.q=this.value;render(true)"></div><h2>Meus Documentos</h2>';
+ m+=l.length?l.map(function(d){return '<button class="item" onclick="go(\''+d.id+'\')"><span class="ico">'+I.doc+'</span><span class="t"><b>'+d.t+'</b><small>'+d.s+'</small></span><span class="chev">'+I.chev+'</span></button>'}).join(''):'<div class="empty">Nenhum documento encontrado. Tente outro nome ou solicite um novo.</div>';
+ m+='<button class="btn" onclick="go(\'novo\')">'+I.plus+'Novo Documento</button>';
+ return h+'<main>'+m+'</main>';
+}
+function vHist(){
+ var m='<div class="panel"><div class="kv"><span>Aluna</span><b>'+aluno.nome+'</b></div><div class="kv"><span>Matrícula</span><b>'+aluno.mat+'</b></div><div class="kv"><span>Escola</span><b>'+aluno.escola+'</b></div></div>';
+ m+='<h3>Trajetória</h3><div class="panel"><table><tr><th>Ano</th><th>Série</th><th>Média</th><th>Freq.</th><th></th></tr>'+hist.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2].toFixed(1)+'</td><td>'+r[3]+'%</td><td><span class="pill">'+r[4]+'</span></td></tr>'}).join('')+'</table></div>';
+ m+='<h3>Disciplinas cursadas</h3><div class="panel">'+boletim.map(function(b){return '<div class="kv"><span>'+b[0]+'</span><b>'+media(b).toFixed(1)+'</b></div>'}).join('')+'</div>'+acts();
+ return head("Histórico Escolar","docs")+'<main>'+m+'</main>';
+}
+function vDecl(){
+ var m='<div class="paper"><h4>DECLARAÇÃO DE MATRÍCULA</h4><p>Declaramos, para os devidos fins, que <b>'+aluno.nome+'</b>, nascida em '+aluno.nasc+', portadora da matrícula nº <b>'+aluno.mat+'</b>, encontra-se regularmente matriculada no <b>'+aluno.turma+'</b> do '+aluno.nivel+', turno da '+aluno.turno.toLowerCase()+', no ano letivo de 2026, nesta instituição de ensino.</p><p>'+aluno.escola+', '+hoje()+'.</p><div class="sig">Secretaria Escolar</div></div>'+acts();
+ return head("Declaração de Matrícula","docs")+'<main>'+m+'</main>';
+}
+function vBol(){
+ var med=boletim.reduce(function(s,b){return s+media(b)},0)/boletim.length;
+ var m='<div class="stats"><div class="stat"><b>'+med.toFixed(1)+'</b><span>Média geral</span></div><div class="stat"><b class="ok">Aprovada</b><span>Situação parcial</span></div></div>';
+ m+='<div class="panel"><table><tr><th>Disciplina</th><th>1º</th><th>2º</th><th>3º</th><th>4º</th><th>Méd.</th></tr>'+boletim.map(function(b){var x=media(b);return '<tr><td>'+b[0]+'</td><td>'+b[1]+'</td><td>'+b[2]+'</td><td>'+b[3]+'</td><td>'+b[4]+'</td><td class="'+(x>=7?'ok':'warn')+'"><b>'+x.toFixed(1)+'</b></td></tr>'}).join('')+'</table></div>';
+ m+='<h3>Desempenho por disciplina</h3><div class="panel">'+boletim.map(function(b){var x=media(b);return '<div style="margin-bottom:12px"><div class="kv" style="border:0;padding:0"><span>'+b[0]+'</span><b>'+x.toFixed(1)+'</b></div><div class="bar"><i style="width:'+x*10+'%"></i></div></div>'}).join('')+'</div>'+acts();
+ return head("Boletim Escolar","docs")+'<main>'+m+'</main>';
+}
+function vFreq(){
+ var a=freq.reduce(function(s,f){return s+f[1]},0),p=freq.reduce(function(s,f){return s+f[2]},0),pc=p/a*100;
+ var m='<div class="stats"><div class="stat"><b>'+pc.toFixed(1)+'%</b><span>Frequência total</span></div><div class="stat"><b>'+(a-p)+'</b><span>Faltas no ano</span></div></div>';
+ m+='<div class="panel">'+freq.map(function(f){var x=f[2]/f[1]*100;return '<div style="margin-bottom:12px"><div class="kv" style="border:0;padding:0"><span>'+f[0]+'</span><b class="'+(x>=75?'ok':'bad')+'">'+x.toFixed(0)+'%</b></div><div class="bar"><i style="width:'+x+'%"></i></div></div>'}).join('')+'<small style="color:var(--sub)">Mínimo exigido: 75% de presença.</small></div>';
+ m+='<div class="paper"><h4>ATESTADO DE FREQUÊNCIA</h4><p>Atestamos que <b>'+aluno.nome+'</b>, matrícula '+aluno.mat+', ('+aluno.turma+'), apresenta frequência de <b>'+pc.toFixed(1)+'%</b> até a data de '+hoje()+'.</p><div class="sig">Secretaria Escolar</div></div>'+acts();
+ return head("Atestado de Frequência","docs")+'<main>'+m+'</main>';
+}
+function vNovo(){
+ var m='<h2>Solicitar documento</h2><label for="tp">Tipo de documento</label><select id="tp"><option>Declaração de Transferência</option><option>Declaração de Conclusão</option><option>Certificado de Conclusão</option><option>2ª via do Histórico</option><option>Declaração de Conduta</option></select>';
+ m+='<label for="mt">Finalidade</label><select id="mt"><option>Estágio</option><option>Transferência de escola</option><option>Benefício / Passe escolar</option><option>Outros</option></select>';
+ m+='<label for="ob">Observações (opcional)</label><textarea id="ob" rows="3" placeholder="Ex.: preciso para a próxima semana"></textarea>';
+ m+='<label>Retirada</label><select id="rt"><option>Digital (PDF no app)</option><option>Retirar na secretaria</option></select><button class="btn" style="margin-top:24px" onclick="enviar()">Enviar solicitação</button>';
+ return head("Novo Documento","docs")+'<main>'+m+'</main>';
+}
+function enviar(){
+ var t=document.getElementById("tp").value,f=document.getElementById("mt").value,r=document.getElementById("rt").value;
+ var id="p"+(pedidos.length+1);
+ pedidos.push({id:id,t:t,s:"Solicitado · Em análise",f:f,r:r,d:hoje()});
+ st.v="docs";tip("Solicitação enviada com sucesso");
+}
+function vPedido(d){
+ var m='<div class="panel"><div class="kv"><span>Documento</span><b>'+d.t+'</b></div><div class="kv"><span>Finalidade</span><b>'+d.f+'</b></div><div class="kv"><span>Retirada</span><b>'+d.r+'</b></div><div class="kv"><span>Solicitado em</span><b>'+d.d+'</b></div><div class="kv"><span>Situação</span><b class="warn">Em análise</b></div></div><p style="color:var(--sub)">Prazo estimado: 3 dias úteis. Você será avisada quando estiver pronto.</p>';
+ return head(d.t,"docs")+'<main>'+m+'</main>';
+}
+function vInicio(){
+ var m='<h2>Olá, '+aluno.nome.split(" ")[0]+'</h2><div class="stats"><div class="stat"><b>8,3</b><span>Média geral</span></div><div class="stat"><b>93%</b><span>Frequência</span></div></div><h3>Acesso rápido</h3>';
+ m+=docs.map(function(d){return '<button class="item" onclick="go(\''+d.id+'\')"><span class="ico">'+I.doc+'</span><span class="t"><b>'+d.t+'</b></span><span class="chev">'+I.chev+'</span></button>'}).join('');
+ m+='<h3>Avisos</h3><div class="panel"><b>Matrícula 2027</b><br><small style="color:var(--sub)">Renovação aberta de 01/12 a 20/12 na secretaria.</small></div><div class="panel"><b>Provas finais</b><br><small style="color:var(--sub)">Calendário publicado: a partir de 10/12.</small></div>';
+ return head("Início",null,'<span style="margin-left:auto">'+I.cap+'</span>')+'<main>'+m+'</main>';
+}
+function vPerfil(){
+ var m='<div class="panel" style="text-align:center"><div class="ico" style="margin:0 auto 10px;border-radius:50%;width:76px;height:76px">'+I.user+'</div><b style="font-size:19px;color:var(--ink)">'+aluno.nome+'</b><br><small style="color:var(--sub)">'+aluno.turma+' · '+aluno.nivel+'</small></div>';
+ m+='<div class="panel"><div class="kv"><span>Matrícula</span><b>'+aluno.mat+'</b></div><div class="kv"><span>Nascimento</span><b>'+aluno.nasc+'</b></div><div class="kv"><span>Turno</span><b>'+aluno.turno+'</b></div><div class="kv"><span>Responsável</span><b>'+aluno.resp+'</b></div></div>';
+ m+='<div class="panel"><label class="sw" style="margin:0;color:var(--txt)">Notificações de documentos<input type="checkbox" '+(st.notif?'checked':'')+' onchange="st.notif=this.checked"></label><label class="sw" style="margin:0;border:0;color:var(--txt)">Tema escuro<input type="checkbox" '+(st.dark?'checked':'')+' onchange="st.dark=this.checked;document.documentElement.dataset.theme=this.checked?\'dark\':\'light\'"></label></div>';
+ m+='<button class="btn alt" onclick="tip(\'Você saiu da conta (demonstração)\')">Sair da conta</button>';
+ return head("Perfil")+'<main>'+m+'</main>';
+}
+function render(keep){
+ var v=st.v,body;
+ var map={docs:vDocs,hist:vHist,decl:vDecl,bol:vBol,freq:vFreq,novo:vNovo,inicio:vInicio,perfil:vPerfil};
+ var p=pedidos.filter(function(x){return x.id===v})[0];
+ body=p?vPedido(p):map[v]();
+ var t=tab();
+ var nav='<nav>'+[["inicio","Início",I.home],["docs","Documentos",I.docf],["perfil","Perfil",I.user]].map(function(n){return '<button class="'+(t===n[0]?'on':'')+'" onclick="go(\''+n[0]+'\')">'+n[2]+n[1]+'</button>'}).join('')+'</nav>';
+ var scroll=document.querySelector("main");var top=scroll?scroll.scrollTop:0;
+ document.getElementById("app").innerHTML=body+nav+(st.toast?'<div class="toast" role="status">'+st.toast+'</div>':'');
+ var mm=document.querySelector("main");if(mm&&keep)mm.scrollTop=top;
+ if(keep){var q=document.getElementById("q");if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}
+}
+render();
+</script>
+</body>
+</html>
