@@ -1,17 +1,345 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Documentos | Portal do Aluno</title>
-    <link rel="stylesheet" href="../assets/css/global.css">
-    <link rel="stylesheet" href="../assets/css/pages/documentos.css">
-    <script src="../assets/js/main.js" defer></script>
-    <script src="../assets/js/pages/documentos.js" defer></script>
-  </head>
-  <body>
-    <main class="page-content">
-      <h2>Documentos</h2>
-    </main>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentos | Portal do Aluno</title>
+
+  <!-- Fontes e Ícones FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Estilos do Projeto -->
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/pages/documentos.css">
+
+  <!-- Scripts do Projeto -->
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/pages/documentos.js" defer></script>
+</head>
+<body>
+  <!-- CONTEÚDO DA PÁGINA DE DOCUMENTOS -->
+  <main class="page-content">
+
+    <!-- CABEÇALHO DO MÓDULO -->
+    <section class="page-header">
+      <div class="header-title-group">
+        <div class="tags-group">
+          <span class="tag-label">SECRETARIA ACADÊMICA</span>
+        </div>
+        <h1>Documentos</h1>
+        <p>Consulte, emita e solicite documentos acadêmicos e declarações oficiais.</p>
+      </div>
+
+      <div class="acoes-cabecalho">
+        <button type="button" class="botao-cabecalho primario" onclick="abrirModalNovoDocumento()">
+          <i class="fa-solid fa-plus"></i> Novo Documento
+        </button>
+      </div>
+    </section>
+
+    <!-- 4 CARDS INFORMATIVOS DE RESUMO -->
+    <section class="grade-resumo" aria-label="Resumo de documentos e solicitações">
+      <div class="cartao-resumo azul">
+        <div class="topo-resumo">
+          <span>Documentos Disponíveis</span>
+          <div class="icone-resumo"><i class="fa-regular fa-folder-open"></i></div>
+        </div>
+        <strong class="numero-resumo">04</strong>
+        <small class="legenda-resumo">Prontos para emissão digital</small>
+      </div>
+
+      <div class="cartao-resumo amarelo">
+        <div class="topo-resumo">
+          <span>Solicitações em Análise</span>
+          <div class="icone-resumo"><i class="fa-solid fa-clock-rotate-left"></i></div>
+        </div>
+        <strong class="numero-resumo" id="contador-solicitacoes-resumo">00</strong>
+        <small class="legenda-resumo"><span class="ponto-cor"></span> Aguardando deferimento</small>
+      </div>
+
+      <div class="cartao-resumo verde">
+        <div class="topo-resumo">
+          <span>Emissões neste Mês</span>
+          <div class="icone-resumo"><i class="fa-regular fa-circle-check"></i></div>
+        </div>
+        <strong class="numero-resumo">06</strong>
+        <small class="legenda-resumo"><span class="ponto-cor"></span> Documentos autenticados</small>
+      </div>
+
+      <div class="cartao-resumo azul">
+        <div class="topo-resumo">
+          <span>Autenticidade Digital</span>
+          <div class="icone-resumo"><i class="fa-solid fa-shield-halved"></i></div>
+        </div>
+        <strong class="numero-resumo">100%</strong>
+        <small class="legenda-resumo">Validação digital ICP-Brasil</small>
+      </div>
+    </section>
+
+    <!-- BARRA DE BUSCA E FILTROS -->
+    <section class="barra-filtros" aria-label="Busca e filtros de documentos">
+      <div class="campo-busca">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input
+          type="search"
+          id="campo-busca"
+          placeholder="Pesquisar documento pelo título ou finalidade..."
+          oninput="filtrarDocumentos()"
+        >
+      </div>
+
+      <div class="controles-filtro">
+        <select id="filtro-categoria" class="seletor-filtro" onchange="filtrarDocumentos()">
+          <option value="todas">Todas as categorias</option>
+          <option value="academico">Documentos Acadêmicos</option>
+          <option value="desempenho">Notas e Desempenho</option>
+        </select>
+
+        <button type="button" class="botao-limpar" onclick="limparFiltros()">
+          <i class="fa-solid fa-rotate-left"></i> Limpar filtros
+        </button>
+      </div>
+    </section>
+
+    <!-- TÍTULO DA SEÇÃO DE DOCUMENTOS DISPONÍVEIS -->
+    <div class="secao-titulo">
+      <h2><i class="fa-solid fa-file-lines"></i> Documentos Oficiais Prontos para Emissão</h2>
+      <span class="contador-documentos" id="contador-documentos-listados">4 documentos disponíveis</span>
+    </div>
+
+    <!-- GRADE DE CARDS DE DOCUMENTOS -->
+    <section class="grade-documentos" id="lista-documentos-disponiveis">
+
+      <!-- CARD 1: HISTÓRICO ESCOLAR -->
+      <article class="cartao-documento" data-categoria="academico">
+        <div class="topo-cartao-documento">
+          <div class="icone-documento">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <div class="informacoes-documento">
+            <span class="categoria-tag">Documento Acadêmico</span>
+            <h3>Histórico Escolar</h3>
+            <p>Registro consolidado com todas as disciplinas cursadas, notas, coeficientes de rendimento e situação curricular.</p>
+          </div>
+        </div>
+        <div class="rodape-cartao-documento">
+          <span class="status-disponibilidade"><i class="fa-solid fa-circle-check"></i> Emissão Imediata</span>
+          <div class="acoes-documento">
+            <button type="button" class="botao-acao visualizar" onclick="abrirVisualizadorDocumento('historico')">
+              <i class="fa-regular fa-eye"></i> Visualizar
+            </button>
+            <button type="button" class="botao-acao baixar" onclick="baixarDocumentoPdf('Historico_Escolar')">
+              <i class="fa-solid fa-download"></i> PDF
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 2: DECLARAÇÃO DE MATRÍCULA -->
+      <article class="cartao-documento" data-categoria="academico">
+        <div class="topo-cartao-documento">
+          <div class="icone-documento">
+            <i class="fa-solid fa-stamp"></i>
+          </div>
+          <div class="informacoes-documento">
+            <span class="categoria-tag">Documento Acadêmico</span>
+            <h3>Declaração de Matrícula</h3>
+            <p>Comprovante oficial de vínculo acadêmico ativo no semestre 2026/2 com autenticação e assinatura digital institucional.</p>
+          </div>
+        </div>
+        <div class="rodape-cartao-documento">
+          <span class="status-disponibilidade"><i class="fa-solid fa-circle-check"></i> Emissão Imediata</span>
+          <div class="acoes-documento">
+            <button type="button" class="botao-acao visualizar" onclick="abrirVisualizadorDocumento('declaracao')">
+              <i class="fa-regular fa-eye"></i> Visualizar
+            </button>
+            <button type="button" class="botao-acao baixar" onclick="baixarDocumentoPdf('Declaracao_de_Matricula')">
+              <i class="fa-solid fa-download"></i> PDF
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 3: BOLETIM ACADÊMICO -->
+      <article class="cartao-documento" data-categoria="desempenho">
+        <div class="topo-cartao-documento">
+          <div class="icone-documento">
+            <i class="fa-solid fa-chart-column"></i>
+          </div>
+          <div class="informacoes-documento">
+            <span class="categoria-tag desempenho">Notas e Desempenho</span>
+            <h3>Boletim Acadêmico</h3>
+            <p>Relatório de desempenho por disciplina, notas bimestrais obtidas, médias parciais e aproveitamento no semestre.</p>
+          </div>
+        </div>
+        <div class="rodape-cartao-documento">
+          <span class="status-disponibilidade"><i class="fa-solid fa-circle-check"></i> Emissão Imediata</span>
+          <div class="acoes-documento">
+            <button type="button" class="botao-acao visualizar" onclick="abrirVisualizadorDocumento('boletim')">
+              <i class="fa-regular fa-eye"></i> Visualizar
+            </button>
+            <button type="button" class="botao-acao baixar" onclick="baixarDocumentoPdf('Boletim_Academico')">
+              <i class="fa-solid fa-download"></i> PDF
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 4: ATESTADO DE FREQUÊNCIA -->
+      <article class="cartao-documento" data-categoria="academico">
+        <div class="topo-cartao-documento">
+          <div class="icone-documento">
+            <i class="fa-solid fa-user-check"></i>
+          </div>
+          <div class="informacoes-documento">
+            <span class="categoria-tag">Documento Acadêmico</span>
+            <h3>Atestado de Frequência</h3>
+            <p>Certidão declaratória de presenças, faltas e cumprimento das cargas horárias mínimas obrigatórias no ano letivo.</p>
+          </div>
+        </div>
+        <div class="rodape-cartao-documento">
+          <span class="status-disponibilidade"><i class="fa-solid fa-circle-check"></i> Emissão Imediata</span>
+          <div class="acoes-documento">
+            <button type="button" class="botao-acao visualizar" onclick="abrirVisualizadorDocumento('frequencia')">
+              <i class="fa-regular fa-eye"></i> Visualizar
+            </button>
+            <button type="button" class="botao-acao baixar" onclick="baixarDocumentoPdf('Atestado_de_Frequencia')">
+              <i class="fa-solid fa-download"></i> PDF
+            </button>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- SEÇÃO DE MINHAS SOLICITAÇÕES -->
+    <section class="secao-solicitacoes">
+      <div class="secao-titulo">
+        <h2><i class="fa-solid fa-clock-rotate-left"></i> Minhas Solicitações de Documentos</h2>
+        <button type="button" class="botao-cabecalho secundario" onclick="abrirModalNovoDocumento()">
+          <i class="fa-solid fa-plus"></i> Nova Solicitação
+        </button>
+      </div>
+
+      <!-- Container onde o JavaScript injeta as solicitações ou o estado vazio -->
+      <div id="container-solicitacoes">
+        <div class="sem-pedidos">
+          <i class="fa-regular fa-folder-open"></i>
+          <p>Você ainda não possui solicitações de documentos em andamento.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DE VISUALIZAÇÃO DE DOCUMENTO -->
+  <dialog id="modal-documento" class="modal-documento" onclick="fecharModalAoClicarFora(event, 'modal-documento')">
+    <div class="conteudo-modal">
+      <header class="cabecalho-modal">
+        <div class="identificacao-modal">
+          <i class="fa-regular fa-file-lines" style="color: var(--primary); font-size: 1.1rem;"></i>
+          <h2 id="modal-titulo-documento">Visualização do Documento</h2>
+        </div>
+        <button type="button" class="botao-fechar-modal" onclick="fecharVisualizadorDocumento()" aria-label="Fechar modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </header>
+
+      <div class="corpo-modal" id="modal-corpo-documento">
+        <!-- Conteúdo inserido dinamicamente pelo JavaScript -->
+      </div>
+
+      <footer class="rodape-modal">
+        <button type="button" class="botao-modal cancelar" onclick="fecharVisualizadorDocumento()">
+          Fechar
+        </button>
+        <button type="button" class="botao-modal secundario" id="modal-botao-compartilhar">
+          <i class="fa-solid fa-share-nodes"></i> Compartilhar Link
+        </button>
+        <button type="button" class="botao-modal primario" id="modal-botao-baixar">
+          <i class="fa-solid fa-download"></i> Baixar PDF Oficial
+        </button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- MODAL DE SOLICITAÇÃO DE NOVO DOCUMENTO -->
+  <dialog id="modal-novo-documento" class="modal-documento" onclick="fecharModalAoClicarFora(event, 'modal-novo-documento')">
+    <div class="conteudo-modal">
+      <header class="cabecalho-modal">
+        <div class="identificacao-modal">
+          <i class="fa-solid fa-file-circle-plus" style="color: var(--primary); font-size: 1.1rem;"></i>
+          <h2>Solicitar Novo Documento</h2>
+        </div>
+        <button type="button" class="botao-fechar-modal" onclick="fecharModalNovoDocumento()" aria-label="Fechar modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </header>
+
+      <form onsubmit="solicitarNovoDocumento(event)">
+        <div class="corpo-modal">
+          <div class="campo-formulario">
+            <label for="tipo-documento-solicitacao">Tipo de Documento Desejado *</label>
+            <select id="tipo-documento-solicitacao" required>
+              <option value="Declaração de Conclusão de Curso">Declaração de Conclusão de Curso</option>
+              <option value="Certificado de Conclusão">Certificado de Conclusão</option>
+              <option value="2ª Via do Histórico Escolar Oficial">2ª Via do Histórico Escolar Oficial</option>
+              <option value="Declaração de Provável Formando">Declaração de Provável Formando</option>
+              <option value="Declaração de Transferência">Declaração de Transferência</option>
+              <option value="Atestado de Conduta e Disciplina">Atestado de Conduta e Disciplina</option>
+            </select>
+          </div>
+
+          <div class="campo-formulario">
+            <label for="finalidade-solicitacao">Finalidade da Solicitação *</label>
+            <select id="finalidade-solicitacao" required>
+              <option value="Estágio Supervisionado">Estágio Supervisionado</option>
+              <option value="Emprego / Empresa">Emprego / Empresa</option>
+              <option value="Concurso Público">Concurso Público</option>
+              <option value="Benefício Estudantil / Passe Livre">Benefício Estudantil / Passe Livre</option>
+              <option value="Transferência de Instituição">Transferência de Instituição</option>
+              <option value="Outros Fins">Outros Fins</option>
+            </select>
+          </div>
+
+          <div class="campo-formulario">
+            <label for="observacao-solicitacao">Observações Adicionais (Opcional)</label>
+            <textarea
+              id="observacao-solicitacao"
+              rows="3"
+              placeholder="Ex.: Preciso que contenha a carga horária detalhada do estágio obrigatório."
+            ></textarea>
+          </div>
+
+          <div class="campo-formulario">
+            <label for="retirada-solicitacao">Forma de Retirada *</label>
+            <select id="retirada-solicitacao" required>
+              <option value="Digital (Download em PDF no portal)">Digital (Download em PDF no portal)</option>
+              <option value="Presencial (Retirada física na Secretaria)">Presencial (Retirada física na Secretaria)</option>
+            </select>
+          </div>
+        </div>
+
+        <footer class="rodape-modal">
+          <button type="button" class="botao-modal cancelar" onclick="fecharModalNovoDocumento()">
+            Cancelar
+          </button>
+          <button type="submit" class="botao-modal primario">
+            <i class="fa-solid fa-paper-plane"></i> Enviar Solicitação
+          </button>
+        </footer>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- NOTIFICAÇÃO TOAST FLUTUANTE -->
+  <div id="notificacao-toast" class="notificacao-toast" role="status" aria-live="polite">
+    <i id="toast-icone" class="fa-solid fa-circle-check"></i>
+    <span id="toast-texto">Operação realizada com sucesso!</span>
+  </div>
+
+</body>
 </html>
