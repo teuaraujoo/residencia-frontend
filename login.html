@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Portal do Aluno</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/pages/login.css">
+    <script src="assets/js/main.js" defer></script>
+    <script src="assets/js/pages/login.js" defer></script>
+  </head>
+  <body class="pagina-de-login">
+
+    <div class="tela-de-acesso">
+
+      <aside class="painel-institucional">
+        <img class="imagem-do-campus" src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=80" alt="Campus da instituição">
+        <div class="camada-de-cor"></div>
+
+        <div class="conteudo-institucional">
+          <header class="marca-do-portal">
+            <div class="icone-da-marca"><i class="fa-solid fa-graduation-cap"></i></div>
+            <h1>Portal do Aluno</h1>
+          </header>
+
+          <div class="texto-institucional">
+            <span class="selo-informativo"><i class="ponto-de-status"></i> Semestre 2026.2 em andamento</span>
+            <h2>Sua rotina acadêmica em um só lugar.</h2>
+            <p>Horários, calendário, frequência, atividades e documentos sempre atualizados.</p>
+          </div>
+
+          <ul class="lista-de-recursos">
+            <li><i class="fa-regular fa-clock"></i> Horários</li>
+            <li><i class="fa-regular fa-calendar"></i> Calendário</li>
+            <li><i class="fa-regular fa-file-lines"></i> Documentos</li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="area-do-formulario">
+        <section class="cartao-de-login">
+
+          <header class="cabecalho-do-login">
+            <div class="grupo-de-etiquetas">ACESSO <span class="separador">•</span> PORTAL DO ALUNO</div>
+            <h2>Login</h2>
+            <p>Informe sua matrícula ou e-mail institucional para acessar o portal.</p>
+          </header>
+
+          <div class="mensagem-de-erro" id="mensagem-de-erro" role="alert" hidden>
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span id="texto-do-erro"></span>
+          </div>
+
+          <form class="formulario-de-login" id="formulario-de-login" novalidate>
+            <div class="grupo-do-campo">
+              <label for="campo-usuario" class="rotulo-do-campo">Matrícula ou e-mail</label>
+              <div class="caixa-do-campo">
+                <i class="fa-regular fa-user"></i>
+                <input type="text" id="campo-usuario" name="usuario" placeholder="Ex.: 2024100123" autocomplete="username">
+              </div>
+            </div>
+
+            <div class="grupo-do-campo">
+              <label for="campo-senha" class="rotulo-do-campo">Senha</label>
+              <div class="caixa-do-campo">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="campo-senha" name="senha" placeholder="Digite sua senha" autocomplete="current-password">
+                <button type="button" class="botao-mostrar-senha" id="botao-mostrar-senha" aria-label="Mostrar senha">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="opcoes-do-login">
+              <label class="opcao-lembrar">
+                <input type="checkbox" id="opcao-lembrar-usuario">
+                <span>Lembrar de mim</span>
+              </label>
+              <a href="#" class="link-recuperar-senha">Esqueci minha senha</a>
+            </div>
+
+            <button type="submit" class="botao-entrar" id="botao-entrar">
+              <span>Entrar</span> <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+            <div class="divisor"><span>ou</span></div>
+
+            <button type="button" class="botao-biometria">
+              <i class="fa-solid fa-fingerprint"></i> Entrar com biometria
+            </button>
+          </form>
+
+          <footer class="rodape-do-login">
+            <p>Primeiro acesso? <a href="#">Solicite sua senha na secretaria</a></p>
+          </footer>
+
+        </section>
+      </main>
+
+    </div>
+  </body>
+</html>
