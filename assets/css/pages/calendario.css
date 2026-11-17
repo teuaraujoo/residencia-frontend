@@ -1,306 +1,436 @@
+/* ==========================================================================
+   ESTILOS DA TELA DE CALENDÁRIO ACADÊMICO
+   Fiel ao design de referência do Portal do Aluno
+   ========================================================================== */
+
 :root {
-    --ink: #121826;
-    --soft: #4b5468;
-    --muted: #8b93a3;
-    --canvas: #f3f5fa;
-    --surface: #ffffff;
-    --line: #e7eaf1;
-    --navy: #0f1b3d;
-    --prova: #d92d3a;
-    --atividade: #2563eb;
-    --evento: #12935f;
+  --cor-prova: #d92d3a;
+  --cor-atividade: #2563eb;
+  --cor-evento: #12935f;
+  --cor-dia-selecionado: #0f1b3d;
+  --cor-fundo-item: #f4f6fb;
+  --cor-fundo-item-hover: #eef2f9;
+  --cor-borda-suave: #eef1f6;
+  --cor-texto-escuro: #0f172a;
+  --cor-texto-corpo: #334155;
+  --cor-texto-cinza: #64748b;
+  --cor-texto-claro: #94a3b8;
 }
 
-* { box-sizing: border-box; }
-
-body {
-    margin: 0;
-    background: var(--canvas);
-    color: var(--ink);
-    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-    line-height: 1.4;
+/* ==========================================================================
+   1. CABEÇALHO DA PÁGINA
+   ========================================================================== */
+.cabecalho-pagina-calendario {
+  margin-bottom: 1.75rem;
 }
 
-.page {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 40px 24px 56px;
+.cabecalho-pagina-calendario h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--cor-texto-escuro);
+  letter-spacing: -0.02em;
+  margin: 0 0 0.35rem 0;
+  line-height: 1.2;
 }
 
-.topo h1 {
-    margin: 0;
-    font-size: 2rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+.cabecalho-pagina-calendario p {
+  font-size: 0.95rem;
+  color: var(--cor-texto-cinza);
+  margin: 0;
 }
 
-.topo p {
-    margin: 6px 0 28px;
-    color: var(--muted);
-    font-size: 1rem;
+/* ==========================================================================
+   2. ESTRUTURA DO LAYOUT EM DUAS COLUNAS
+   ========================================================================== */
+.layout-calendario {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
+  gap: 1.5rem;
+  align-items: start;
 }
 
-.layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 360px;
-    gap: 24px;
-    align-items: start;
+.coluna-principal-calendario {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
 }
 
-.coluna { display: grid; gap: 24px; }
-
-.card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    padding: 28px;
+.coluna-lateral-calendario {
+  min-width: 0;
 }
 
-.lateral {
-    position: sticky;
-    top: 24px;
-    display: flex;
+/* Card Branco Padrão do Calendário */
+.card-calendario {
+  background-color: #ffffff;
+  border-radius: 20px;
+  padding: 1.75rem 2rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.02);
+  border: 1px solid rgba(226, 232, 240, 0.6);
+}
+
+/* ==========================================================================
+   3. CARD DO MÊS (CALENDÁRIO)
+   ========================================================================== */
+.cabecalho-mes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.titulo-mes {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--cor-texto-escuro);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.titulo-mes .texto-ano {
+  color: var(--cor-texto-claro);
+  font-weight: 400;
+  margin-left: 0.35rem;
+}
+
+.nav-mes {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.botao-nav-mes {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  color: var(--cor-texto-cinza);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.botao-nav-mes:hover {
+  background-color: #f8fafc;
+  color: var(--cor-texto-escuro);
+  border-color: #cbd5e1;
+}
+
+/* Dias da Semana (Dom, Seg, Ter...) */
+.grade-semana {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+
+.grade-semana span {
+  font-size: 0.825rem;
+  font-weight: 500;
+  color: var(--cor-texto-cinza);
+  padding: 0.35rem 0;
+}
+
+/* Grade de Dias do Mês */
+.grade-dias {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem 0.35rem;
+}
+
+.espaco-vazio-dia {
+  height: 56px;
+}
+
+.botao-dia {
+  height: 56px;
+  border-radius: 12px;
+  border: none;
+  background-color: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  position: relative;
+  padding: 0;
+}
+
+.botao-dia:hover:not(.dia-selecionado) {
+  background-color: #f8fafc;
+}
+
+.numero-dia {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--cor-texto-escuro);
+  line-height: 1;
+}
+
+/* Dia Atualmente Selecionado */
+.botao-dia.dia-selecionado {
+  background-color: var(--cor-dia-selecionado) !important;
+  border-radius: 12px;
+}
+
+.botao-dia.dia-selecionado .numero-dia {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Pontinhos Indicadores de Eventos */
+.pontos-dia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 6px;
+}
+
+.ponto-evento {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.ponto-evento.prova {
+  background-color: var(--cor-prova);
+}
+
+.ponto-evento.atividade {
+  background-color: var(--cor-atividade);
+}
+
+.ponto-evento.evento {
+  background-color: var(--cor-evento);
+}
+
+/* Legenda do Calendário */
+.legenda-calendario {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #f1f5f9;
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0;
+}
+
+.legenda-calendario li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--cor-texto-cinza);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   4. CARD DE COMPROMISSOS DO DIA
+   ========================================================================== */
+.titulo-secao-dia {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--cor-texto-escuro);
+  margin: 0 0 1.25rem 0;
+  letter-spacing: -0.01em;
+}
+
+.titulo-secao-dia .data-secundaria {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--cor-texto-cinza);
+  margin-left: 0.5rem;
+}
+
+.lista-compromissos-dia {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.item-compromisso-dia {
+  background-color: var(--cor-fundo-item);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  position: relative;
+  border-left: 4px solid var(--cor-texto-claro);
+  border-top: 0;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.item-compromisso-dia.prova {
+  border-left-color: var(--cor-prova);
+}
+
+.item-compromisso-dia.atividade {
+  border-left-color: var(--cor-atividade);
+}
+
+.item-compromisso-dia.evento {
+  border-left-color: var(--cor-evento);
+}
+
+.titulo-compromisso {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--cor-texto-escuro);
+  margin: 0;
+  line-height: 1.35;
+}
+
+.meta-compromisso {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-size: 0.825rem;
+  color: var(--cor-texto-cinza);
+}
+
+.meta-compromisso .hora-item {
+  font-weight: 500;
+  color: #475569;
+}
+
+.meta-compromisso .local-item {
+  color: var(--cor-texto-cinza);
+}
+
+/* ==========================================================================
+   5. COLUNA LATERAL - PRÓXIMOS COMPROMISSOS
+   ========================================================================== */
+.card-lateral-calendario {
+  position: sticky;
+  top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 120px);
+}
+
+.titulo-proximos {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--cor-texto-escuro);
+  margin: 0 0 1.25rem 0;
+  letter-spacing: -0.01em;
+}
+
+.lista-proximos-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  overflow-y: auto;
+  padding-right: 0.35rem;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.lista-proximos-container::-webkit-scrollbar {
+  width: 5px;
+}
+
+.lista-proximos-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.lista-proximos-container::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+.item-proximo {
+  background-color: var(--cor-fundo-item);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  border-left: 4px solid var(--cor-texto-claro);
+  border-top: 0;
+  border-right: 0;
+  border-bottom: 0;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
+}
+
+.item-proximo:hover {
+  background-color: var(--cor-fundo-item-hover);
+  transform: translateX(2px);
+}
+
+.item-proximo.prova {
+  border-left-color: var(--cor-prova);
+}
+
+.item-proximo.atividade {
+  border-left-color: var(--cor-atividade);
+}
+
+.item-proximo.evento {
+  border-left-color: var(--cor-evento);
+}
+
+.data-proximo {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--cor-texto-cinza);
+  margin-bottom: 0.15rem;
+}
+
+.vazio-mensagem {
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--cor-texto-cinza);
+  font-size: 0.85rem;
+  background-color: var(--cor-fundo-item);
+  border-radius: 12px;
+}
+
+/* ==========================================================================
+   6. RESPONSIVIDADE
+   ========================================================================== */
+@media (max-width: 980px) {
+  .layout-calendario {
+    grid-template-columns: 1fr;
+  }
+
+  .card-lateral-calendario {
+    position: static;
+    max-height: none;
+  }
+
+  .lista-proximos-container {
+    max-height: 480px;
+  }
+}
+
+@media (max-width: 560px) {
+  .card-calendario {
+    padding: 1.25rem 1rem;
+  }
+
+  .botao-dia {
+    height: 48px;
+  }
+
+  .legenda-calendario {
     flex-direction: column;
-    max-height: calc(100vh - 48px);
-}
-
-/* Barra de rolagem lateral dos próximos compromissos */
-.lateral .lista {
-    overflow-y: auto;
-    margin-right: -10px;
-    padding-right: 10px;
-    scrollbar-width: thin;
-    scrollbar-color: #cfd5e1 transparent;
-}
-
-.lateral .lista::-webkit-scrollbar { width: 6px; }
-.lateral .lista::-webkit-scrollbar-track { background: transparent; }
-.lateral .lista::-webkit-scrollbar-thumb { background: #cfd5e1; border-radius: 6px; }
-.lateral .lista::-webkit-scrollbar-thumb:hover { background: var(--muted); }
-
-/* Calendário */
-.mes-cabecalho {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 20px;
-}
-
-.mes {
-    margin: 0;
-    font-size: 1.5rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-}
-
-.mes .ano {
-    color: var(--muted);
-    font-weight: 500;
-    margin-left: 6px;
-}
-
-.nav { display: flex; gap: 8px; }
-
-.nav button {
-    width: 36px;
-    height: 36px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--surface);
-    color: var(--soft);
-    font-size: 1.25rem;
-    line-height: 1;
-    cursor: pointer;
-}
-
-.nav button:hover { background: var(--canvas); }
-
-.semana, .grade {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 6px;
-}
-
-.semana {
-    margin-bottom: 8px;
-    text-align: center;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    color: var(--muted);
-}
-
-.dia {
-    height: 64px;
-    border: 1.5px solid transparent;
-    border-radius: 12px;
-    background: transparent;
-    color: var(--ink);
-    font: inherit;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-}
-
-.dia .numero { font-size: 1rem; font-weight: 600; }
-.dia:hover { background: var(--canvas); }
-
-.dia.selecionado {
-    background: var(--navy);
-    color: #fff;
-}
-
-.dia .pontos { display: flex; gap: 4px; height: 6px; }
-
-.ponto {
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--muted);
-}
-
-.ponto.prova { background: var(--prova); }
-.ponto.atividade { background: var(--atividade); }
-.ponto.evento { background: var(--evento); }
-
-.dia.selecionado .ponto { box-shadow: 0 0 0 1.5px var(--navy); }
-
-.legenda {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 20px;
-    margin: 20px 0 0;
-    padding: 16px 0 0;
-    border-top: 1px solid var(--line);
-    list-style: none;
-    color: var(--muted);
-    font-size: 0.8125rem;
-}
-
-.legenda li { display: flex; align-items: center; gap: 8px; }
-
-/* Listas de compromissos */
-.titulo-secao {
-    margin: 0 0 18px;
-    font-size: 1.25rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-}
-
-.data-secundaria {
-    margin-left: 8px;
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: var(--muted);
-    letter-spacing: 0;
-}
-
-.lista { display: grid; gap: 12px; }
-
-.item {
-    display: block;
-    width: 100%;
-    text-align: left;
-    font: inherit;
-    color: inherit;
-    padding: 14px 16px;
-    border: 0;
-    border-left: 4px solid var(--muted);
-    border-radius: 12px;
-    background: var(--canvas);
-}
-
-button.item { cursor: pointer; }
-button.item:hover { background: #eaeef6; }
-
-.item.prova { border-left-color: var(--prova); }
-.item.atividade { border-left-color: var(--atividade); }
-.item.evento { border-left-color: var(--evento); }
-
-.item .data {
-    display: block;
-    margin-bottom: 2px;
-    font-size: 0.8125rem;
-    font-weight: 500;
-    color: var(--muted);
-}
-
-.item .titulo {
-    display: block;
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 1.3;
-}
-
-.item .meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    margin-top: 6px;
-    font-size: 0.875rem;
-}
-
-.item .hora {
-    font-weight: 600;
-    color: var(--soft);
-    font-variant-numeric: tabular-nums;
-}
-
-.item .local {
-    margin-left: 10px;
-    padding-left: 10px;
-    border-left: 1px solid #cfd5e1;
-    color: var(--muted);
-}
-
-.vazio {
-    margin: 0;
-    padding: 20px;
-    border-radius: 12px;
-    background: var(--canvas);
-    color: var(--muted);
-    text-align: center;
-}
-
-:focus-visible {
-    outline: 3px solid #93b4ff;
-    outline-offset: 2px;
-}
-
-/* Próximos compromissos: barra colorida dentro do retângulo */
-.lateral .item {
-    position: relative;
-    border-left: 0;
-    padding-left: 30px;
-}
-
-.lateral .item::before {
-    content: "";
-    position: absolute;
-    left: 14px;
-    top: 14px;
-    bottom: 14px;
-    width: 4px;
-    border-radius: 4px;
-    background: var(--muted);
-}
-
-.lateral .item.prova::before { background: var(--prova); }
-.lateral .item.atividade::before { background: var(--atividade); }
-.lateral .item.evento::before { background: var(--evento); }
-
-@media (max-width: 920px) {
-    .layout { grid-template-columns: 1fr; }
-    .lateral { position: static; max-height: none; }
-    .lateral .lista { max-height: 420px; }
-}
-
-@media (max-width: 520px) {
-    .page { padding: 24px 14px 40px; }
-    .card { padding: 20px 16px; }
-    .dia { height: 54px; }
-    .semana, .grade { gap: 3px; }
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
 }
