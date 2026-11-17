@@ -1,17 +1,606 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Frequência | Portal do Aluno</title>
-    <link rel="stylesheet" href="../assets/css/global.css">
-    <link rel="stylesheet" href="../assets/css/pages/frequencia.css">
-    <script src="../assets/js/main.js" defer></script>
-    <script src="../assets/js/pages/frequencia.js" defer></script>
-  </head>
-  <body>
-    <main class="page-content">
-      <h2>Frequência</h2>
-    </main>
-  </body>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frequência | Portal do Aluno</title>
+  <!-- Fontes e Ícones FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Estilos do Projeto -->
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/pages/frequencia.css">
+  <!-- Scripts do Projeto -->
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/pages/frequencia.js" defer></script>
+</head>
+
+<body>
+  <!-- CONTEÚDO DA PÁGINA DE FREQUÊNCIA -->
+  <main class="page-content">
+
+    <!-- CABEÇALHO DO MÓDULO (PADRÃO DA TELA DE ATIVIDADES) -->
+    <section class="page-header">
+      <div class="header-title-group">
+        <div class="tags-group">
+          <span class="tag-label">ACOMPANHAMENTO</span>
+        </div>
+        <h1>Frequência</h1>
+        <p>Acompanhe presenças, faltas e atrasos dos residentes no período.</p>
+      </div>
+      <div class="acoes-cabecalho">
+        <button type="button" class="botao-cabecalho secundario">
+          <i class="fa-solid fa-download"></i> Exportar
+        </button>
+        <button type="button" class="botao-cabecalho primario" onclick="abrirChamada()">
+          <i class="fa-solid fa-clipboard-check"></i> Registrar chamada
+        </button>
+      </div>
+    </section>
+
+    <!-- 4 CARDS INFORMATIVOS DE RESUMO -->
+    <section class="grade-resumo" aria-label="Resumo de frequência">
+      <div class="cartao-resumo azul">
+        <div class="topo-resumo">
+          <span>Total de Residentes</span>
+          <div class="icone-resumo"><i class="fa-solid fa-user-doctor"></i></div>
+        </div>
+        <strong class="numero-resumo">42</strong>
+        <small class="legenda-resumo">42 matrículas ativas</small>
+      </div>
+
+      <div class="cartao-resumo verde">
+        <div class="topo-resumo">
+          <span>Presenças</span>
+          <div class="icone-resumo"><i class="fa-regular fa-circle-check"></i></div>
+        </div>
+        <strong class="numero-resumo">1.284</strong>
+        <small class="legenda-resumo"><span class="ponto-cor"></span> 94% de comparecimento</small>
+      </div>
+
+      <div class="cartao-resumo amarelo">
+        <div class="topo-resumo">
+          <span>Atrasos</span>
+          <div class="icone-resumo"><i class="fa-regular fa-clock"></i></div>
+        </div>
+        <strong class="numero-resumo">57</strong>
+        <small class="legenda-resumo"><span class="ponto-cor"></span> 9 na última semana</small>
+      </div>
+
+      <div class="cartao-resumo vermelho">
+        <div class="topo-resumo">
+          <span><i class="fa-solid fa-triangle-exclamation"></i> Faltas</span>
+          <div class="icone-resumo"><i class="fa-regular fa-calendar-xmark"></i></div>
+        </div>
+        <strong class="numero-resumo">38</strong>
+        <small class="legenda-resumo"><span class="ponto-cor"></span> 3 casos críticos</small>
+      </div>
+    </section>
+
+    <!-- BARRA DE BUSCA, FILTROS E LIMPADOR -->
+    <section class="barra-filtros" aria-label="Busca e filtros de frequência">
+      <div class="campo-busca">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" id="campo-busca" placeholder="Buscar residente ou matrícula..."
+          oninput="filtrarFrequencia()">
+      </div>
+      <div class="controles-filtro">
+        <select id="filtro-turma" class="seletor-filtro" onchange="filtrarFrequencia()">
+          <option value="todas">Todas as Turmas</option>
+          <option value="R1">R1</option>
+          <option value="R2">R2</option>
+          <option value="R3">R3</option>
+        </select>
+        <select id="filtro-disciplina" class="seletor-filtro" onchange="filtrarFrequencia()">
+          <option value="todas">Todas as Disciplinas</option>
+          <option value="Banco de Dados">Banco de Dados</option>
+          <option value="Cálculo Numérico">Cálculo Numérico</option>
+          <option value="Engenharia de Software">Engenharia de Software</option>
+          <option value="Redes de Computadores">Redes de Computadores</option>
+          <option value="Tutoria / Mentoria">Tutoria / Mentoria</option>
+        </select>
+        <select id="filtro-status" class="seletor-filtro" onchange="filtrarFrequencia()">
+          <option value="todos">Todos os status</option>
+          <option value="regular">Regular</option>
+          <option value="atencao">Atenção</option>
+          <option value="critico">Crítico</option>
+        </select>
+        <button type="button" class="botao-limpar" onclick="limparFiltros()">
+          <i class="fa-solid fa-rotate-left"></i> Limpar filtros
+        </button>
+      </div>
+    </section>
+
+    <!-- CARD COM A TABELA DE FREQUÊNCIA -->
+    <section class="cartao-tabela" aria-label="Registros de frequência">
+      <div class="topo-tabela">
+        <div class="titulo-tabela">
+          <h2>Registros do período</h2>
+          <small>42 residentes · 1.379 registros</small>
+        </div>
+        <a href="#" class="link-ver-tudo" onclick="return false;">
+          Ver histórico completo <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+
+      <div class="tabela-scroll">
+        <table class="tabela-frequencia">
+          <thead>
+            <tr>
+              <th>Residente</th>
+              <th>Turma</th>
+              <th>Disciplina</th>
+              <th>Presenças</th>
+              <th>Faltas</th>
+              <th>Atrasos</th>
+              <th>Frequência</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="corpo-tabela">
+
+            <tr class="linha-frequencia" data-turma="R2" data-disciplina="Banco de Dados" data-status="regular">
+              <td>
+                <div class="celula-residente">
+                  <div class="avatar-residente">AN</div>
+                  <div>
+                    <strong class="nome-residente">Ana Beatriz Nogueira</strong>
+                    <small class="matricula-residente">2024-1192</small>
+                  </div>
+                </div>
+              </td>
+              <td><span class="tag-turma">R2</span></td>
+              <td>Banco de Dados</td>
+              <td>38</td>
+              <td>1</td>
+              <td>1</td>
+              <td>
+                <div class="celula-frequencia">
+                  <div class="barra-frequencia"><span class="preenchimento" style="width: 95%"></span></div>
+                  <span class="valor-frequencia">95%</span>
+                </div>
+              </td>
+              <td><span class="etiqueta-status verde">Regular</span></td>
+              <td>
+                <div class="celula-acoes">
+                  <button type="button" class="botao-icone"><i class="fa-solid fa-ellipsis"></i></button>
+                  <button type="button" class="botao-detalhes">Ver <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+              </td>
+            </tr>
+
+            <tr class="linha-frequencia" data-turma="R1" data-disciplina="Redes de Computadores" data-status="atencao">
+              <td>
+                <div class="celula-residente">
+                  <div class="avatar-residente">RV</div>
+                  <div>
+                    <strong class="nome-residente">Rafael Toledo Vasques</strong>
+                    <small class="matricula-residente">2024-1204</small>
+                  </div>
+                </div>
+              </td>
+              <td><span class="tag-turma">R1</span></td>
+              <td>Redes de Computadores</td>
+              <td>33</td>
+              <td>5</td>
+              <td>2</td>
+              <td>
+                <div class="celula-frequencia">
+                  <div class="barra-frequencia amarelo"><span class="preenchimento" style="width: 82%"></span></div>
+                  <span class="valor-frequencia">82%</span>
+                </div>
+              </td>
+              <td><span class="etiqueta-status amarelo">Atenção</span></td>
+              <td>
+                <div class="celula-acoes">
+                  <button type="button" class="botao-icone"><i class="fa-solid fa-ellipsis"></i></button>
+                  <button type="button" class="botao-detalhes">Ver <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+              </td>
+            </tr>
+
+            <tr class="linha-frequencia" data-turma="R3" data-disciplina="Engenharia de Software" data-status="regular">
+              <td>
+                <div class="celula-residente">
+                  <div class="avatar-residente">MA</div>
+                  <div>
+                    <strong class="nome-residente">Marina Salles Andrade</strong>
+                    <small class="matricula-residente">2023-0942</small>
+                  </div>
+                </div>
+              </td>
+              <td><span class="tag-turma">R3</span></td>
+              <td>Engenharia de Software</td>
+              <td>40</td>
+              <td>0</td>
+              <td>0</td>
+              <td>
+                <div class="celula-frequencia">
+                  <div class="barra-frequencia"><span class="preenchimento" style="width: 100%"></span></div>
+                  <span class="valor-frequencia">100%</span>
+                </div>
+              </td>
+              <td><span class="etiqueta-status verde">Regular</span></td>
+              <td>
+                <div class="celula-acoes">
+                  <button type="button" class="botao-icone"><i class="fa-solid fa-ellipsis"></i></button>
+                  <button type="button" class="botao-detalhes">Ver <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+              </td>
+            </tr>
+
+            <tr class="linha-frequencia" data-turma="R1" data-disciplina="Cálculo Numérico" data-status="critico">
+              <td>
+                <div class="celula-residente">
+                  <div class="avatar-residente">TB</div>
+                  <div>
+                    <strong class="nome-residente">Thiago Menezes Bastos</strong>
+                    <small class="matricula-residente">2024-1231</small>
+                  </div>
+                </div>
+              </td>
+              <td><span class="tag-turma">R1</span></td>
+              <td>Cálculo Numérico</td>
+              <td>28</td>
+              <td>9</td>
+              <td>3</td>
+              <td>
+                <div class="celula-frequencia">
+                  <div class="barra-frequencia vermelho"><span class="preenchimento" style="width: 70%"></span></div>
+                  <span class="valor-frequencia">70%</span>
+                </div>
+              </td>
+              <td><span class="etiqueta-status vermelho">Crítico</span></td>
+              <td>
+                <div class="celula-acoes">
+                  <button type="button" class="botao-icone"><i class="fa-solid fa-ellipsis"></i></button>
+                  <button type="button" class="botao-detalhes">Ver <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+              </td>
+            </tr>
+
+            <tr class="linha-frequencia" data-turma="R2" data-disciplina="Tutoria / Mentoria" data-status="regular">
+              <td>
+                <div class="celula-residente">
+                  <div class="avatar-residente">CL</div>
+                  <div>
+                    <strong class="nome-residente">Camila Ferreira Lopes</strong>
+                    <small class="matricula-residente">2024-1198</small>
+                  </div>
+                </div>
+              </td>
+              <td><span class="tag-turma">R2</span></td>
+              <td>Tutoria / Mentoria</td>
+              <td>37</td>
+              <td>2</td>
+              <td>1</td>
+              <td>
+                <div class="celula-frequencia">
+                  <div class="barra-frequencia"><span class="preenchimento" style="width: 92%"></span></div>
+                  <span class="valor-frequencia">92%</span>
+                </div>
+              </td>
+              <td><span class="etiqueta-status verde">Regular</span></td>
+              <td>
+                <div class="celula-acoes">
+                  <button type="button" class="botao-icone"><i class="fa-solid fa-ellipsis"></i></button>
+                  <button type="button" class="botao-detalhes">Ver <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+              </td>
+            </tr>
+
+            <tr class="linha-frequencia" data-turma="R3" data-disciplina="Banco de Dados" data-status="regular">
+              <td>
+                <div class="celula-residente">
+                  <div class="avatar-residente">LR</div>
+                  <div>
+                    <strong class="nome-residente">Lucas Prado Rezende</strong>
+                    <small class="matricula-residente">2023-0876</small>
+                  </div>
+                </div>
+              </td>
+              <td><span class="tag-turma">R3</span></td>
+              <td>Banco de Dados</td>
+              <td>36</td>
+              <td>3</td>
+              <td>1</td>
+              <td>
+                <div class="celula-frequencia">
+                  <div class="barra-frequencia"><span class="preenchimento" style="width: 90%"></span></div>
+                  <span class="valor-frequencia">90%</span>
+                </div>
+              </td>
+              <td><span class="etiqueta-status verde">Regular</span></td>
+              <td>
+                <div class="celula-acoes">
+                  <button type="button" class="botao-icone"><i class="fa-solid fa-ellipsis"></i></button>
+                  <button type="button" class="botao-detalhes">Ver <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+              </td>
+            </tr>
+
+            <tr class="linha-frequencia" data-turma="R1" data-disciplina="Engenharia de Software" data-status="atencao">
+              <td>
+                <div class="celula-residente">
+                  <div class="avatar-residente">IL</div>
+                  <div>
+                    <strong class="nome-residente">Isadora Camargo Lima</strong>
+                    <small class="matricula-residente">2024-1215</small>
+                  </div>
+                </div>
+              </td>
+              <td><span class="tag-turma">R1</span></td>
+              <td>Engenharia de Software</td>
+              <td>34</td>
+              <td>4</td>
+              <td>2</td>
+              <td>
+                <div class="celula-frequencia">
+                  <div class="barra-frequencia amarelo"><span class="preenchimento" style="width: 85%"></span></div>
+                  <span class="valor-frequencia">85%</span>
+                </div>
+              </td>
+              <td><span class="etiqueta-status amarelo">Atenção</span></td>
+              <td>
+                <div class="celula-acoes">
+                  <button type="button" class="botao-icone"><i class="fa-solid fa-ellipsis"></i></button>
+                  <button type="button" class="botao-detalhes">Ver <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+              </td>
+            </tr>
+
+            <tr class="linha-frequencia" data-turma="R3" data-disciplina="Redes de Computadores" data-status="regular">
+              <td>
+                <div class="celula-residente">
+                  <div class="avatar-residente">PA</div>
+                  <div>
+                    <strong class="nome-residente">Pedro Henrique Assis</strong>
+                    <small class="matricula-residente">2023-0911</small>
+                  </div>
+                </div>
+              </td>
+              <td><span class="tag-turma">R3</span></td>
+              <td>Redes de Computadores</td>
+              <td>39</td>
+              <td>1</td>
+              <td>0</td>
+              <td>
+                <div class="celula-frequencia">
+                  <div class="barra-frequencia"><span class="preenchimento" style="width: 97%"></span></div>
+                  <span class="valor-frequencia">97%</span>
+                </div>
+              </td>
+              <td><span class="etiqueta-status verde">Regular</span></td>
+              <td>
+                <div class="celula-acoes">
+                  <button type="button" class="botao-icone"><i class="fa-solid fa-ellipsis"></i></button>
+                  <button type="button" class="botao-detalhes">Ver <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rodape-tabela">
+        <span id="contador-tabela">Mostrando 8 de 8 residentes</span>
+        <div class="paginacao">
+          <button type="button" class="pagina-item"><i class="fa-solid fa-chevron-left"></i></button>
+          <button type="button" class="pagina-item ativo">1</button>
+          <button type="button" class="pagina-item">2</button>
+          <button type="button" class="pagina-item">3</button>
+          <button type="button" class="pagina-item"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCOS DE APOIO: GRÁFICO POR DISCIPLINA E ALERTAS -->
+    <section class="grade-apoio">
+
+      <div class="cartao-bloco">
+        <div class="topo-bloco">
+          <h3>Frequência por disciplina</h3>
+          <small>Semestre 2026.2</small>
+        </div>
+
+        <div class="linha-barra">
+          <span class="rotulo-barra">Banco de Dados</span>
+          <div class="trilha">
+            <div class="trilha-preenchida" style="width: 94%"></div>
+          </div>
+          <span class="valor-barra">94%</span>
+        </div>
+        <div class="linha-barra">
+          <span class="rotulo-barra">Engenharia de Software</span>
+          <div class="trilha">
+            <div class="trilha-preenchida" style="width: 91%"></div>
+          </div>
+          <span class="valor-barra">91%</span>
+        </div>
+        <div class="linha-barra">
+          <span class="rotulo-barra">Redes de Computadores</span>
+          <div class="trilha">
+            <div class="trilha-preenchida amarelo" style="width: 88%"></div>
+          </div>
+          <span class="valor-barra">88%</span>
+        </div>
+        <div class="linha-barra">
+          <span class="rotulo-barra">Tutoria / Mentoria</span>
+          <div class="trilha">
+            <div class="trilha-preenchida" style="width: 96%"></div>
+          </div>
+          <span class="valor-barra">96%</span>
+        </div>
+        <div class="linha-barra">
+          <span class="rotulo-barra">Cálculo Numérico</span>
+          <div class="trilha">
+            <div class="trilha-preenchida vermelho" style="width: 79%"></div>
+          </div>
+          <span class="valor-barra">79%</span>
+        </div>
+      </div>
+
+      <aside class="cartao-alertas vermelho">
+        <div class="topo-bloco">
+          <h3><i class="fa-solid fa-triangle-exclamation"></i> Alertas</h3>
+          <span class="etiqueta-status">3 pendentes</span>
+        </div>
+
+        <div class="item-alerta">
+          <span class="ponto-cor"></span>
+          <div>
+            <strong>Thiago Menezes Bastos</strong>
+            <p>9 faltas em Cálculo Numérico — limite de 6 excedido.</p>
+            <small>17/11/2026</small>
+          </div>
+        </div>
+
+        <div class="item-alerta">
+          <span class="ponto-cor"></span>
+          <div>
+            <strong>Rafael Toledo Vasques</strong>
+            <p>3 faltas consecutivas em Redes de Computadores.</p>
+            <small>14/11/2026</small>
+          </div>
+        </div>
+
+        <div class="item-alerta">
+          <span class="ponto-cor"></span>
+          <div>
+            <strong>Isadora Camargo Lima</strong>
+            <p>85% de frequência, próxima do mínimo de 75%.</p>
+            <small>11/11/2026</small>
+          </div>
+        </div>
+      </aside>
+
+    </section>
+  </main>
+
+  <!-- TELA (MODAL) DE REGISTRO DE CHAMADA -->
+  <dialog id="modal-chamada" class="modal-chamada" onclick="fecharAoClicarFora(event)">
+    <div class="conteudo-modal">
+
+      <header class="cabecalho-modal">
+        <div class="identificacao-modal">
+          <span class="etiqueta-status azul">Chamada aberta</span>
+          <span class="codigo-atividade">• BD401 · 17/11/2026</span>
+        </div>
+        <button type="button" class="botao-fechar-modal" onclick="fecharChamada()" aria-label="Fechar chamada">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </header>
+
+      <div class="corpo-modal">
+        <h2>Registrar chamada — Banco de Dados</h2>
+
+        <div class="campo-form">
+          <label for="chamada-turma">Disciplina e turma</label>
+          <select id="chamada-turma" class="seletor-filtro">
+            <option>Banco de Dados · R2</option>
+            <option>Banco de Dados · R3</option>
+          </select>
+        </div>
+
+        <div class="lista-chamada">
+          <div class="linha-chamada">
+            <div class="celula-residente">
+              <div class="avatar-residente">AN</div>
+              <div>
+                <strong class="nome-residente">Ana Beatriz Nogueira</strong>
+                <small class="matricula-residente">2024-1192</small>
+              </div>
+            </div>
+            <div class="grupo-presenca">
+              <button type="button" class="opcao-presenca" onclick="marcarPresenca(this, 'presente')">Presente</button>
+              <button type="button" class="opcao-presenca" onclick="marcarPresenca(this, 'atrasado')">Atrasado</button>
+              <button type="button" class="opcao-presenca" onclick="marcarPresenca(this, 'ausente')">Ausente</button>
+            </div>
+          </div>
+
+          <div class="linha-chamada">
+            <div class="celula-residente">
+              <div class="avatar-residente">CL</div>
+              <div>
+                <strong class="nome-residente">Camila Ferreira Lopes</strong>
+                <small class="matricula-residente">2024-1198</small>
+              </div>
+            </div>
+            <div class="grupo-presenca">
+              <button type="button" class="opcao-presenca" onclick="marcarPresenca(this, 'presente')">Presente</button>
+              <button type="button" class="opcao-presenca" onclick="marcarPresenca(this, 'atrasado')">Atrasado</button>
+              <button type="button" class="opcao-presenca" onclick="marcarPresenca(this, 'ausente')">Ausente</button>
+            </div>
+          </div>
+
+          <div class="linha-chamada">
+            <div class="celula-residente">
+              <div class="avatar-residente">LR</div>
+              <div>
+                <strong class="nome-residente">Lucas Prado Rezende</strong>
+                <small class="matricula-residente">2023-0876</small>
+              </div>
+            </div>
+            <div class="grupo-presenca">
+              <button type="button" class="opcao-presenca" onclick="marcarPresenca(this, 'presente')">Presente</button>
+              <button type="button" class="opcao-presenca" onclick="marcarPresenca(this, 'atrasado')">Atrasado</button>
+              <button type="button" class="opcao-presenca" onclick="marcarPresenca(this, 'ausente')">Ausente</button>
+            </div>
+          </div>
+
+          <div class="linha-chamada">
+            <div class="celula-residente">
+              <div class="avatar-residente">MA</div>
+              <div>
+                <strong class="nome-residente">Marina Salles Andrade</strong>
+                <small class="matricula-residente">2023-0942</small>
+              </div>
+            </div>
+            <div class="grupo-presenca">
+              <button type="button" class="opcao-presenca" onclick="marcarPresenca(this, 'presente')">Presente</button>
+              <button type="button" class="opcao-presenca" onclick="marcarPresenca(this, 'atrasado')">Atrasado</button>
+              <button type="button" class="opcao-presenca" onclick="marcarPresenca(this, 'ausente')">Ausente</button>
+            </div>
+          </div>
+
+          <div class="linha-chamada">
+            <div class="celula-residente">
+              <div class="avatar-residente">PA</div>
+              <div>
+                <strong class="nome-residente">Pedro Henrique Assis</strong>
+                <small class="matricula-residente">2023-0911</small>
+              </div>
+            </div>
+            <div class="grupo-presenca">
+              <button type="button" class="opcao-presenca" onclick="marcarPresenca(this, 'presente')">Presente</button>
+              <button type="button" class="opcao-presenca" onclick="marcarPresenca(this, 'atrasado')">Atrasado</button>
+              <button type="button" class="opcao-presenca" onclick="marcarPresenca(this, 'ausente')">Ausente</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="rodape-modal">
+        <div class="resumo-chamada" id="resumo-chamada">
+          <span>Presentes: <strong>0</strong></span>
+          <span>Atrasos: <strong>0</strong></span>
+          <span>Faltas: <strong>0</strong></span>
+        </div>
+        <div class="acoes-modal">
+          <button type="button" class="botao-cancelar" onclick="fecharChamada()">Cancelar</button>
+          <button type="button" class="botao-enviar" onclick="fecharChamada()">
+            <i class="fa-solid fa-check"></i> Salvar chamada
+          </button>
+        </div>
+      </footer>
+
+    </div>
+  </dialog>
+</body>
+
 </html>
