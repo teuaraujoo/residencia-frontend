@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página Não Encontrada (404) | Portal do Aluno</title>
+
+  <!-- Fontes e Ícones FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Estilos do Projeto -->
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/pages/erro-404.css">
+
+  <!-- Scripts do Projeto -->
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/pages/erro-404.js" defer></script>
+</head>
+<body>
+  <main class="page-content">
+
+    <div class="pagina-erro-404">
+      <section class="cartao-erro-404" aria-labelledby="titulo-404">
+        
+        <!-- Ícone Ilustrativo -->
+        <div class="icone-ilustracao-erro">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <span class="icone-emblema"><i class="fa-solid fa-question"></i></span>
+        </div>
+
+        <!-- Código do Erro e Títulos -->
+        <span class="numero-erro-404">404</span>
+        <h1 class="titulo-erro-404" id="titulo-404">Página não encontrada</h1>
+        
+        <p class="descricao-erro-404">
+          A página ou recurso acadêmico que você tentou acessar não existe, foi movido ou o endereço digitado está incorreto.
+        </p>
+
+        <!-- Indicador da URL não encontrada -->
+        <div class="caixa-caminho-solicitado" id="caixa-caminho-solicitado">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <span>Endereço solicitado:</span>
+          <code id="texto-caminho-solicitado">/pagina-inexistente.html</code>
+        </div>
+
+        <!-- Botões de Ação -->
+        <div class="acoes-erro-404">
+          <a href="pages/horarios.html" class="botao-acao-erro primario">
+            <i class="fa-solid fa-house"></i> Voltar para o Início
+          </a>
+          <button type="button" class="botao-acao-erro secundario" onclick="voltarPaginaAnterior()">
+            <i class="fa-solid fa-arrow-left"></i> Página Anterior
+          </button>
+        </div>
+
+        <!-- Atalhos Rápidos da Aplicação -->
+        <div class="secao-atalhos-sugeridos">
+          <h2 class="titulo-atalhos-sugeridos">Ou navegue diretamente para:</h2>
+          <div class="lista-atalhos-grid">
+            <a href="pages/horarios.html" class="item-atalho-rapido">
+              <i class="fa-regular fa-clock"></i> Horários
+            </a>
+            <a href="pages/atividades.html" class="item-atalho-rapido">
+              <i class="fa-regular fa-rectangle-list"></i> Atividades
+            </a>
+            <a href="pages/frequencia.html" class="item-atalho-rapido">
+              <i class="fa-solid fa-chart-simple"></i> Frequência
+            </a>
+            <a href="pages/notas.html" class="item-atalho-rapido">
+              <i class="fa-regular fa-clipboard"></i> Notas
+            </a>
+            <a href="pages/calendario.html" class="item-atalho-rapido">
+              <i class="fa-regular fa-calendar-days"></i> Calendário
+            </a>
+            <a href="pages/documentos.html" class="item-atalho-rapido">
+              <i class="fa-regular fa-folder-closed"></i> Documentos
+            </a>
+          </div>
+        </div>
+
+      </section>
+    </div>
+
+  </main>
+</body>
+</html>
