@@ -10,9 +10,9 @@
   --bg-surface: #ffffff;
   --border-color: #e2e8f0;
   --text-title: #0f172a;
-  --text-body: #334155;
-  --text-muted: #64748b;
-  --text-light: #94a3b8;
+  --text-body: #1e293b;
+  --text-muted: #475569;
+  --text-light: #64748b;
   --radius-md: 8px;
   --radius-lg: 12px;
   --font-main: 'Inter', system-ui, -apple-system, sans-serif;
@@ -49,6 +49,17 @@ button {
   cursor: pointer;
   font: inherit;
   background: none;
+}
+
+/* Foco visível global para navegação por teclado */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 /* ==========================================================================
@@ -91,6 +102,9 @@ button {
    3. BARRA SUPERIOR (TOPBAR)
    ========================================================================== */
 .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
   height: 64px;
   justify-content: space-between;
   padding: 0 2rem;
@@ -100,35 +114,38 @@ button {
 }
 
 .topbar-actions {
-  gap: 1rem;
+  gap: 0.85rem;
 }
 
 .semester-pill {
   gap: 0.5rem;
   background: #f8fafc;
   border: 1px solid var(--border-color);
-  padding: 0.35rem 0.85rem;
+  padding: 0.38rem 0.9rem;
   border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-body);
 }
 
 .status-indicator {
   width: 7px;
   height: 7px;
-  background: #10b981;
+  background: #16a34a;
   border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .btn-icon {
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   display: grid;
   place-items: center;
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   position: relative;
 }
 
@@ -137,12 +154,13 @@ button {
   top: -3px;
   right: -3px;
   background: #dc2626;
-  color: #fff;
-  font-size: 0.65rem;
+  color: #ffffff;
+  font-size: 0.68rem;
   font-weight: 700;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 3px;
+  border-radius: 999px;
   display: grid;
   place-items: center;
   border: 2px solid var(--bg-surface);
@@ -150,7 +168,14 @@ button {
 
 .user-profile {
   gap: 0.65rem;
+  padding: 0.25rem 0.4rem;
+  border-radius: var(--radius-md);
   cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.user-profile:hover {
+  background-color: #f8fafc;
 }
 
 .avatar {
@@ -158,6 +183,7 @@ button {
   height: 36px;
   border-radius: 50%;
   object-fit: cover;
+  flex-shrink: 0;
 }
 
 .user-details {
@@ -166,7 +192,7 @@ button {
 }
 
 .user-name {
-  font-size: 0.825rem;
+  font-size: 0.85rem;
   font-weight: 700;
   color: var(--text-title);
   display: flex;
@@ -175,7 +201,7 @@ button {
 }
 
 .user-id {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
 }
 
@@ -190,7 +216,7 @@ button {
 
 .item-dropdown-topo .btn-icon {
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .item-dropdown-topo .btn-icon:hover,
@@ -201,25 +227,23 @@ button {
 }
 
 .user-profile[aria-expanded="true"] {
-  opacity: 0.9;
+  background-color: #f1f5f9;
 }
 
 /* Base do Menu Dropdown */
 .menu-dropdown {
   position: absolute;
-  top: calc(100% + 14px);
+  top: calc(100% + 12px);
   right: 0;
   background-color: #ffffff;
-  border-radius: 16px;
-  border: 1px solid rgba(226, 232, 240, 0.9);
-  box-shadow: 0 12px 32px -4px rgba(15, 23, 42, 0.12), 0 4px 8px -2px rgba(15, 23, 42, 0.04);
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 12px 28px -4px rgba(15, 23, 42, 0.12), 0 4px 8px -2px rgba(15, 23, 42, 0.04);
   z-index: 1000;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(-8px);
-  transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-              visibility 0.2s;
+  transform: translateY(-6px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
   pointer-events: none;
   overflow: hidden;
 }
@@ -245,7 +269,7 @@ button {
 
 /* Cabeçalho do Dropdown */
 .cabecalho-dropdown {
-  padding: 1.15rem 1.25rem;
+  padding: 1.1rem 1.25rem;
   border-bottom: 1px solid #f1f5f9;
   background-color: #ffffff;
 }
@@ -272,7 +296,7 @@ button {
 
 .subtitulo-dropdown {
   display: block;
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   color: var(--text-muted);
   margin-top: 0.2rem;
 }
@@ -283,29 +307,27 @@ button {
 }
 
 .pill-contador-nao-lidas {
-  background-color: #eff6ff;
+  background-color: var(--primary-light);
   color: var(--primary);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 700;
   padding: 0.15rem 0.55rem;
   border-radius: 999px;
-  border: 1px solid #bfdbfe;
+  border: 1px solid var(--primary-border);
 }
 
 .botao-marcar-lidas {
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-weight: 600;
   color: var(--primary);
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  transition: color 0.15s ease;
+  padding: 0.25rem 0.45rem;
+  border-radius: 6px;
+  transition: color 0.15s ease, background-color 0.15s ease;
 }
 
 .botao-marcar-lidas:hover {
   color: var(--primary-hover);
-  text-decoration: underline;
+  background-color: var(--primary-light);
 }
 
 /* Corpo com Rolagem Fina */
@@ -336,20 +358,20 @@ button {
 
 .item-faq {
   background-color: #f8fafc;
-  border: 1px solid #eef2f6;
+  border: 1px solid var(--border-color);
   border-radius: 10px;
   overflow: hidden;
-  transition: all 0.2s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .item-faq[open] {
-  background-color: #eff6ff;
-  border-color: #bfdbfe;
+  background-color: var(--primary-light);
+  border-color: var(--primary-border);
 }
 
 .item-faq summary {
   padding: 0.8rem 1rem;
-  font-size: 0.825rem;
+  font-size: 0.84rem;
   font-weight: 600;
   color: var(--text-title);
   cursor: pointer;
@@ -368,7 +390,7 @@ button {
 .icone-seta-faq {
   font-size: 0.75rem;
   color: var(--text-muted);
-  transition: transform 0.2s ease;
+  transition: transform 0.18s ease;
   flex-shrink: 0;
 }
 
@@ -379,7 +401,7 @@ button {
 
 .item-faq p {
   padding: 0 1rem 0.85rem 1rem;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: var(--text-body);
   line-height: 1.5;
   margin: 0;
@@ -398,7 +420,7 @@ button {
   align-items: flex-start;
   gap: 0.85rem;
   padding: 0.95rem 1.25rem;
-  border-bottom: 1px solid #f8fafc;
+  border-bottom: 1px solid #f1f5f9;
   cursor: pointer;
   transition: background-color 0.15s ease;
   position: relative;
@@ -409,7 +431,7 @@ button {
 }
 
 .item-notificacao.nao-lida {
-  background-color: #fbfcfe;
+  background-color: #f8fbff;
 }
 
 .item-notificacao.nao-lida:hover {
@@ -444,7 +466,7 @@ button {
 
 .icone-notificacao.aviso {
   background-color: #fffbeb;
-  color: #d97706;
+  color: #b45309;
 }
 
 .conteudo-notificacao {
@@ -454,7 +476,7 @@ button {
 
 .titulo-notificacao {
   display: block;
-  font-size: 0.825rem;
+  font-size: 0.84rem;
   font-weight: 600;
   color: var(--text-title);
   margin-bottom: 0.2rem;
@@ -462,7 +484,7 @@ button {
 }
 
 .descricao-notificacao {
-  font-size: 0.775rem;
+  font-size: 0.8rem;
   color: var(--text-muted);
   line-height: 1.4;
   margin: 0 0 0.35rem 0;
@@ -472,7 +494,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--text-light);
 }
 
@@ -489,12 +511,12 @@ button {
   padding: 2.5rem 1.5rem;
   text-align: center;
   color: var(--text-muted);
-  font-size: 0.85rem;
+  font-size: 0.86rem;
 }
 
 .notificacoes-vazias i {
   font-size: 2rem;
-  color: #cbd5e1;
+  color: #94a3b8;
   margin-bottom: 0.65rem;
   display: block;
 }
@@ -503,7 +525,7 @@ button {
    C. DROPDOWN DE USUÁRIO (PERFIL & LOGOUT)
    -------------------------------------------------------------------------- */
 .cabecalho-usuario-dropdown {
-  padding: 1.25rem;
+  padding: 1.2rem;
   display: flex;
   align-items: center;
   gap: 0.85rem;
@@ -516,7 +538,8 @@ button {
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid #ffffff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  flex-shrink: 0;
 }
 
 .dados-usuario-dropdown {
@@ -526,14 +549,14 @@ button {
 }
 
 .nome-completo-usuario {
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 700;
   color: var(--text-title);
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .email-usuario {
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   color: var(--text-muted);
   margin-top: 0.15rem;
   white-space: nowrap;
@@ -542,7 +565,7 @@ button {
 }
 
 .curso-usuario {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--primary);
   font-weight: 600;
   margin-top: 0.25rem;
@@ -555,27 +578,23 @@ button {
 }
 
 .lista-opcoes-usuario {
-  list-style: none;
   padding: 0.5rem 0.65rem;
-  margin: 0;
 }
 
 .item-opcao-usuario {
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  padding: 0.75rem 0.85rem;
+  padding: 0.7rem 0.85rem;
   border-radius: 10px;
   color: var(--text-body);
-  text-decoration: none;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
   font-size: 0.85rem;
 }
 
 .item-opcao-usuario:hover {
   background-color: #f8fafc;
   color: var(--text-title);
-  transform: translateX(2px);
 }
 
 .item-opcao-usuario i {
@@ -596,11 +615,11 @@ button {
 
 .item-opcao-usuario div span {
   font-weight: 600;
-  font-size: 0.825rem;
+  font-size: 0.84rem;
 }
 
 .item-opcao-usuario div small {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--text-light);
   font-weight: 400;
 }
@@ -620,19 +639,17 @@ button {
   padding: 0.75rem;
   border-radius: 10px;
   background-color: #fef2f2;
-  color: #dc2626;
+  color: #b91c1c;
   border: 1px solid #fee2e2;
   font-size: 0.85rem;
   font-weight: 600;
-  cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .botao-sair-conta:hover {
   background-color: #dc2626;
   color: #ffffff;
   border-color: #dc2626;
-  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.2);
 }
 
 /* Rodapé Genérico dos Menus */
@@ -644,23 +661,20 @@ button {
 }
 
 .link-rodape-dropdown {
-  font-size: 0.775rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--primary);
-  text-decoration: none;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  transition: color 0.15s ease;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  transition: color 0.15s ease, background-color 0.15s ease;
 }
 
 .link-rodape-dropdown:hover {
   color: var(--primary-hover);
-  text-decoration: underline;
+  background-color: var(--primary-light);
 }
 
 /* ==========================================================================
@@ -701,11 +715,11 @@ button {
   font-weight: 700;
   font-size: 1.05rem;
   color: var(--primary);
-  line-height: 1.1;
+  line-height: 1.15;
 }
 
 .brand-subtitle {
-  font-size: 0.725rem;
+  font-size: 0.76rem;
   color: var(--text-light);
 }
 
@@ -715,13 +729,11 @@ button {
 
 .menu-heading {
   display: block;
-  font-size: 0.65rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
   color: var(--text-light);
-  letter-spacing: 0.06em;
-  margin-bottom: 0.75rem;
-  padding-left: 0.75rem;
-  text-transform: uppercase;
+  margin-bottom: 0.65rem;
+  padding-left: 0.85rem;
 }
 
 .sidebar-menu ul {
@@ -734,10 +746,10 @@ button {
   gap: 0.85rem;
   padding: 0.65rem 0.85rem;
   border-radius: var(--radius-md);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--text-body);
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .sidebar-menu a i {
@@ -754,12 +766,12 @@ button {
 
 .sidebar-menu li.active a {
   background: var(--primary);
-  color: #fff;
+  color: #ffffff;
   font-weight: 600;
 }
 
 .sidebar-menu li.active a i {
-  color: #fff;
+  color: #ffffff;
 }
 
 .sidebar-menu .badge {
@@ -767,7 +779,7 @@ button {
   background: var(--primary-light);
   color: var(--primary);
   font-weight: 700;
-  font-size: 0.725rem;
+  font-size: 0.75rem;
   padding: 0.15rem 0.55rem;
   border-radius: 999px;
 }
@@ -790,30 +802,30 @@ button {
 .support-header {
   gap: 0.5rem;
   color: var(--primary);
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   font-weight: 700;
   margin-bottom: 0.35rem;
 }
 
 .support-card p {
-  font-size: 0.725rem;
+  font-size: 0.76rem;
   color: var(--text-muted);
-  line-height: 1.35;
+  line-height: 1.4;
   margin-bottom: 0.75rem;
 }
 
 .btn-support {
   width: 100%;
-  background: #fff;
+  background: #ffffff;
   color: var(--primary);
   border: 1px solid var(--primary-border);
-  padding: 0.45rem 0.75rem;
+  padding: 0.5rem 0.75rem;
   border-radius: var(--radius-md);
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-weight: 600;
   justify-content: center;
   gap: 0.4rem;
-  transition: background 0.15s ease;
+  transition: background-color 0.15s ease;
 }
 
 .btn-support:hover {
@@ -821,7 +833,7 @@ button {
 }
 
 .system-version {
-  font-size: 0.7rem;
+  font-size: 0.74rem;
   color: var(--text-light);
   text-align: center;
 }
@@ -847,12 +859,10 @@ button {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.68rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
   color: var(--primary);
-  letter-spacing: 0.05em;
-  margin-bottom: 0.2rem;
-  text-transform: uppercase;
+  margin-bottom: 0.25rem;
 }
 
 .tags-group .bullet {
@@ -860,15 +870,17 @@ button {
 }
 
 .page-header h1 {
-  font-size: 1.75rem;
+  font-size: 1.65rem;
   font-weight: 700;
   color: var(--text-title);
   line-height: 1.2;
 }
 
 .page-header p {
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   color: var(--text-muted);
+  margin-top: 0.25rem;
+  max-width: 65ch;
 }
 
 .acoes-cabecalho {
@@ -876,4 +888,107 @@ button {
   align-items: center;
   gap: 0.65rem;
   flex-shrink: 0;
+}
+
+/* ==========================================================================
+   6. RESPONSIVIDADE GLOBAL E PREFERÊNCIA DE MOVIMENTO
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 210px;
+    min-width: 210px;
+  }
+
+  .main-container {
+    margin-left: 210px;
+    width: calc(100% - 210px);
+  }
+
+  .topbar {
+    padding: 0 1.25rem;
+  }
+
+  .page-content {
+    padding: 1.25rem 1.25rem 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+    padding: 0.85rem 1rem;
+    gap: 0.75rem;
+  }
+
+  .sidebar-brand {
+    padding: 0;
+  }
+
+  .sidebar-menu {
+    margin-top: 0;
+  }
+
+  .menu-heading,
+  .sidebar-footer {
+    display: none;
+  }
+
+  .sidebar-menu ul {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 0.2rem;
+    gap: 0.35rem;
+  }
+
+  .sidebar-menu a {
+    white-space: nowrap;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .main-container {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .topbar {
+    padding: 0 1rem;
+  }
+
+  .semester-pill {
+    display: none;
+  }
+
+  .page-content {
+    padding: 1.25rem 1rem 2.5rem;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .user-profile,
+  .item-dropdown-topo .btn-icon,
+  .menu-dropdown,
+  .botao-marcar-lidas,
+  .item-faq,
+  .icone-seta-faq,
+  .item-notificacao,
+  .item-opcao-usuario,
+  .botao-sair-conta,
+  .link-rodape-dropdown,
+  .sidebar-menu a,
+  .btn-support {
+    transition: none;
+  }
 }

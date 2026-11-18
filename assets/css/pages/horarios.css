@@ -1,75 +1,62 @@
+/* ==========================================================================
+   BOTÕES, MARCADORES E BADGES DE STATUS
+   ========================================================================== */
 .btn-action-ghost {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    font-weight: 600;
-    font-size: 0.75rem;
-    padding: 0.4rem 0.85rem;
-    border-radius: var(--radius-md);
-    transition: opacity 0.15s ease;
-}
-
-.btn-action-ghost {
+    gap: 0.45rem;
     background-color: #f1f5f9;
-    color: var(--text-muted);
-    font-size: 0.725rem;
+    color: #1e293b;
+    font-weight: 600;
+    font-size: 0.8rem;
+    padding: 0.5rem 0.9rem;
+    min-height: 36px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background-color 0.15s ease;
 }
 
-/* Badges e Marcadores */
+.btn-action-ghost:hover {
+    background-color: #e2e8f0;
+}
+
+/* Foco visível consistente para navegação por teclado */
+.btn-action-ghost:focus-visible,
+.tab-btn:focus-visible,
+.filter-select:focus-visible,
+.subject-card:focus-visible,
+.btn-close-modal:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Badges reservadas exclusivamente para os 4 status da legenda */
 .badge-status {
-    font-size: 0.58rem;
-    font-weight: 700;
-    padding: 0.15rem 0.4rem;
-    border-radius: 4px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.16rem 0.55rem;
+    border-radius: 999px;
     white-space: nowrap;
-    text-transform: uppercase;
-}
-
-.badge-blue {
-    background-color: #2563eb;
-    color: #ffffff;
 }
 
 .badge-green {
-    background-color: #10b981;
-    color: #ffffff;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
+    background-color: #dcfce7;
+    color: #15803d;
 }
 
-.badge-green i {
-    font-size: 0.35rem;
+.badge-blue {
+    background-color: #dbeafe;
+    color: #1d4ed8;
 }
 
 .badge-orange {
-    background-color: #ea580c;
-    color: #ffffff;
+    background-color: #ffedd5;
+    color: #c2410c;
 }
 
 .badge-red {
-    background-color: #dc2626;
-    color: #ffffff;
-}
-
-.badge-gray {
-    background-color: #e2e8f0;
-    color: #475569;
-}
-
-.badge-purple {
-    background-color: #e0e7ff;
-    color: #4338ca;
-}
-
-.badge-info {
-    background-color: #e0f2fe;
-    color: #0369a1;
-}
-
-.badge-light-blue {
-    background-color: #dbeafe;
-    color: #1e40af;
+    background-color: #fee2e2;
+    color: #b91c1c;
 }
 
 .dot {
@@ -77,6 +64,7 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
+    flex-shrink: 0;
 }
 
 .dot.green {
@@ -100,80 +88,23 @@
    ========================================================================== */
 .page-header {
     display: flex;
+    flex-direction: column;
     align-items: flex-start;
-    justify-content: space-between;
     margin-bottom: 1.25rem;
 }
 
-.tags-group {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: 0.68rem;
-    font-weight: 700;
-    color: var(--primary);
-    letter-spacing: 0.05em;
-    margin-bottom: 0.2rem;
-}
-
-.tags-group .bullet {
-    color: var(--text-light);
-}
-
 .page-header h1 {
-    font-size: 1.75rem;
+    font-size: 1.65rem;
     font-weight: 700;
     color: var(--text-title);
+    line-height: 1.2;
 }
 
 .page-header p {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-}
-
-.academic-link-selector {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0.3rem;
-}
-
-.selector-label {
-    font-size: 0.65rem;
-    font-weight: 700;
-    color: var(--text-muted);
-    letter-spacing: 0.05em;
-}
-
-.selector-box {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    padding: 0.4rem 0.8rem;
-}
-
-.avatar-initials {
-    width: 26px;
-    height: 26px;
-    background-color: #dbeafe;
-    color: var(--primary);
-    font-weight: 700;
-    font-size: 0.75rem;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-
-.selector-box select {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--text-title);
-    cursor: pointer;
+    font-size: 0.9rem;
+    color: #334155;
+    margin-top: 0.3rem;
+    max-width: 65ch;
 }
 
 /* ==========================================================================
@@ -184,7 +115,7 @@
     border: 1px solid var(--border-color);
     border-radius: var(--radius-lg);
     padding: 1rem 1.25rem;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
 }
 
 .filter-controls {
@@ -208,25 +139,33 @@
 }
 
 .filter-label {
-    font-size: 0.75rem;
+    font-size: 0.82rem;
     font-weight: 600;
-    color: var(--text-muted);
+    color: #1e293b;
 }
 
 .day-tabs {
     display: flex;
     background-color: #f1f5f9;
-    padding: 0.2rem;
+    padding: 0.25rem;
     border-radius: var(--radius-md);
     gap: 0.2rem;
 }
 
 .tab-btn {
-    font-size: 0.725rem;
+    font-size: 0.8rem;
     font-weight: 500;
-    padding: 0.35rem 0.7rem;
-    border-radius: var(--radius-sm);
-    color: var(--text-muted);
+    padding: 0.4rem 0.8rem;
+    min-height: 32px;
+    border-radius: 6px;
+    color: #334155;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tab-btn:hover {
+    color: var(--text-title);
+    background-color: rgba(255, 255, 255, 0.6);
 }
 
 .tab-btn.active {
@@ -238,27 +177,29 @@
 .filter-select {
     background-color: var(--bg-surface);
     border: 1px solid var(--border-color);
-    padding: 0.4rem 0.75rem;
+    padding: 0.45rem 0.75rem;
+    min-height: 36px;
     border-radius: var(--radius-md);
-    font-size: 0.75rem;
+    font-size: 0.82rem;
     color: var(--text-title);
+    cursor: pointer;
 }
 
 .legend-bar {
     gap: 1.25rem;
     padding-top: 0.75rem;
-    font-size: 0.725rem;
+    font-size: 0.8rem;
 }
 
 .legend-title {
-    font-weight: 700;
-    color: var(--text-muted);
-    font-size: 0.65rem;
+    font-weight: 600;
+    color: #334155;
 }
 
 .legend-item {
-    gap: 0.35rem;
-    color: var(--text-body);
+    gap: 0.4rem;
+    color: #1e293b;
+    font-weight: 500;
 }
 
 /* ==========================================================================
@@ -266,10 +207,10 @@
    ========================================================================== */
 .schedule-table-wrapper {
     background-color: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
     overflow: hidden;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     margin-bottom: 2rem;
 }
 
@@ -280,21 +221,42 @@
     table-layout: fixed;
 }
 
+/* Permite que o Safari estique os cards (height: 100%) até a base da célula */
+.schedule-table tbody tr {
+    height: 1px;
+}
+
 .schedule-table th {
     background-color: #f8fafc;
-    border-bottom: 1px solid #e2e8f0;
-    border-right: 1px solid #e2e8f0;
-    padding: 0.75rem 0.6rem;
-    font-size: 0.68rem;
+    border-bottom: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    padding: 0.85rem 0.75rem;
+    font-size: 0.82rem;
     font-weight: 700;
-    color: #64748b;
-    letter-spacing: 0.05em;
+    color: #1e293b;
     text-align: left;
 }
 
 .schedule-table th.col-time {
-    width: 90px;
+    width: 100px;
     text-align: center;
+}
+
+.schedule-table th.is-today {
+    background-color: #eff6ff;
+    color: var(--primary);
+}
+
+.today-badge {
+    display: inline-block;
+    margin-left: 0.4rem;
+    background-color: var(--primary);
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    vertical-align: middle;
 }
 
 .schedule-table th:last-child,
@@ -303,164 +265,160 @@
 }
 
 .schedule-table td {
-    border-bottom: 1px solid #e2e8f0;
-    border-right: 1px solid #e2e8f0;
-    padding: 0.4rem;
+    border-bottom: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    padding: 0.45rem;
     vertical-align: top;
-    height: 110px;
+    height: 106px;
+}
+
+.schedule-table td.col-today {
+    background-color: #f8fbff;
 }
 
 .schedule-table tr:last-child td {
     border-bottom: none;
 }
 
-.cell-time {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+/* Mantém a célula como table-cell nativo para preservar as bordas no Safari */
+.schedule-table td.cell-time {
     background-color: #f8fafc;
     text-align: center;
-    height: 100%;
+    vertical-align: middle;
+}
+
+.cell-time strong,
+.cell-time span,
+.cell-time small {
+    display: block;
 }
 
 .cell-time strong {
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     font-weight: 700;
-    color: #0f172a;
-    line-height: 1.1;
+    color: var(--text-title);
+    line-height: 1.15;
 }
 
 .cell-time span {
-    font-size: 0.725rem;
-    color: #64748b;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #334155;
 }
 
 .cell-time small {
-    font-size: 0.58rem;
-    font-weight: 700;
-    color: #94a3b8;
-    margin-top: 0.25rem;
-    letter-spacing: 0.03em;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #475569;
+    margin-top: 0.3rem;
 }
 
-/* Cartões de Aula */
+/* ==========================================================================
+   CARTÕES DE AULA (MINIMALISTAS E INTERATIVOS)
+   ========================================================================== */
 .subject-card {
-    background-color: #f8fafc;
+    background-color: #ffffff;
     border: 1px solid #e2e8f0;
+    border-left: 4px solid #cbd5e1;
     border-radius: 8px;
-    padding: 0.55rem 0.65rem;
+    padding: 0.65rem 0.75rem;
     height: 100%;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.subject-card:hover {
+    background-color: #f8fafc;
+    border-color: #94a3b8;
 }
 
 .card-top {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
-    gap: 0.25rem;
-    margin-bottom: 0.2rem;
+    gap: 0.35rem;
+    min-height: 22px;
 }
 
-.card-top h4 {
-    font-size: 0.775rem;
+.card-modality {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #475569;
+}
+
+.subject-card h4 {
+    font-size: 0.9rem;
     font-weight: 700;
-    color: #0f172a;
+    color: var(--text-title);
     line-height: 1.25;
+    margin: 0.25rem 0;
 }
 
-.meta-item {
-    font-size: 0.68rem;
-    color: #64748b;
+.card-room {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #334155;
     display: flex;
     align-items: center;
     gap: 0.35rem;
-    line-height: 1.3;
-}
-
-.meta-item i {
-    font-size: 0.7rem;
-    width: 12px;
-    text-align: center;
-}
-
-.meta-item.bold {
-    font-weight: 700;
-}
-
-.note-item {
-    font-size: 0.625rem;
-    color: #64748b;
     margin-top: auto;
-    line-height: 1.2;
 }
 
-/* Variações de Cores das Aulas */
-.subject-card.card-next {
-    background-color: #ebf3ff;
-    border-color: #bedbfe;
+.card-room i {
+    font-size: 0.75rem;
+    color: #475569;
+    flex-shrink: 0;
 }
 
-.subject-card.card-next .meta-item,
-.subject-card.card-next .meta-item i {
-    color: #2563eb;
-}
-
+/* Destaques sutis apenas por borda lateral */
 .subject-card.card-green {
-    background-color: #d1fae5;
-    border-color: #a7f3d0;
+    border-left-color: #16a34a;
 }
 
-.text-green,
-.subject-card.card-green h4,
-.subject-card.card-green .meta-item,
-.subject-card.card-green .meta-item i {
-    color: #065f46 !important;
+.subject-card.card-next {
+    border-left-color: var(--primary);
 }
 
 .subject-card.card-orange {
-    background-color: #ffedd5;
-    border-color: #fed7aa;
-}
-
-.text-orange,
-.subject-card.card-orange h4,
-.subject-card.card-orange .meta-item.text-orange {
-    color: #c2410c !important;
+    border-left-color: #ea580c;
 }
 
 .subject-card.card-red {
-    background-color: #fee2e2;
-    border-color: #fecaca;
+    border-left-color: #dc2626;
+    background-color: #fefafa;
 }
 
-.text-red,
-.subject-card.card-red h4,
-.subject-card.card-red .note-item.text-red {
-    color: #991b1b !important;
+.subject-card.card-red:hover {
+    background-color: #fef2f2;
 }
 
-/* Intervalo e Vazio */
+.subject-card.card-red h4 {
+    color: #7f1d1d;
+}
+
+/* ==========================================================================
+   INTERVALO, HORÁRIO LIVRE E ESTADO VAZIO
+   ========================================================================== */
 .row-break td {
-    height: 38px;
-    background-color: #f1f5f9;
-    border-top: 1px solid #e2e8f0;
-    border-bottom: 1px solid #e2e8f0;
+    height: 40px;
+    background-color: #f8fafc;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
 }
 
 .cell-break-content {
     text-align: center;
-    font-size: 0.68rem;
-    font-weight: 700;
-    color: #64748b;
-    letter-spacing: 0.05em;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #334155;
 }
 
 .cell-break-content i {
-    margin: 0 0.35rem;
-    color: #94a3b8;
+    margin-right: 0.35rem;
+    color: #475569;
 }
 
 .dashed-box {
@@ -471,31 +429,172 @@
     justify-content: center;
     border: 1px dashed #cbd5e1;
     border-radius: 8px;
-    color: #94a3b8;
     text-align: center;
-    padding: 0.3rem;
-    background-color: #ffffff;
+    padding: 0.45rem;
+    background-color: #f8fafc;
 }
 
 .dashed-box i {
     font-size: 0.95rem;
-    margin-bottom: 0.2rem;
-    color: #94a3b8;
+    margin-bottom: 0.25rem;
+    color: #475569;
 }
 
 .dashed-box span {
-    font-size: 0.68rem;
+    font-size: 0.8rem;
     font-weight: 600;
-    color: #64748b;
+    color: #1e293b;
 }
 
 .dashed-box small {
-    font-size: 0.6rem;
-    color: #94a3b8;
+    font-size: 0.74rem;
+    color: #475569;
+}
+
+.schedule-table td.empty-schedule-cell {
+    height: auto;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+}
+
+.empty-schedule-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    max-width: 380px;
+    margin: 0 auto;
+}
+
+.empty-schedule-state i {
+    font-size: 1.5rem;
+    color: #64748b;
+}
+
+.empty-schedule-state strong {
+    font-size: 0.95rem;
+    color: var(--text-title);
+}
+
+.empty-schedule-state p {
+    font-size: 0.84rem;
+    color: #475569;
+    margin-bottom: 0.35rem;
 }
 
 /* ==========================================================================
-   RESPONSIVIDADE (TABLET E MOBILE)
+   MODAL DE DETALHES DA AULA
+   ========================================================================== */
+.class-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.48);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 1000;
+}
+
+.class-modal-backdrop[hidden],
+.modal-note-box[hidden] {
+    display: none !important;
+}
+
+.class-modal-card {
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    width: 100%;
+    max-width: 420px;
+    padding: 1.5rem;
+    box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.16);
+}
+
+.class-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.85rem;
+}
+
+.btn-close-modal {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #334155;
+    background-color: #f1f5f9;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-close-modal:hover {
+    background-color: #e2e8f0;
+    color: var(--text-title);
+}
+
+.class-modal-body h2 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-title);
+    line-height: 1.3;
+}
+
+.modal-class-type {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin-top: 0.2rem;
+    margin-bottom: 1rem;
+}
+
+.modal-details-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.modal-details-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.88rem;
+    color: #1e293b;
+}
+
+.modal-details-list i {
+    width: 16px;
+    text-align: center;
+    color: #475569;
+}
+
+.modal-note-box {
+    margin-top: 1rem;
+    padding: 0.75rem 0.85rem;
+    border-radius: var(--radius-md);
+    background-color: #f8fafc;
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    font-size: 0.84rem;
+    color: #1e293b;
+    line-height: 1.45;
+}
+
+.modal-note-box i {
+    color: var(--primary);
+    margin-top: 0.15rem;
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE E PREFERÊNCIA DE MOVIMENTO
    ========================================================================== */
 @media (max-width: 1024px) {
     .filter-controls {
@@ -507,46 +606,21 @@
         -webkit-overflow-scrolling: touch;
     }
 
-    /* Aplica largura mínima apenas quando "Todos" os dias estão visíveis */
     .schedule-table:has(th:nth-child(3)) {
         min-width: 820px;
     }
 
-    /* Fixa a coluna de horários à esquerda durante a rolagem horizontal */
     .schedule-table th.col-time,
     .schedule-table td.cell-time {
         position: sticky;
         left: 0;
         z-index: 2;
         background-color: #f8fafc;
-        box-shadow: 1px 0 0 #e2e8f0;
-    }
-
-    .schedule-table .row-break td.cell-time {
-        background-color: #f1f5f9;
+        box-shadow: 1px 0 0 var(--border-color);
     }
 }
 
 @media (max-width: 768px) {
-    .page-header {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 1rem;
-    }
-
-    .academic-link-selector {
-        align-items: flex-start;
-    }
-
-    .selector-box {
-        width: 100%;
-    }
-
-    .selector-box select {
-        width: 100%;
-        min-width: 0;
-    }
-
     .filter-controls {
         flex-direction: column;
         align-items: stretch;
@@ -564,6 +638,12 @@
     .tab-btn {
         flex: 1 1 auto;
         text-align: center;
+        min-height: 38px;
+    }
+
+    .filter-select,
+    .btn-action-ghost {
+        min-height: 40px;
     }
 
     .filter-select {
@@ -587,6 +667,15 @@
     }
 
     .schedule-table th.col-time {
-        width: 74px;
+        width: 82px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-action-ghost,
+    .tab-btn,
+    .subject-card,
+    .btn-close-modal {
+        transition: none;
     }
 }
