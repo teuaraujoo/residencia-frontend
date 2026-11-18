@@ -180,6 +180,490 @@ button {
 }
 
 /* ==========================================================================
+   3.1. MENUS DROPDOWN DO CABEÇALHO (FAQ, NOTIFICAÇÕES E USUÁRIO)
+   ========================================================================== */
+.item-dropdown-topo {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.item-dropdown-topo .btn-icon {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.item-dropdown-topo .btn-icon:hover,
+.item-dropdown-topo .btn-icon[aria-expanded="true"] {
+  background-color: var(--primary-light);
+  color: var(--primary);
+  border-color: var(--primary-border);
+}
+
+.user-profile[aria-expanded="true"] {
+  opacity: 0.9;
+}
+
+/* Base do Menu Dropdown */
+.menu-dropdown {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  background-color: #ffffff;
+  border-radius: 16px;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 12px 32px -4px rgba(15, 23, 42, 0.12), 0 4px 8px -2px rgba(15, 23, 42, 0.04);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.2s;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.menu-dropdown.aberto {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Dimensões Específicas */
+.menu-dropdown-faq,
+.menu-dropdown-notificacoes {
+  width: 390px;
+  max-width: calc(100vw - 32px);
+}
+
+.menu-dropdown-usuario {
+  width: 320px;
+  max-width: calc(100vw - 32px);
+}
+
+/* Cabeçalho do Dropdown */
+.cabecalho-dropdown {
+  padding: 1.15rem 1.25rem;
+  border-bottom: 1px solid #f1f5f9;
+  background-color: #ffffff;
+}
+
+.cabecalho-dropdown.flex-entre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.titulo-grupo-dropdown {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cabecalho-dropdown h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-title);
+  margin: 0;
+}
+
+.subtitulo-dropdown {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+.icone-destaque-azul {
+  color: var(--primary);
+  font-size: 1.1rem;
+}
+
+.pill-contador-nao-lidas {
+  background-color: #eff6ff;
+  color: var(--primary);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid #bfdbfe;
+}
+
+.botao-marcar-lidas {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--primary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.15s ease;
+}
+
+.botao-marcar-lidas:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
+
+/* Corpo com Rolagem Fina */
+.corpo-dropdown {
+  max-height: 380px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.corpo-dropdown::-webkit-scrollbar {
+  width: 5px;
+}
+
+.corpo-dropdown::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   A. DROPDOWN DE FAQ (DÚVIDAS FREQUENTES)
+   -------------------------------------------------------------------------- */
+.corpo-faq {
+  padding: 0.75rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.item-faq {
+  background-color: #f8fafc;
+  border: 1px solid #eef2f6;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.item-faq[open] {
+  background-color: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+.item-faq summary {
+  padding: 0.8rem 1rem;
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: var(--text-title);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  list-style: none;
+  user-select: none;
+}
+
+.item-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.icone-seta-faq {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.item-faq[open] .icone-seta-faq {
+  transform: rotate(180deg);
+  color: var(--primary);
+}
+
+.item-faq p {
+  padding: 0 1rem 0.85rem 1rem;
+  font-size: 0.8rem;
+  color: var(--text-body);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   B. DROPDOWN DE NOTIFICAÇÕES
+   -------------------------------------------------------------------------- */
+.lista-notificacoes {
+  display: flex;
+  flex-direction: column;
+}
+
+.item-notificacao {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.95rem 1.25rem;
+  border-bottom: 1px solid #f8fafc;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  position: relative;
+}
+
+.item-notificacao:hover {
+  background-color: #f8fafc;
+}
+
+.item-notificacao.nao-lida {
+  background-color: #fbfcfe;
+}
+
+.item-notificacao.nao-lida:hover {
+  background-color: #f1f5f9;
+}
+
+.icone-notificacao {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.icone-notificacao.nota {
+  background-color: #eff6ff;
+  color: #2563eb;
+}
+
+.icone-notificacao.prazo {
+  background-color: #fef2f2;
+  color: #dc2626;
+}
+
+.icone-notificacao.documento {
+  background-color: #ecfdf5;
+  color: #059669;
+}
+
+.icone-notificacao.aviso {
+  background-color: #fffbeb;
+  color: #d97706;
+}
+
+.conteudo-notificacao {
+  flex: 1;
+  min-width: 0;
+}
+
+.titulo-notificacao {
+  display: block;
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: var(--text-title);
+  margin-bottom: 0.2rem;
+  line-height: 1.3;
+}
+
+.descricao-notificacao {
+  font-size: 0.775rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+  margin: 0 0 0.35rem 0;
+}
+
+.tempo-notificacao {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.7rem;
+  color: var(--text-light);
+}
+
+.ponto-nao-lida {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  flex-shrink: 0;
+  margin-top: 0.4rem;
+}
+
+.notificacoes-vazias {
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.notificacoes-vazias i {
+  font-size: 2rem;
+  color: #cbd5e1;
+  margin-bottom: 0.65rem;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   C. DROPDOWN DE USUÁRIO (PERFIL & LOGOUT)
+   -------------------------------------------------------------------------- */
+.cabecalho-usuario-dropdown {
+  padding: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  background-color: #f8fafc;
+}
+
+.avatar-dropdown {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.dados-usuario-dropdown {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nome-completo-usuario {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-title);
+  line-height: 1.2;
+}
+
+.email-usuario {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.curso-usuario {
+  font-size: 0.72rem;
+  color: var(--primary);
+  font-weight: 600;
+  margin-top: 0.25rem;
+}
+
+.divisor-dropdown {
+  height: 1px;
+  background-color: #f1f5f9;
+  width: 100%;
+}
+
+.lista-opcoes-usuario {
+  list-style: none;
+  padding: 0.5rem 0.65rem;
+  margin: 0;
+}
+
+.item-opcao-usuario {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 10px;
+  color: var(--text-body);
+  text-decoration: none;
+  transition: all 0.15s ease;
+  font-size: 0.85rem;
+}
+
+.item-opcao-usuario:hover {
+  background-color: #f8fafc;
+  color: var(--text-title);
+  transform: translateX(2px);
+}
+
+.item-opcao-usuario i {
+  font-size: 1rem;
+  color: var(--text-muted);
+  width: 20px;
+  text-align: center;
+}
+
+.item-opcao-usuario:hover i {
+  color: var(--primary);
+}
+
+.item-opcao-usuario div {
+  display: flex;
+  flex-direction: column;
+}
+
+.item-opcao-usuario div span {
+  font-weight: 600;
+  font-size: 0.825rem;
+}
+
+.item-opcao-usuario div small {
+  font-size: 0.72rem;
+  color: var(--text-light);
+  font-weight: 400;
+}
+
+/* Botão Sair da Conta */
+.rodape-usuario-dropdown {
+  padding: 0.65rem;
+  background-color: #ffffff;
+}
+
+.botao-sair-conta {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.75rem;
+  border-radius: 10px;
+  background-color: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fee2e2;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.botao-sair-conta:hover {
+  background-color: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.2);
+}
+
+/* Rodapé Genérico dos Menus */
+.rodape-dropdown {
+  padding: 0.75rem 1.25rem;
+  background-color: #f8fafc;
+  border-top: 1px solid #f1f5f9;
+  text-align: center;
+}
+
+.link-rodape-dropdown {
+  font-size: 0.775rem;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.15s ease;
+}
+
+.link-rodape-dropdown:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
    4. NAVBAR LATERAL ESQUERDA (SIDEBAR)
    ========================================================================== */
 .sidebar {
