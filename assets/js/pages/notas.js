@@ -54,12 +54,12 @@ function criarDisciplina(disciplina) {
         <header class="cabecalho-disciplina">
           <div class="identidade-disciplina">
             <span class="sigla">${disciplina.sigla}</span>
-            <div><div class="nome-disciplina">${disciplina.nome}<span class="codigo">${disciplina.codigo} · 40h</span></div>
-            <div class="detalhes-disciplina">${disciplina.professor} · ${disciplina.turma}</div></div>
+            <div><div class="nome-disciplina">${disciplina.nome}</div>
+            <div class="detalhes-disciplina">${disciplina.codigo} · Disciplina concluída</div></div>
           </div>
           <div class="nota-disciplina"><small>Média consolidada</small><strong>${disciplina.media}</strong><span class="estado">${disciplina.estado}</span></div>
         </header>
-        <div class="bimestres"><div class="bimestre"><div class="cabecalho-bimestre"><span>Trabalho concluído</span><span class="media-bimestre">Nota: ${disciplina.media}</span></div>${criarLinhas(disciplina.notas1)}<div class="rodape-bimestre"><span>${disciplina.lancamento}</span><strong>${disciplina.observacao}</strong></div></div></div>
+        <details class="detalhes-avaliacoes"><summary>Ver notas e detalhes</summary><div class="detalhes-extra"><p>${disciplina.professor} · ${disciplina.turma}</p><div class="bimestres"><div class="bimestre"><div class="cabecalho-bimestre"><span>Trabalho concluído</span><span class="media-bimestre">Nota: ${disciplina.media}</span></div>${criarLinhas(disciplina.notas1)}<div class="rodape-bimestre"><span>${disciplina.lancamento}</span><strong>${disciplina.observacao}</strong></div></div></div></div></details>
       </article>`;
   }
 
@@ -68,16 +68,16 @@ function criarDisciplina(disciplina) {
       <header class="cabecalho-disciplina">
         <div class="identidade-disciplina">
           <span class="sigla">${disciplina.sigla}</span>
-          <div><div class="nome-disciplina">${disciplina.nome}<span class="codigo">${disciplina.codigo} · 80h</span></div>
-          <div class="detalhes-disciplina">${disciplina.professor} · ${disciplina.turma}</div></div>
+          <div><div class="nome-disciplina">${disciplina.nome}</div>
+          <div class="detalhes-disciplina">${disciplina.codigo}</div></div>
         </div>
         <div class="nota-disciplina"><small>Média parcial</small><strong>${disciplina.media}</strong><span class="estado">${disciplina.estado}</span></div>
       </header>
       ${disciplina.risco ? `<div class="aviso-disciplina"><span>Você precisa de pelo menos 7,4 na Prova Oficial 2 para alcançar média semestral 7,0 e evitar o exame final.</span><button type="button" class="simular-disciplina">Simular cenário</button></div>` : ""}
-      <div class="bimestres">
+      <details class="detalhes-avaliacoes"><summary>Ver notas e detalhes</summary><div class="detalhes-extra"><p>${disciplina.professor} · ${disciplina.turma}</p><div class="bimestres">
         <section class="bimestre"><div class="cabecalho-bimestre"><span>1º bimestre · Concluído</span><span class="media-bimestre">Nota: ${disciplina.mediaBimestre}</span></div>${criarLinhas(disciplina.notas1)}<div class="rodape-bimestre"><span>${disciplina.lancamento}</span><strong>${disciplina.observacao}</strong></div></section>
         <section class="bimestre"><div class="cabecalho-bimestre"><span>2º bimestre · ${disciplina.situacao}</span><span class="media-bimestre">${disciplina.minimo}</span></div>${criarLinhas(disciplina.notas2)}<div class="rodape-bimestre"><span>Previsão de fechamento: 27/11</span><strong>Consulte o calendário acadêmico</strong></div></section>
-      </div>
+      </div></div></details>
     </article>`;
 }
 
@@ -142,3 +142,8 @@ document.querySelectorAll("[data-aviso]").forEach((botao) => {
 });
 
 atualizarDisciplinas();
+
+
+
+
+
