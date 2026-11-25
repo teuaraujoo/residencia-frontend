@@ -48,10 +48,8 @@
           <strong>Secretaria Virtual</strong>
         </div>
         <p>Atendimento rápido para protocolos e suporte ao acadêmico.</p>
-        <button class="btn-support"><i class="fa-regular fa-file-lines"></i> Emitir Atestado</button>
-      </div>
-      <div class="system-version">
-        Ano Letivo 2026 • v2.4
+        <button type="button" class="btn-support" id="botao-emitir-atestado-sidebar"
+          onclick="abrirModalEmitirAtestado()"><i class="fa-regular fa-file-lines"></i> Emitir Atestado</button>
       </div>
     </div>
   </aside>
@@ -61,21 +59,14 @@
     <header class="topbar">
       <div class="semester-pill">
         <span class="status-indicator"></span>
-        Semestre 2026/2 — Engenharia de Software
+        Semestre 2026/2 — 3° ano do EM
       </div>
 
       <div class="topbar-actions">
         <!-- 1. DROPDOWN DE FAQ / AJUDA -->
         <div class="item-dropdown-topo" id="container-dropdown-faq">
-          <button
-            type="button"
-            class="btn-icon"
-            id="botao-dropdown-faq"
-            aria-expanded="false"
-            aria-haspopup="true"
-            aria-label="Central de Ajuda e Dúvidas Frequentes"
-            onclick="alternarDropdownMenu('faq')"
-          >
+          <button type="button" class="btn-icon" id="botao-dropdown-faq" aria-expanded="false" aria-haspopup="true"
+            aria-label="Central de Ajuda e Dúvidas Frequentes" onclick="alternarDropdownMenu('faq')">
             <i class="fa-regular fa-circle-question"></i>
           </button>
 
@@ -95,7 +86,8 @@
                   <i class="fa-solid fa-chevron-down icone-seta-faq"></i>
                 </summary>
                 <p>
-                  Acesse o menu <strong>Documentos</strong> na barra lateral e clique em "PDF" ou "Visualizar" no card de Declaração de Matrícula para download imediato autenticado com QR Code.
+                  Acesse o menu <strong>Documentos</strong> na barra lateral e clique em "PDF" ou "Visualizar" no card
+                  de Declaração de Matrícula para download imediato autenticado com QR Code.
                 </p>
               </details>
 
@@ -105,7 +97,8 @@
                   <i class="fa-solid fa-chevron-down icone-seta-faq"></i>
                 </summary>
                 <p>
-                  Atestados médicos ou comprovantes legais devem ser anexados na <strong>Secretaria Virtual</strong> em até 72 horas úteis após a data do afastamento.
+                  Atestados médicos ou comprovantes legais devem ser anexados na <strong>Secretaria Virtual</strong> em
+                  até 72 horas úteis após a data do afastamento.
                 </p>
               </details>
 
@@ -115,7 +108,8 @@
                   <i class="fa-solid fa-chevron-down icone-seta-faq"></i>
                 </summary>
                 <p>
-                  A aprovação direta requer média semestral igual ou superior a <strong>7,0</strong> e frequência mínima de <strong>75%</strong> das aulas lecionadas no período.
+                  A aprovação direta requer média semestral igual ou superior a <strong>7,0</strong> e frequência mínima
+                  de <strong>75%</strong> das aulas lecionadas no período.
                 </p>
               </details>
 
@@ -125,7 +119,8 @@
                   <i class="fa-solid fa-chevron-down icone-seta-faq"></i>
                 </summary>
                 <p>
-                  Os plantões e horários de monitoria são atualizados semanalmente no card lateral da tela de <strong>Atividades</strong> e divulgados pelos docentes no AVA.
+                  Os plantões e horários de monitoria são atualizados semanalmente no card lateral da tela de
+                  <strong>Atividades</strong> e divulgados pelos docentes no AVA.
                 </p>
               </details>
 
@@ -135,7 +130,8 @@
                   <i class="fa-solid fa-chevron-down icone-seta-faq"></i>
                 </summary>
                 <p>
-                  O estudante tem até <strong>48 horas</strong> após a publicação oficial da nota no portal para solicitar a revisão fundamentada ao professor responsável.
+                  O estudante tem até <strong>48 horas</strong> após a publicação oficial da nota no portal para
+                  solicitar a revisão fundamentada ao professor responsável.
                 </p>
               </details>
             </div>
@@ -150,15 +146,8 @@
 
         <!-- 2. DROPDOWN DE NOTIFICAÇÕES -->
         <div class="item-dropdown-topo" id="container-dropdown-notificacoes">
-          <button
-            type="button"
-            class="btn-icon btn-notification"
-            id="botao-dropdown-notificacoes"
-            aria-expanded="false"
-            aria-haspopup="true"
-            aria-label="Notificações acadêmicas"
-            onclick="alternarDropdownMenu('notificacoes')"
-          >
+          <button type="button" class="btn-icon btn-notification" id="botao-dropdown-notificacoes" aria-expanded="false"
+            aria-haspopup="true" aria-label="Notificações acadêmicas" onclick="alternarDropdownMenu('notificacoes')">
             <i class="fa-regular fa-bell"></i>
             <span class="notification-badge" id="badge-contador-notificacoes">3</span>
           </button>
@@ -181,7 +170,8 @@
                 </div>
                 <div class="conteudo-notificacao">
                   <strong class="titulo-notificacao">Nova nota publicada</strong>
-                  <p class="descricao-notificacao">Prof. Marcos Vinícius lançou as notas da Prova Oficial 1 de Engenharia de Requisitos.</p>
+                  <p class="descricao-notificacao">Prof. Marcos Vinícius lançou as notas da Prova Oficial 1 de
+                    Engenharia de Requisitos.</p>
                   <span class="tempo-notificacao"><i class="fa-regular fa-clock"></i> Há 25 minutos</span>
                 </div>
                 <span class="ponto-nao-lida"></span>
@@ -193,7 +183,8 @@
                 </div>
                 <div class="conteudo-notificacao">
                   <strong class="titulo-notificacao">Prazo de Entrega Próximo</strong>
-                  <p class="descricao-notificacao">O Trabalho Prático 2 de Banco de Dados encerra amanhã às 23:59 no AVA.</p>
+                  <p class="descricao-notificacao">O Trabalho Prático 2 de Banco de Dados encerra amanhã às 23:59 no
+                    AVA.</p>
                   <span class="tempo-notificacao"><i class="fa-regular fa-clock"></i> Há 2 horas</span>
                 </div>
                 <span class="ponto-nao-lida"></span>
@@ -205,7 +196,8 @@
                 </div>
                 <div class="conteudo-notificacao">
                   <strong class="titulo-notificacao">Histórico Escolar emitido</strong>
-                  <p class="descricao-notificacao">Sua solicitação de emissão digital do histórico foi concluída com sucesso.</p>
+                  <p class="descricao-notificacao">Sua solicitação de emissão digital do histórico foi concluída com
+                    sucesso.</p>
                   <span class="tempo-notificacao"><i class="fa-regular fa-clock"></i> Ontem às 16:40</span>
                 </div>
                 <span class="ponto-nao-lida"></span>
@@ -217,7 +209,8 @@
                 </div>
                 <div class="conteudo-notificacao">
                   <strong class="titulo-notificacao">Aviso de Sala de Aula</strong>
-                  <p class="descricao-notificacao">A aula de Redes de Computadores foi transferida temporariamente para o Laboratório 04.</p>
+                  <p class="descricao-notificacao">A aula de Redes de Computadores foi transferida temporariamente para
+                    o Laboratório 04.</p>
                   <span class="tempo-notificacao"><i class="fa-regular fa-clock"></i> Há 3 dias</span>
                 </div>
               </div>
@@ -233,17 +226,9 @@
 
         <!-- 3. DROPDOWN DE USUÁRIO (PERFIL E LOGOUT) -->
         <div class="item-dropdown-topo" id="container-dropdown-usuario">
-          <div
-            class="user-profile"
-            id="botao-dropdown-usuario"
-            aria-expanded="false"
-            aria-haspopup="true"
-            role="button"
-            tabindex="0"
-            aria-label="Menu do usuário Lucas Albuquerque"
-            onclick="alternarDropdownMenu('usuario')"
-            onkeydown="tratarTecladoUsuario(event)"
-          >
+          <div class="user-profile" id="botao-dropdown-usuario" aria-expanded="false" aria-haspopup="true" role="button"
+            tabindex="0" aria-label="Menu do usuário Lucas Albuquerque" onclick="alternarDropdownMenu('usuario')"
+            onkeydown="tratarTecladoUsuario(event)">
             <img src="../assets/images/profile.png" alt="Lucas Albuquerque Perfil" class="avatar">
             <div class="user-details">
               <span class="user-name">Lucas Albuquerque <i class="fa-solid fa-chevron-down"></i></span>
@@ -256,42 +241,12 @@
               <img src="../assets/images/profile.png" alt="Foto de perfil" class="avatar-dropdown">
               <div class="dados-usuario-dropdown">
                 <strong class="nome-completo-usuario">Lucas Albuquerque</strong>
-                <span class="email-usuario">lucas.albuquerque@academico.edu.br</span>
-                <span class="curso-usuario">Engenharia de Software • 6º Período</span>
+                <span class="email-usuario">lucas@email.com</span>
+                <span class="curso-usuario">3° ano do EM</span>
               </div>
             </div>
 
             <div class="divisor-dropdown"></div>
-
-            <ul class="lista-opcoes-usuario">
-              <li>
-                <a href="#" class="item-opcao-usuario" onclick="abrirModalUsuario('perfil', event)">
-                  <i class="fa-regular fa-id-card"></i>
-                  <div>
-                    <span>Meus Dados Cadastrais</span>
-                    <small>Matrícula, CPF e dados acadêmicos</small>
-                  </div>
-                </a>
-              </li>
-              <li>
-                <a href="#" class="item-opcao-usuario" onclick="abrirModalUsuario('seguranca', event)">
-                  <i class="fa-solid fa-shield-halved"></i>
-                  <div>
-                    <span>Segurança & Senha</span>
-                    <small>Alteração de senha e credenciais</small>
-                  </div>
-                </a>
-              </li>
-              <li>
-                <a href="#" class="item-opcao-usuario" onclick="abrirModalUsuario('preferencias', event)">
-                  <i class="fa-solid fa-sliders"></i>
-                  <div>
-                    <span>Preferências</span>
-                    <small>Avisos, e-mail e tema da interface</small>
-                  </div>
-                </a>
-              </li>
-            </ul>
 
             <div class="divisor-dropdown"></div>
 

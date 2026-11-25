@@ -992,3 +992,431 @@ select:focus-visible,
     transition: none;
   }
 }
+
+/* ==========================================================================
+   7. MODAL GLOBAL DE EMISSÃO DE ATESTADO (SIDEBAR) E TOAST
+   ========================================================================== */
+.modal-atestado {
+  margin: auto;
+  width: min(680px, 94vw);
+  max-height: 90vh;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background-color: var(--bg-surface);
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.25);
+  padding: 0;
+  overflow-y: auto;
+  color: var(--text-body);
+}
+
+.modal-atestado::backdrop {
+  background-color: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.conteudo-modal-atestado {
+  display: flex;
+  flex-direction: column;
+}
+
+.cabecalho-modal-atestado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.4rem;
+  border-bottom: 1px solid var(--border-color);
+  background-color: #f8fafc;
+}
+
+.titulo-modal-atestado {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.titulo-modal-atestado i {
+  font-size: 1.15rem;
+  color: var(--primary);
+}
+
+.titulo-modal-atestado h2 {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-title);
+  margin: 0;
+}
+
+.botao-fechar-atestado {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #e2e8f0;
+  color: var(--text-muted);
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.botao-fechar-atestado:hover {
+  background-color: #cbd5e1;
+  color: var(--text-title);
+}
+
+.etapas-atestado {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  padding: 0.85rem 1.4rem;
+  background-color: #ffffff;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.etapa-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-light);
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--radius-md);
+  background-color: #f8fafc;
+  border: 1px solid transparent;
+}
+
+.etapa-item .etapa-numero {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #e2e8f0;
+  color: var(--text-muted);
+  display: grid;
+  place-items: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.etapa-item.ativa {
+  background-color: var(--primary-light);
+  border-color: var(--primary-border);
+  color: var(--primary);
+}
+
+.etapa-item.ativa .etapa-numero {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.etapa-item.concluida {
+  background-color: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #047857;
+}
+
+.etapa-item.concluida .etapa-numero {
+  background-color: #10b981;
+  color: #ffffff;
+}
+
+.corpo-modal-atestado {
+  padding: 1.35rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.modal-atestado [hidden],
+.corpo-modal-atestado[hidden],
+.rodape-modal-atestado[hidden] {
+  display: none !important;
+}
+
+.campo-atestado {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.campo-atestado label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-title);
+}
+
+.campo-atestado select,
+.campo-atestado input,
+.campo-atestado textarea {
+  width: 100%;
+  padding: 0.62rem 0.85rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background-color: #f8fafc;
+  font-size: 0.84rem;
+  font-family: inherit;
+  color: var(--text-title);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.campo-atestado select:focus,
+.campo-atestado input:focus,
+.campo-atestado textarea:focus {
+  border-color: var(--primary);
+  background-color: #ffffff;
+  outline: none;
+}
+
+.campo-atestado input[readonly] {
+  color: var(--text-muted);
+  background-color: #f1f5f9;
+  cursor: default;
+}
+
+.opcao-checkbox-atestado {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.82rem;
+  color: var(--text-body);
+  cursor: pointer;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-md);
+  background-color: #f8fafc;
+  border: 1px solid var(--border-color);
+}
+
+.opcao-checkbox-atestado input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+}
+
+.papel-timbrado-atestado {
+  background-color: #ffffff;
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.65rem;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.cabecalho-folha-atestado {
+  text-align: center;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1.2rem;
+}
+
+.cabecalho-folha-atestado i {
+  font-size: 1.85rem;
+  color: var(--primary);
+  margin-bottom: 0.3rem;
+}
+
+.cabecalho-folha-atestado h4 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-title);
+  letter-spacing: 0.03em;
+}
+
+.cabecalho-folha-atestado span {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.titulo-folha-atestado {
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-title);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 1rem;
+}
+
+.texto-folha-atestado {
+  font-size: 0.86rem;
+  line-height: 1.7;
+  color: #334155;
+  text-align: justify;
+  margin-bottom: 1rem;
+}
+
+.assinatura-folha-atestado {
+  margin-top: 1.4rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed #cbd5e1;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.assinatura-folha-atestado strong {
+  display: block;
+  color: var(--text-title);
+  font-size: 0.8rem;
+}
+
+.confirmacao-atestado {
+  text-align: center;
+  padding: 1.25rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.icone-sucesso-atestado {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background-color: #ecfdf5;
+  color: #10b981;
+  display: grid;
+  place-items: center;
+  font-size: 1.8rem;
+  border: 2px solid #a7f3d0;
+}
+
+.confirmacao-atestado h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-title);
+}
+
+.confirmacao-atestado p {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  max-width: 46ch;
+}
+
+.resumo-protocolo-atestado {
+  width: 100%;
+  background-color: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  text-align: left;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+}
+
+.linha-protocolo-atestado {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid #eef2f7;
+}
+
+.linha-protocolo-atestado:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.linha-protocolo-atestado span {
+  color: var(--text-muted);
+}
+
+.linha-protocolo-atestado strong {
+  color: var(--text-title);
+}
+
+.rodape-modal-atestado {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding: 0.95rem 1.4rem;
+  border-top: 1px solid var(--border-color);
+  background-color: #f8fafc;
+}
+
+.botao-atestado {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.botao-atestado.primario {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.botao-atestado.primario:hover {
+  background-color: var(--primary-hover);
+}
+
+.botao-atestado.secundario {
+  background-color: #ffffff;
+  color: var(--primary);
+  border: 1px solid var(--primary-border);
+}
+
+.botao-atestado.secundario:hover {
+  background-color: var(--primary-light);
+}
+
+.botao-atestado.neutro {
+  background-color: transparent;
+  color: var(--text-muted);
+}
+
+.botao-atestado.neutro:hover {
+  background-color: #e2e8f0;
+  color: var(--text-title);
+}
+
+.toast-portal {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background-color: #0f172a;
+  color: #ffffff;
+  padding: 0.8rem 1.2rem;
+  border-radius: var(--radius-md);
+  font-size: 0.82rem;
+  font-weight: 500;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  z-index: 9999;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast-portal.ativo {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast-portal i {
+  color: #10b981;
+}
+
+@media (max-width: 600px) {
+  .etapas-atestado {
+    grid-template-columns: 1fr;
+  }
+
+  .rodape-modal-atestado {
+    justify-content: stretch;
+  }
+
+  .botao-atestado {
+    width: 100%;
+  }
+}
