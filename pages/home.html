@@ -1,17 +1,476 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home | Portal do Aluno</title>
-    <link rel="stylesheet" href="../assets/css/global.css">
-    <link rel="stylesheet" href="../assets/css/pages/documentos.css">
-    <script src="../assets/css/pages/home.css" defer></script>
-    <script src="../assets/js/pages/home.js" defer></script>
-  </head>
-  <body>
-    <main class="page-content">
-      <h2>Home</h2>
-    </main>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Início | Portal do Aluno</title>
+
+  <!-- Fontes e Ícones FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Estilos do Projeto -->
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/pages/home.css">
+
+  <!-- Scripts do Projeto -->
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/pages/home.js" defer></script>
+</head>
+<body>
+  <!-- CONTEÚDO PRINCIPAL DA HOME (O layout global é injetado pelo main.js) -->
+  <main class="page-content">
+
+    <!-- CABEÇALHO DA PÁGINA COM SAUDAÇÃO E AÇÕES -->
+    <header class="page-header cabecalho-home">
+      <div class="header-title-group">
+        <div class="tags-group">
+          <span class="tag-label">PORTAL DO ALUNO</span>
+          <span class="bullet">•</span>
+          <span id="texto-data-hoje">Quarta-feira, 18 de novembro de 2026</span>
+        </div>
+        <h1 id="texto-saudacao-usuario">Olá, Lucas!</h1>
+        <p>Acompanhe suas aulas de hoje, prazos de entrega e seu rendimento acadêmico no semestre 2026/2.</p>
+      </div>
+
+      <div class="acoes-cabecalho">
+        <a href="calendario.html" class="botao-cabecalho">
+          <i class="fa-regular fa-calendar-days"></i> Calendário
+        </a>
+        <button type="button" class="botao-cabecalho primario" onclick="abrirAmbienteVirtual(event)">
+          <i class="fa-solid fa-graduation-cap"></i> Acessar AVA
+        </button>
+      </div>
+    </header>
+
+    <!-- 4 CARDS DE RESUMO E MÉTRICAS ACADÊMICAS -->
+    <section class="grade-metricas-home" aria-label="Métricas do semestre">
+      <div class="cartao-metrica azul">
+        <div class="topo-metrica">
+          <span class="titulo-metrica">Coeficiente Geral (CRG)</span>
+          <div class="icone-metrica"><i class="fa-solid fa-chart-line"></i></div>
+        </div>
+        <div class="valor-metrica">
+          8,6 <span class="variacao-positiva">+0,4</span>
+        </div>
+        <span class="detalhe-metrica">
+          <span class="ponto-status verde"></span> Acima da média do curso (7,4)
+        </span>
+      </div>
+
+      <div class="cartao-metrica verde">
+        <div class="topo-metrica">
+          <span class="titulo-metrica">Frequência Global</span>
+          <div class="icone-metrica"><i class="fa-regular fa-circle-check"></i></div>
+        </div>
+        <div class="valor-metrica">94%</div>
+        <span class="detalhe-metrica">
+          <span class="ponto-status verde"></span> Apenas 2 faltas registradas
+        </span>
+      </div>
+
+      <div class="cartao-metrica amarelo">
+        <div class="topo-metrica">
+          <span class="titulo-metrica">Atividades Pendentes</span>
+          <div class="icone-metrica"><i class="fa-regular fa-clock"></i></div>
+        </div>
+        <div class="valor-metrica">05</div>
+        <span class="detalhe-metrica">
+          <span class="ponto-status amarelo"></span> 2 entregas previstas esta semana
+        </span>
+      </div>
+
+      <div class="cartao-metrica marinho">
+        <div class="topo-metrica">
+          <span class="titulo-metrica">Disciplinas em Curso</span>
+          <div class="icone-metrica"><i class="fa-solid fa-book-open"></i></div>
+        </div>
+        <div class="valor-metrica">05</div>
+        <span class="detalhe-metrica">
+          <span class="ponto-status azul"></span> Engenharia de Software • 6º Período
+        </span>
+      </div>
+    </section>
+
+    <!-- GRID PRINCIPAL EM DUAS COLUNAS -->
+    <div class="grade-conteudo-home">
+
+      <!-- COLUNA PRINCIPAL (ESQUERDA) -->
+      <div class="coluna-principal-home">
+
+        <!-- 1. BANNER DE DESTAQUE: PRÓXIMA AULA -->
+        <article class="card-banner-aula">
+          <span class="tag-banner-proxima">
+            <span class="ponto-pulsante"></span> Sua próxima aula hoje
+          </span>
+          <h2 class="titulo-banner-materia">Engenharia de Software (ES601)</h2>
+          <div class="dados-banner-aula">
+            <span class="item-dado-banner">
+              <i class="fa-regular fa-clock"></i> 19:00 - 21:30
+            </span>
+            <span class="item-dado-banner">
+              <i class="fa-regular fa-user"></i> Prof. Dr. Marcos Vinícius Silveira
+            </span>
+            <span class="item-dado-banner">
+              <i class="fa-solid fa-location-dot"></i> Laboratório de Informática 02 (Bloco B)
+            </span>
+          </div>
+          <div class="acoes-banner-aula">
+            <a href="horarios.html" class="botao-banner-acao">
+              <i class="fa-regular fa-calendar"></i> Ver Grade de Horários
+            </a>
+            <a href="#" class="botao-banner-secundario" onclick="abrirAmbienteVirtual(event)">
+              <i class="fa-solid fa-laptop-code"></i> Material da Aula (AVA)
+            </a>
+          </div>
+        </article>
+
+        <!-- 2. CRONOGRAMA DE AULAS DE HOJE -->
+        <section class="card-painel">
+          <div class="cabecalho-secao-painel">
+            <h3 class="titulo-secao-painel">
+              <i class="fa-regular fa-calendar-check"></i> Cronograma de Aulas de Hoje
+            </h3>
+            <a href="horarios.html" class="link-ver-tudo">
+              Ver semana completa <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="lista-aulas-dia">
+            <!-- Aula 1 (Concluída pela manhã) -->
+            <div class="item-aula-cronograma">
+              <div class="dados-principais-aula">
+                <div class="bloco-horario-aula">
+                  <span class="hora-inicio">10:00</span>
+                  <span class="hora-fim">12:00</span>
+                </div>
+                <div class="info-materia-aula">
+                  <h4>Engenharia de Requisitos (Prova Oficial 1)</h4>
+                  <div class="meta-materia-aula">
+                    <span><i class="fa-regular fa-user"></i> Prof. Marcos Vinícius</span>
+                    <span><i class="fa-solid fa-location-dot"></i> Sala 305 Bloco B</span>
+                  </div>
+                </div>
+              </div>
+              <span class="badge-status-aula concluida">
+                <i class="fa-solid fa-check"></i> Concluída
+              </span>
+            </div>
+
+            <!-- Aula 2 (Plantão à tarde) -->
+            <div class="item-aula-cronograma">
+              <div class="dados-principais-aula">
+                <div class="bloco-horario-aula">
+                  <span class="hora-inicio">15:00</span>
+                  <span class="hora-fim">16:30</span>
+                </div>
+                <div class="info-materia-aula">
+                  <h4>Plantão de Dúvidas com a Coordenação</h4>
+                  <div class="meta-materia-aula">
+                    <span><i class="fa-solid fa-users"></i> Coordenação Acadêmica</span>
+                    <span><i class="fa-solid fa-location-dot"></i> Sala da Coordenação</span>
+                  </div>
+                </div>
+              </div>
+              <span class="badge-status-aula concluida">
+                <i class="fa-solid fa-check"></i> Concluída
+              </span>
+            </div>
+
+            <!-- Aula 3 (Próxima à noite) -->
+            <div class="item-aula-cronograma em-destaque">
+              <div class="dados-principais-aula">
+                <div class="bloco-horario-aula">
+                  <span class="hora-inicio">19:00</span>
+                  <span class="hora-fim">21:30</span>
+                </div>
+                <div class="info-materia-aula">
+                  <h4>Engenharia de Software (Arquitetura e Microsserviços)</h4>
+                  <div class="meta-materia-aula">
+                    <span><i class="fa-regular fa-user"></i> Prof. Marcos Vinícius</span>
+                    <span><i class="fa-solid fa-location-dot"></i> Lab 02 Bloco B</span>
+                  </div>
+                </div>
+              </div>
+              <span class="badge-status-aula proxima">
+                <i class="fa-regular fa-clock"></i> Próxima aula
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. ATIVIDADES E TAREFAS PRIORITÁRIAS -->
+        <section class="card-painel">
+          <div class="cabecalho-secao-painel">
+            <h3 class="titulo-secao-painel">
+              <i class="fa-regular fa-rectangle-list"></i> Atividades e Entregas Prioritárias
+            </h3>
+            <a href="atividades.html" class="link-ver-tudo">
+              Ver todas (18) <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="grade-atividades-home">
+            <!-- Atividade 1 -->
+            <div class="cartao-atividade-home amarelo">
+              <div class="info-atividade-home">
+                <h4>Trabalho de Banco de Dados — Modelagem Relacional e Consultas SQL</h4>
+                <div class="detalhes-meta-atividade">
+                  <span>Banco de Dados (BD401)</span>
+                  <span class="prazo-destaque atencao">
+                    <i class="fa-regular fa-clock"></i> Entrega: Amanhã às 23:59
+                  </span>
+                </div>
+              </div>
+              <a href="atividades.html" class="botao-abrir-atividade">
+                Detalhes <i class="fa-solid fa-chevron-right"></i>
+              </a>
+            </div>
+
+            <!-- Atividade 2 -->
+            <div class="cartao-atividade-home vermelho">
+              <div class="info-atividade-home">
+                <h4>Lista de Exercícios 03 — Integrais Duplas e Aplicações</h4>
+                <div class="detalhes-meta-atividade">
+                  <span>Cálculo Numérico (MAT204)</span>
+                  <span class="prazo-destaque urgente">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Prazo expirado • Urgente
+                  </span>
+                </div>
+              </div>
+              <a href="atividades.html" class="botao-abrir-atividade">
+                Submeter <i class="fa-solid fa-chevron-right"></i>
+              </a>
+            </div>
+
+            <!-- Atividade 3 -->
+            <div class="cartao-atividade-home azul">
+              <div class="info-atividade-home">
+                <h4>Projeto Final — Sprint 3: Entrega de Arquitetura de Software</h4>
+                <div class="detalhes-meta-atividade">
+                  <span>Engenharia de Software (ES601)</span>
+                  <span><i class="fa-regular fa-calendar"></i> Entrega: 25/11/2026</span>
+                </div>
+              </div>
+              <a href="atividades.html" class="botao-abrir-atividade">
+                Detalhes <i class="fa-solid fa-chevron-right"></i>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. RENDIMENTO POR DISCIPLINA (MINI BOLETIM) -->
+        <section class="card-painel">
+          <div class="cabecalho-secao-painel">
+            <h3 class="titulo-secao-painel">
+              <i class="fa-regular fa-clipboard"></i> Rendimento Parcial por Disciplina
+            </h3>
+            <a href="notas.html" class="link-ver-tudo">
+              Boletim detalhado <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="lista-disciplinas-rendimento">
+            <!-- Disciplina 1 -->
+            <div class="item-disciplina-rendimento">
+              <div class="topo-disciplina-rendimento">
+                <span class="nome-materia-rendimento">Engenharia de Software (ES601)</span>
+                <strong class="nota-materia-rendimento segura">9,0 / 10,0</strong>
+              </div>
+              <div class="trilho-progresso-materia">
+                <div class="barra-progresso-materia segura" data-largura="90%"></div>
+              </div>
+            </div>
+
+            <!-- Disciplina 2 -->
+            <div class="item-disciplina-rendimento">
+              <div class="topo-disciplina-rendimento">
+                <span class="nome-materia-rendimento">Metodologia Científica (MET101)</span>
+                <strong class="nota-materia-rendimento segura">9,2 / 10,0</strong>
+              </div>
+              <div class="trilho-progresso-materia">
+                <div class="barra-progresso-materia segura" data-largura="92%"></div>
+              </div>
+            </div>
+
+            <!-- Disciplina 3 -->
+            <div class="item-disciplina-rendimento">
+              <div class="topo-disciplina-rendimento">
+                <span class="nome-materia-rendimento">Banco de Dados (BD401)</span>
+                <strong class="nota-materia-rendimento segura">8,8 / 10,0</strong>
+              </div>
+              <div class="trilho-progresso-materia">
+                <div class="barra-progresso-materia segura" data-largura="88%"></div>
+              </div>
+            </div>
+
+            <!-- Disciplina 4 -->
+            <div class="item-disciplina-rendimento">
+              <div class="topo-disciplina-rendimento">
+                <span class="nome-materia-rendimento">Redes de Computadores (RED302)</span>
+                <strong class="nota-materia-rendimento segura">8,5 / 10,0</strong>
+              </div>
+              <div class="trilho-progresso-materia">
+                <div class="barra-progresso-materia segura" data-largura="85%"></div>
+              </div>
+            </div>
+
+            <!-- Disciplina 5 -->
+            <div class="item-disciplina-rendimento">
+              <div class="topo-disciplina-rendimento">
+                <span class="nome-materia-rendimento">Cálculo Numérico (MAT204)</span>
+                <strong class="nota-materia-rendimento atencao">6,8 / 10,0</strong>
+              </div>
+              <div class="trilho-progresso-materia">
+                <div class="barra-progresso-materia atencao" data-largura="68%"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- COLUNA LATERAL (DIREITA) -->
+      <aside class="coluna-lateral-home">
+
+        <!-- 1. ATALHOS RÁPIDOS PARA TODAS AS SEÇÕES -->
+        <section class="card-painel">
+          <div class="cabecalho-secao-painel">
+            <h3 class="titulo-secao-painel">
+              <i class="fa-solid fa-compass"></i> Acesso Rápido
+            </h3>
+          </div>
+
+          <div class="grade-atalhos-home">
+            <a href="horarios.html" class="item-atalho-modulo">
+              <div class="icone-atalho-modulo"><i class="fa-regular fa-clock"></i></div>
+              <span class="titulo-atalho-modulo">Horários</span>
+              <span class="subtitulo-atalho-modulo">Grade e salas</span>
+            </a>
+
+            <a href="atividades.html" class="item-atalho-modulo">
+              <div class="icone-atalho-modulo"><i class="fa-regular fa-rectangle-list"></i></div>
+              <span class="titulo-atalho-modulo">Atividades</span>
+              <span class="subtitulo-atalho-modulo">5 pendentes</span>
+            </a>
+
+            <a href="frequencia.html" class="item-atalho-modulo">
+              <div class="icone-atalho-modulo"><i class="fa-solid fa-chart-simple"></i></div>
+              <span class="titulo-atalho-modulo">Frequência</span>
+              <span class="subtitulo-atalho-modulo">94% presença</span>
+            </a>
+
+            <a href="notas.html" class="item-atalho-modulo">
+              <div class="icone-atalho-modulo"><i class="fa-regular fa-clipboard"></i></div>
+              <span class="titulo-atalho-modulo">Notas</span>
+              <span class="subtitulo-atalho-modulo">CRG: 8,6</span>
+            </a>
+
+            <a href="calendario.html" class="item-atalho-modulo">
+              <div class="icone-atalho-modulo"><i class="fa-regular fa-calendar-days"></i></div>
+              <span class="titulo-atalho-modulo">Calendário</span>
+              <span class="subtitulo-atalho-modulo">Novembro 2026</span>
+            </a>
+
+            <a href="documentos.html" class="item-atalho-modulo">
+              <div class="icone-atalho-modulo"><i class="fa-regular fa-folder-closed"></i></div>
+              <span class="titulo-atalho-modulo">Documentos</span>
+              <span class="subtitulo-atalho-modulo">Emissão digital</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- 2. PRÓXIMOS COMPROMISSOS DO CALENDÁRIO -->
+        <section class="card-painel">
+          <div class="cabecalho-secao-painel">
+            <h3 class="titulo-secao-painel">
+              <i class="fa-regular fa-calendar-days"></i> Próximos Eventos
+            </h3>
+            <a href="calendario.html" class="link-ver-tudo">Ver todos</a>
+          </div>
+
+          <div class="lista-mini-eventos">
+            <a href="calendario.html" class="item-mini-evento">
+              <div class="bloco-data-evento">
+                <span class="dia-evento">20</span>
+                <span class="mes-evento">nov</span>
+              </div>
+              <div class="conteudo-mini-evento">
+                <strong class="titulo-mini-evento">Prova Oficial 2: Cálculo Numérico</strong>
+                <span class="hora-mini-evento"><i class="fa-regular fa-clock"></i> 10:00 • Sala 204 Bloco B</span>
+              </div>
+            </a>
+
+            <a href="calendario.html" class="item-mini-evento">
+              <div class="bloco-data-evento">
+                <span class="dia-evento">23</span>
+                <span class="mes-evento">nov</span>
+              </div>
+              <div class="conteudo-mini-evento">
+                <strong class="titulo-mini-evento">Entrega do Trabalho 2: Banco de Dados</strong>
+                <span class="hora-mini-evento"><i class="fa-regular fa-clock"></i> 23:59 • AVA</span>
+              </div>
+            </a>
+
+            <a href="calendario.html" class="item-mini-evento">
+              <div class="bloco-data-evento">
+                <span class="dia-evento">25</span>
+                <span class="mes-evento">nov</span>
+              </div>
+              <div class="conteudo-mini-evento">
+                <strong class="titulo-mini-evento">Seminário de Redes de Computadores</strong>
+                <span class="hora-mini-evento"><i class="fa-regular fa-clock"></i> 08:30 • Auditório 2</span>
+              </div>
+            </a>
+
+            <a href="calendario.html" class="item-mini-evento">
+              <div class="bloco-data-evento">
+                <span class="dia-evento">26</span>
+                <span class="mes-evento">nov</span>
+              </div>
+              <div class="conteudo-mini-evento">
+                <strong class="titulo-mini-evento">Reunião Geral com a Coordenação</strong>
+                <span class="hora-mini-evento"><i class="fa-regular fa-clock"></i> 16:00 • Auditório Central</span>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- 3. MURAL DE AVISOS INSTITUCIONAIS -->
+        <section class="card-painel">
+          <div class="cabecalho-secao-painel">
+            <h3 class="titulo-secao-painel">
+              <i class="fa-solid fa-bullhorn"></i> Mural Acadêmico
+            </h3>
+          </div>
+
+          <div class="lista-avisos-mural">
+            <div class="item-aviso-mural alerta">
+              <strong class="titulo-aviso-mural">
+                <i class="fa-solid fa-triangle-exclamation"></i> Semana de Provas Oficiais 2
+              </strong>
+              <p class="texto-aviso-mural">
+                As avaliações oficiais do segundo bimestre iniciam nesta sexta-feira (20/11). Fique atento aos locais e horários.
+              </p>
+            </div>
+
+            <div class="item-aviso-mural">
+              <strong class="titulo-aviso-mural">
+                <i class="fa-solid fa-circle-info"></i> Inscrições para Monitoria 2027/1
+              </strong>
+              <p class="texto-aviso-mural">
+                O edital para seleção de monitores acadêmicos estará aberto a partir de dezembro através da Secretaria Virtual.
+              </p>
+            </div>
+          </div>
+        </section>
+
+      </aside>
+
+    </div>
+
+  </main>
+</body>
 </html>

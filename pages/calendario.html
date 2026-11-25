@@ -4,49 +4,94 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Calendário Acadêmico | Portal do Aluno</title>
+
+  <!-- Fontes e Ícones FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Estilos do Projeto -->
   <link rel="stylesheet" href="../assets/css/global.css">
   <link rel="stylesheet" href="../assets/css/pages/calendario.css">
+
+  <!-- Scripts do Projeto -->
   <script src="../assets/js/main.js" defer></script>
   <script src="../assets/js/pages/calendario.js" defer></script>
 </head>
 <body>
   <main class="page-content">
-    <h1>Calendário Acadêmico</h1>
-    <p>Semestre 2026/2 — Engenharia de Software</p>
 
-    <div class="container">
+    <!-- CABEÇALHO DA PÁGINA -->
+    <header class="cabecalho-pagina-calendario">
+      <h1>Calendário Acadêmico</h1>
+      <p>Semestre 2026/2 — Engenharia de Software</p>
+    </header>
 
-      <!-- COLUNA ESQUERDA -->
-      <div class="esquerda">
+    <!-- LAYOUT DO CALENDÁRIO EM DUAS COLUNAS -->
+    <div class="layout-calendario">
 
-        <!-- Calendário -->
-        <section class="caixa">
-          <h2>Novembro 2026</h2>
-          <div id="calendario"></div>
+      <!-- COLUNA PRINCIPAL (ESQUERDA) -->
+      <div class="coluna-principal-calendario">
+
+        <!-- CARD 1: CALENDÁRIO MENSAL -->
+        <section class="card-calendario">
+          <div class="cabecalho-mes">
+            <h2 class="titulo-mes" id="titulo-mes-ano">
+              <span id="nome-mes-atual">Novembro</span> <span class="texto-ano" id="ano-atual">2026</span>
+            </h2>
+            <div class="nav-mes">
+              <button type="button" class="botao-nav-mes" aria-label="Mês anterior" onclick="mudarMes(-1)">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <button type="button" class="botao-nav-mes" aria-label="Próximo mês" onclick="mudarMes(1)">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- DIAS DA SEMANA -->
+          <div class="grade-semana">
+            <span>Dom</span>
+            <span>Seg</span>
+            <span>Ter</span>
+            <span>Qua</span>
+            <span>Qui</span>
+            <span>Sex</span>
+            <span>Sáb</span>
+          </div>
+
+          <!-- GRADE DINÂMICA DE DIAS -->
+          <div class="grade-dias" id="grade-calendario"></div>
+
+          <!-- LEGENDA DE CORES -->
+          <ul class="legenda-calendario">
+            <li><span class="ponto-evento prova"></span> Provas</li>
+            <li><span class="ponto-evento atividade"></span> Atividades e entregas</li>
+            <li><span class="ponto-evento evento"></span> Eventos</li>
+          </ul>
         </section>
 
-        <!-- Compromissos do dia clicado -->
-        <section class="caixa">
-          <h2 id="titulo-dia"></h2>
-          <div id="eventos-dia"></div>
+        <!-- CARD 2: COMPROMISSOS DO DIA SELECIONADO -->
+        <section class="card-calendario">
+          <h2 class="titulo-secao-dia">
+            Compromissos do dia <span class="data-secundaria" id="texto-data-selecionada">18 de novembro</span>
+          </h2>
+          <div class="lista-compromissos-dia" id="container-eventos-dia"></div>
         </section>
 
       </div>
 
-      <!-- COLUNA DIREITA -->
-      <div class="direita">
-        <section class="caixa">
-          <h2>Próximos Compromissos</h2>
-          <div id="proximos"></div>
+      <!-- COLUNA LATERAL (DIREITA: PRÓXIMOS COMPROMISSOS) -->
+      <aside class="coluna-lateral-calendario">
+        <section class="card-calendario card-lateral-calendario">
+          <h2 class="titulo-proximos">Próximos compromissos</h2>
+          <div class="lista-proximos-container" id="container-proximos-compromissos"></div>
         </section>
-
-        <section class="aviso">
-          <strong>Fechamento do Bimestre</strong>
-          <p>O lançamento de notas termina no dia 05 de Dezembro.</p>
-        </section>
-      </div>
+      </aside>
 
     </div>
+
   </main>
 </body>
 </html>

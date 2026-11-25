@@ -65,16 +65,242 @@
       </div>
 
       <div class="topbar-actions">
-        <button class="btn-icon" aria-label="Ajuda"><i class="fa-regular fa-circle-question"></i></button>
-        <button class="btn-icon btn-notification" aria-label="Notificações">
-          <i class="fa-regular fa-bell"></i>
-          <span class="notification-badge">3</span>
-        </button>
-        <div class="user-profile">
-          <img src="../assets/images/profile.png" alt="Lucas Albuquerque Perfil" class="avatar">
-          <div class="user-details">
-            <span class="user-name">Lucas Albuquerque <i class="fa-solid fa-chevron-down"></i></span>
-            <span class="user-id">Matrícula: 202301489</span>
+        <!-- 1. DROPDOWN DE FAQ / AJUDA -->
+        <div class="item-dropdown-topo" id="container-dropdown-faq">
+          <button
+            type="button"
+            class="btn-icon"
+            id="botao-dropdown-faq"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-label="Central de Ajuda e Dúvidas Frequentes"
+            onclick="alternarDropdownMenu('faq')"
+          >
+            <i class="fa-regular fa-circle-question"></i>
+          </button>
+
+          <div class="menu-dropdown menu-dropdown-faq" id="menu-dropdown-faq" role="menu">
+            <div class="cabecalho-dropdown">
+              <div class="titulo-grupo-dropdown">
+                <i class="fa-solid fa-circle-question icone-destaque-azul"></i>
+                <h3>Dúvidas Frequentes (FAQ)</h3>
+              </div>
+              <span class="subtitulo-dropdown">Respostas rápidas para sua rotina acadêmica</span>
+            </div>
+
+            <div class="corpo-dropdown corpo-faq">
+              <details class="item-faq" open>
+                <summary>
+                  <span>Como emitir declaração de matrícula?</span>
+                  <i class="fa-solid fa-chevron-down icone-seta-faq"></i>
+                </summary>
+                <p>
+                  Acesse o menu <strong>Documentos</strong> na barra lateral e clique em "PDF" ou "Visualizar" no card de Declaração de Matrícula para download imediato autenticado com QR Code.
+                </p>
+              </details>
+
+              <details class="item-faq">
+                <summary>
+                  <span>Como justificar faltas médicas ou ausências?</span>
+                  <i class="fa-solid fa-chevron-down icone-seta-faq"></i>
+                </summary>
+                <p>
+                  Atestados médicos ou comprovantes legais devem ser anexados na <strong>Secretaria Virtual</strong> em até 72 horas úteis após a data do afastamento.
+                </p>
+              </details>
+
+              <details class="item-faq">
+                <summary>
+                  <span>Qual o critério para aprovação nas disciplinas?</span>
+                  <i class="fa-solid fa-chevron-down icone-seta-faq"></i>
+                </summary>
+                <p>
+                  A aprovação direta requer média semestral igual ou superior a <strong>7,0</strong> e frequência mínima de <strong>75%</strong> das aulas lecionadas no período.
+                </p>
+              </details>
+
+              <details class="item-faq">
+                <summary>
+                  <span>Onde consultar os horários de monitoria?</span>
+                  <i class="fa-solid fa-chevron-down icone-seta-faq"></i>
+                </summary>
+                <p>
+                  Os plantões e horários de monitoria são atualizados semanalmente no card lateral da tela de <strong>Atividades</strong> e divulgados pelos docentes no AVA.
+                </p>
+              </details>
+
+              <details class="item-faq">
+                <summary>
+                  <span>Qual o prazo para revisão de notas de prova?</span>
+                  <i class="fa-solid fa-chevron-down icone-seta-faq"></i>
+                </summary>
+                <p>
+                  O estudante tem até <strong>48 horas</strong> após a publicação oficial da nota no portal para solicitar a revisão fundamentada ao professor responsável.
+                </p>
+              </details>
+            </div>
+
+            <div class="rodape-dropdown">
+              <button type="button" class="link-rodape-dropdown" onclick="abrirSuporteSecretaria(event)">
+                <i class="fa-solid fa-headset"></i> Precisa de mais orientações? Fale com a Secretaria
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. DROPDOWN DE NOTIFICAÇÕES -->
+        <div class="item-dropdown-topo" id="container-dropdown-notificacoes">
+          <button
+            type="button"
+            class="btn-icon btn-notification"
+            id="botao-dropdown-notificacoes"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-label="Notificações acadêmicas"
+            onclick="alternarDropdownMenu('notificacoes')"
+          >
+            <i class="fa-regular fa-bell"></i>
+            <span class="notification-badge" id="badge-contador-notificacoes">3</span>
+          </button>
+
+          <div class="menu-dropdown menu-dropdown-notificacoes" id="menu-dropdown-notificacoes" role="menu">
+            <div class="cabecalho-dropdown flex-entre">
+              <div class="titulo-grupo-dropdown">
+                <h3>Notificações</h3>
+                <span class="pill-contador-nao-lidas" id="pill-contador-nao-lidas">3 novas</span>
+              </div>
+              <button type="button" class="botao-marcar-lidas" onclick="marcarTodasNotificacoesComoLidas()">
+                Marcar todas como lidas
+              </button>
+            </div>
+
+            <div class="corpo-dropdown lista-notificacoes" id="lista-notificacoes-container">
+              <div class="item-notificacao nao-lida" onclick="marcarNotificacaoComoLida(this)">
+                <div class="icone-notificacao nota">
+                  <i class="fa-regular fa-clipboard"></i>
+                </div>
+                <div class="conteudo-notificacao">
+                  <strong class="titulo-notificacao">Nova nota publicada</strong>
+                  <p class="descricao-notificacao">Prof. Marcos Vinícius lançou as notas da Prova Oficial 1 de Engenharia de Requisitos.</p>
+                  <span class="tempo-notificacao"><i class="fa-regular fa-clock"></i> Há 25 minutos</span>
+                </div>
+                <span class="ponto-nao-lida"></span>
+              </div>
+
+              <div class="item-notificacao nao-lida" onclick="marcarNotificacaoComoLida(this)">
+                <div class="icone-notificacao prazo">
+                  <i class="fa-regular fa-calendar-xmark"></i>
+                </div>
+                <div class="conteudo-notificacao">
+                  <strong class="titulo-notificacao">Prazo de Entrega Próximo</strong>
+                  <p class="descricao-notificacao">O Trabalho Prático 2 de Banco de Dados encerra amanhã às 23:59 no AVA.</p>
+                  <span class="tempo-notificacao"><i class="fa-regular fa-clock"></i> Há 2 horas</span>
+                </div>
+                <span class="ponto-nao-lida"></span>
+              </div>
+
+              <div class="item-notificacao nao-lida" onclick="marcarNotificacaoComoLida(this)">
+                <div class="icone-notificacao documento">
+                  <i class="fa-regular fa-file-lines"></i>
+                </div>
+                <div class="conteudo-notificacao">
+                  <strong class="titulo-notificacao">Histórico Escolar emitido</strong>
+                  <p class="descricao-notificacao">Sua solicitação de emissão digital do histórico foi concluída com sucesso.</p>
+                  <span class="tempo-notificacao"><i class="fa-regular fa-clock"></i> Ontem às 16:40</span>
+                </div>
+                <span class="ponto-nao-lida"></span>
+              </div>
+
+              <div class="item-notificacao" onclick="marcarNotificacaoComoLida(this)">
+                <div class="icone-notificacao aviso">
+                  <i class="fa-solid fa-bullhorn"></i>
+                </div>
+                <div class="conteudo-notificacao">
+                  <strong class="titulo-notificacao">Aviso de Sala de Aula</strong>
+                  <p class="descricao-notificacao">A aula de Redes de Computadores foi transferida temporariamente para o Laboratório 04.</p>
+                  <span class="tempo-notificacao"><i class="fa-regular fa-clock"></i> Há 3 dias</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="rodape-dropdown">
+              <button type="button" class="link-rodape-dropdown" onclick="limparTodasNotificacoes()">
+                <i class="fa-solid fa-check-double"></i> Limpar notificações lidas
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. DROPDOWN DE USUÁRIO (PERFIL E LOGOUT) -->
+        <div class="item-dropdown-topo" id="container-dropdown-usuario">
+          <div
+            class="user-profile"
+            id="botao-dropdown-usuario"
+            aria-expanded="false"
+            aria-haspopup="true"
+            role="button"
+            tabindex="0"
+            aria-label="Menu do usuário Lucas Albuquerque"
+            onclick="alternarDropdownMenu('usuario')"
+            onkeydown="tratarTecladoUsuario(event)"
+          >
+            <img src="../assets/images/profile.png" alt="Lucas Albuquerque Perfil" class="avatar">
+            <div class="user-details">
+              <span class="user-name">Lucas Albuquerque <i class="fa-solid fa-chevron-down"></i></span>
+              <span class="user-id">Matrícula: 202301489</span>
+            </div>
+          </div>
+
+          <div class="menu-dropdown menu-dropdown-usuario" id="menu-dropdown-usuario" role="menu">
+            <div class="cabecalho-usuario-dropdown">
+              <img src="../assets/images/profile.png" alt="Foto de perfil" class="avatar-dropdown">
+              <div class="dados-usuario-dropdown">
+                <strong class="nome-completo-usuario">Lucas Albuquerque</strong>
+                <span class="email-usuario">lucas.albuquerque@academico.edu.br</span>
+                <span class="curso-usuario">Engenharia de Software • 6º Período</span>
+              </div>
+            </div>
+
+            <div class="divisor-dropdown"></div>
+
+            <ul class="lista-opcoes-usuario">
+              <li>
+                <a href="#" class="item-opcao-usuario" onclick="abrirModalUsuario('perfil', event)">
+                  <i class="fa-regular fa-id-card"></i>
+                  <div>
+                    <span>Meus Dados Cadastrais</span>
+                    <small>Matrícula, CPF e dados acadêmicos</small>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a href="#" class="item-opcao-usuario" onclick="abrirModalUsuario('seguranca', event)">
+                  <i class="fa-solid fa-shield-halved"></i>
+                  <div>
+                    <span>Segurança & Senha</span>
+                    <small>Alteração de senha e credenciais</small>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a href="#" class="item-opcao-usuario" onclick="abrirModalUsuario('preferencias', event)">
+                  <i class="fa-solid fa-sliders"></i>
+                  <div>
+                    <span>Preferências</span>
+                    <small>Avisos, e-mail e tema da interface</small>
+                  </div>
+                </a>
+              </li>
+            </ul>
+
+            <div class="divisor-dropdown"></div>
+
+            <div class="rodape-usuario-dropdown">
+              <button type="button" class="botao-sair-conta" onclick="executarLogout()">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <span>Sair da conta</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>

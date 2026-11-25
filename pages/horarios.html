@@ -17,81 +17,70 @@
 
   <!-- Script JS -->
   <script src="../assets/js/main.js" defer></script>
-  <script src="../assets/js/pages/horarios.js"></script>
+  <script src="../assets/js/pages/horarios.js" defer></script>
 </head>
 <body>
 
-  <!-- CONTAINER PRINCIPAL (Empurra o conteúdo para a direita do Menu Lateral) -->
+  <!-- CONTAINER PRINCIPAL -->
   <div class="main-container">
-    
     <main class="page-content">
 
       <!-- CABEÇALHO DA PÁGINA -->
       <header class="page-header">
-        <div>
-          <div class="tags-group">ROTINA <span class="bullet">•</span> GRADE CURRICULAR</div>
-          <h1>Horários</h1>
-          <p>Consulte os horários das aulas e acompanhe a sua rotina escolar.</p>
-        </div>
-        <div class="academic-link-selector">
-          <span class="selector-label">VÍNCULO ACADÊMICO ATIVO</span>
-          <div class="selector-box">
-            <div class="avatar-initials">LA</div>
-            <select id="academic-link">
-              <option value="1">Lucas Albuquerque (Engenharia de Software)</option>
-            </select>
-          </div>
-        </div>
+        <h1>Horários</h1>
+        <p>Grade curricular e salas da semana. Selecione uma aula para ver professor e observações.</p>
       </header>
 
-      <!-- PAINEL DE CONTROLO / FILTROS -->
-      <section class="filters-and-legend">
+      <!-- PAINEL DE FILTROS E LEGENDA -->
+      <section class="filters-and-legend" aria-label="Filtros e legenda de status">
         <div class="filter-controls">
           <div class="filter-group">
-            <span class="filter-label">Dia:</span>
-            <nav class="day-tabs" id="day-tabs">
-              <button class="tab-btn active" data-day="all">Todos</button>
-              <button class="tab-btn" data-day="segunda">Segunda</button>
-              <button class="tab-btn" data-day="terca">Terça</button>
-              <button class="tab-btn" data-day="quarta">Quarta</button>
-              <button class="tab-btn" data-day="quinta">Quinta</button>
-              <button class="tab-btn" data-day="sexta">Sexta</button>
+            <span class="filter-label" id="day-filter-label">Dia:</span>
+            <nav class="day-tabs" id="day-tabs" aria-labelledby="day-filter-label">
+              <button type="button" class="tab-btn active" data-day="all" aria-pressed="true">Todos</button>
+              <button type="button" class="tab-btn" data-day="segunda" aria-pressed="false">Segunda</button>
+              <button type="button" class="tab-btn" data-day="terca" aria-pressed="false">Terça</button>
+              <button type="button" class="tab-btn" data-day="quarta" aria-pressed="false">Quarta</button>
+              <button type="button" class="tab-btn" data-day="quinta" aria-pressed="false">Quinta</button>
+              <button type="button" class="tab-btn" data-day="sexta" aria-pressed="false">Sexta</button>
             </nav>
           </div>
 
           <div class="filter-group">
             <label for="filter-discipline" class="filter-label">Disciplina:</label>
             <select id="filter-discipline" class="filter-select">
-              <option value="all">Todas as Disciplinas</option>
+              <option value="all">Todas as disciplinas</option>
               <option value="engenharia">Engenharia de Software</option>
               <option value="calculo">Cálculo Numérico</option>
               <option value="redes">Redes de Computadores</option>
               <option value="banco-dados">Banco de Dados</option>
             </select>
-            <button id="btn-reset-filters" class="btn-action-ghost"><i class="fa-solid fa-filter-circle-xmark"></i> Limpar</button>
+            <button type="button" id="btn-reset-filters" class="btn-action-ghost">
+              <i class="fa-solid fa-filter-circle-xmark" aria-hidden="true"></i> Limpar
+            </button>
           </div>
         </div>
 
         <div class="legend-bar">
-          <span class="legend-title">STATUS:</span>
-          <div class="legend-item"><i class="dot green"></i> Em andamento</div>
-          <div class="legend-item"><i class="dot blue"></i> A seguir</div>
-          <div class="legend-item"><i class="dot orange"></i> Alterada</div>
-          <div class="legend-item"><i class="dot red"></i> Cancelada</div>
+          <span class="legend-title">Status:</span>
+          <div class="legend-item"><span class="dot green" aria-hidden="true"></span> Em andamento</div>
+          <div class="legend-item"><span class="dot blue" aria-hidden="true"></span> A seguir</div>
+          <div class="legend-item"><span class="dot orange" aria-hidden="true"></span> Alterada</div>
+          <div class="legend-item"><span class="dot red" aria-hidden="true"></span> Cancelada</div>
         </div>
       </section>
 
       <!-- TABELA DINÂMICA -->
       <div class="schedule-table-wrapper">
-        <table class="schedule-table">
+        <table class="schedule-table" aria-label="Grade horária semanal">
           <thead>
             <tr>
-              <th class="col-time">HORÁRIO</th>
-              <th>SEGUNDA</th>
-              <th>TERÇA</th>
-              <th>QUARTA</th>
-              <th>QUINTA</th>
-              <th>SEXTA</th>
+              <th scope="col" class="col-time">Horário</th>
+              <th scope="col">Segunda</th>
+              <th scope="col">Terça</th>
+              <th scope="col">Quarta</th>
+              <th scope="col">Quinta</th>
+              <th scope="col">Sexta</th>
             </tr>
           </thead>
           <tbody id="schedule-body"></tbody>
@@ -99,6 +88,31 @@
       </div>
 
     </main>
+  </div>
+
+  <!-- MODAL DE DETALHES DA AULA -->
+  <div class="class-modal-backdrop" id="class-modal" hidden>
+    <div class="class-modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-class-title">
+      <header class="class-modal-header">
+        <span class="badge-status" id="modal-class-status">Status</span>
+        <button type="button" class="btn-close-modal" id="btn-close-modal" aria-label="Fechar detalhes da aula">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </header>
+      <div class="class-modal-body">
+        <h2 id="modal-class-title">Nome da Disciplina</h2>
+        <p class="modal-class-type" id="modal-class-type">Modalidade</p>
+        <ul class="modal-details-list">
+          <li><i class="fa-regular fa-clock" aria-hidden="true"></i> <span id="modal-class-time">00:00 – 00:00</span></li>
+          <li><i class="fa-regular fa-user" aria-hidden="true"></i> <span id="modal-class-prof">Professor</span></li>
+          <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span id="modal-class-room">Sala</span></li>
+        </ul>
+        <div class="modal-note-box" id="modal-note-wrapper" hidden>
+          <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+          <span id="modal-class-note"></span>
+        </div>
+      </div>
+    </div>
   </div>
 
 </body>
