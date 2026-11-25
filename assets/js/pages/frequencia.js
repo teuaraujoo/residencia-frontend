@@ -1,4 +1,3 @@
-
 (function () {
     'use strict';
 
@@ -22,6 +21,11 @@
         arquivoNome: '#arquivo-selecionado',
         modalPendentes: '#just-pendentes',
         modalProtocolo: '#protocolo-justificativa',
+        erroJustificativa: '#erro-justificativa',
+        textoErroJustificativa: '#texto-erro-justificativa',
+        modalExportar: '#modal-exportar-frequencia',
+        previaExportacao: '#previa-exportacao-frequencia',
+        resumoItensExportar: '#resumo-itens-exportar',
         badgePendencias: '#badge-pendencias',
         primeiroAlerta: '.cartao-alertas .item-alerta',
         aviso: '#aviso-sucesso',
@@ -37,7 +41,7 @@
         ATRASOS: 5
     };
 
-    var PROTOCOLO_BASE = 1195;
+    var protocoloAtual = 1195;
 
     var estado = {
         termo: '',
@@ -55,6 +59,13 @@
 
     function qsa(seletor, contexto) {
         return Array.prototype.slice.call((contexto || document).querySelectorAll(seletor));
+    }
+
+    function escaparHtml(texto) {
+        var mapa = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+        return String(texto || '').replace(/[&<>"']/g, function (c) {
+            return mapa[c];
+        });
     }
 
     function textoDe(raiz, seletor) {
@@ -110,13 +121,24 @@
         return partes.length === 3 ? partes[2] + '/' + partes[1] + '/' + partes[0] : iso;
     }
 
+    function obterDadosDiscente() {
+        var sessao = typeof window.obterSessaoAutenticada === 'function' ? window.obterSessaoAutenticada() : null;
+        return {
+            nome: sessao && sessao.nome ? sessao.nome : 'Lucas Albuquerque',
+            matricula: sessao && sessao.matricula ? sessao.matricula : '202301489',
+            curso: sessao && sessao.curso ? sessao.curso : '3° ano do EM'
+        };
+    }
+
     function prepararLinhas() {
         linhasTabela().forEach(function (linha, indice) {
             if (linha.dataset.preparada) {
                 return;
             }
             linha.dataset.busca = normalizar(
-                textoDe(linha, '.nome-disciplina') + ' ' + celulaTexto(linha, COLUNA.PROFESSOR)
+                textoDe(linha, '.nome-disciplina') + ' ' +
+                textoDe(linha, '.codigo-disciplina') + ' ' +
+                celulaTexto(linha, COLUNA.PROFESSOR)
             );
             linha.dataset.nome = normalizar(textoDe(linha, '.nome-disciplina'));
             linha.dataset.ordemOriginal = String(indice);
@@ -213,26 +235,101 @@
 
     function limparFiltros() {
         var busca = qs(SEL.busca);
-        if (busca) {
-            busca.value = '';
-        }
+        if (busca) busca.value = '';
 
         var disciplina = qs(SEL.filtroDisciplina);
-        if (disciplina) {
-            disciplina.value = 'todas';
-        }
+        if (disciplina) disciplina.value = 'todas';
 
         var status = qs(SEL.filtroStatus);
-        if (status) {
-            status.value = 'todos';
-        }
+        if (status) status.value = 'todos';
 
         var ordem = qs(SEL.filtroOrdem);
-        if (ordem) {
-            ordem.value = 'padrao';
-        }
+        if (ordem) ordem.value = 'padrao';
 
         filtrarFrequencia();
+    }
+
+    // ==========================================================================
+    // 1. EXPORTAÇÃO DE FREQUÊNCIA (MODAL + CSV + HTML + IMPRESSÃO/PDF)
+    // ==========================================================================
+
+    function obterRegistrosVisiveis() {
+        return ordenar(linhasTabela().filter(linhaCorresponde));
+    }
+
+    function extrairDadosRegistro(linha) {
+        return {
+            disciplina: textoDe(linha, '.nome-disciplina'),
+            codigo: textoDe(linha, '.codigo-disciplina'),
+            professor: celulaTexto(linha, COLUNA.PROFESSOR),
+            carga: celulaTexto(linha, COLUNA.CARGA),
+            presencas: celulaTexto(linha, COLUNA.PRESENCAS),
+            faltas: celulaTexto(linha, COLUNA.FALTAS),
+            atrasos: celulaTexto(linha, COLUNA.ATRASOS),
+            frequencia: textoDe(linha, '.valor-frequencia'),
+            status: textoDe(linha, '.etiqueta-status')
+        };
+    }
+
+    function abrirModalExportar() {
+        var registros = obterRegistrosVisiveis();
+        if (!registros.length) {
+            mostrarAviso('Nenhuma disciplina visível para exportar. Limpe os filtros primeiro.');
+            return;
+        }
+
+        var modal = qs(SEL.modalExportar);
+        var containerPrevia = qs(SEL.previaExportacao);
+        var resumoItens = qs(SEL.resumoItensExportar);
+        if (!modal || !containerPrevia) return;
+
+        var discente = obterDadosDiscente();
+        var itens = registros.map(extrairDadosRegistro);
+
+        if (resumoItens) {
+            resumoItens.textContent = '• ' + itens.length + (itens.length === 1 ? ' disciplina selecionada' : ' disciplinas selecionadas');
+        }
+
+        var linhasHtml = itens.map(function (item) {
+            return '<tr>' +
+                '<td><strong>' + escaparHtml(item.disciplina) + '</strong><br><small>' + escaparHtml(item.codigo) + '</small></td>' +
+                '<td>' + escaparHtml(item.professor) + '</td>' +
+                '<td>' + escaparHtml(item.carga) + '</td>' +
+                '<td>' + escaparHtml(item.presencas) + '</td>' +
+                '<td>' + escaparHtml(item.faltas) + '</td>' +
+                '<td>' + escaparHtml(item.atrasos) + '</td>' +
+                '<td><strong>' + escaparHtml(item.frequencia) + '</strong></td>' +
+                '<td>' + escaparHtml(item.status) + '</td>' +
+                '</tr>';
+        }).join('');
+
+        containerPrevia.innerHTML =
+            '<div class="cabecalho-previa-exportacao">' +
+            '  <div><strong>' + escaparHtml(discente.nome) + '</strong> · Matrícula ' + escaparHtml(discente.matricula) + ' (' + escaparHtml(discente.curso) + ')</div>' +
+            '  <div>Emitido em ' + formatarData(dataISO()) + ' às ' + horaAtual() + '</div>' +
+            '</div>' +
+            '<table class="tabela-exportacao">' +
+            '  <thead><tr>' +
+            '    <th>Disciplina</th><th>Professor</th><th>Carga</th><th>Presenças</th><th>Faltas</th><th>Atrasos</th><th>Frequência</th><th>Status</th>' +
+            '  </tr></thead>' +
+            '  <tbody>' + linhasHtml + '</tbody>' +
+            '</table>';
+
+        if (typeof modal.showModal === 'function') {
+            modal.showModal();
+        } else {
+            modal.setAttribute('open', 'open');
+        }
+    }
+
+    function fecharModalExportar() {
+        var modal = qs(SEL.modalExportar);
+        if (!modal) return;
+        if (typeof modal.close === 'function' && modal.open) {
+            modal.close();
+        } else {
+            modal.removeAttribute('open');
+        }
     }
 
     function campoCsv(valor) {
@@ -240,49 +337,111 @@
         return '"' + texto.replace(/"/g, '""') + '"';
     }
 
-    function exportarFrequencia() {
-        var registros = linhasTabela().filter(linhaCorresponde);
+    function baixarArquivo(nomeArquivo, conteudo, tipoMime) {
+        var blob = new Blob([conteudo], { type: tipoMime });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = nomeArquivo;
+        link.style.display = 'none';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        window.requestAnimationFrame(function () {
+            URL.revokeObjectURL(url);
+        });
+    }
 
+    function exportarFrequencia() {
+        var registros = obterRegistrosVisiveis();
         if (!registros.length) {
             mostrarAviso('Nenhuma disciplina visível para exportar.');
             return;
         }
 
         var colunas = [
-            'Disciplina', 'Professor', 'Carga', 'Presenças',
-            'Faltas', 'Atrasos', 'Frequência', 'Status'
+            'Disciplina', 'Código', 'Professor', 'Carga',
+            'Presenças', 'Faltas', 'Atrasos', 'Frequência', 'Status'
         ];
 
         var linhas = registros.map(function (linha) {
+            var item = extrairDadosRegistro(linha);
             return [
-                textoDe(linha, '.nome-disciplina'),
-                celulaTexto(linha, COLUNA.PROFESSOR),
-                celulaTexto(linha, COLUNA.CARGA),
-                celulaTexto(linha, COLUNA.PRESENCAS),
-                celulaTexto(linha, COLUNA.FALTAS),
-                celulaTexto(linha, COLUNA.ATRASOS),
-                textoDe(linha, '.valor-frequencia'),
-                textoDe(linha, '.etiqueta-status')
+                item.disciplina, item.codigo, item.professor, item.carga,
+                item.presencas, item.faltas, item.atrasos, item.frequencia, item.status
             ].map(campoCsv).join(';');
         });
 
         var conteudo = '\ufeff' + [colunas.map(campoCsv).join(';')].concat(linhas).join('\r\n');
-        var blob = new Blob([conteudo], { type: 'text/csv;charset=utf-8;' });
-        var url = URL.createObjectURL(blob);
-
-        var link = document.createElement('a');
-        link.href = url;
-        link.download = 'minha-frequencia-' + dataISO() + '.csv';
-        link.style.display = 'none';
-
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-
-        window.requestAnimationFrame(function () {
-            URL.revokeObjectURL(url);
-        });
+        var nomeArquivo = 'minha-frequencia-' + dataISO() + '.csv';
+        baixarArquivo(nomeArquivo, conteudo, 'text/csv;charset=utf-8;');
+        fecharModalExportar();
+        mostrarAviso('Planilha ' + nomeArquivo + ' exportada com sucesso!');
     }
+
+    function construirRelatorioHtmlFrequencia() {
+        var registros = obterRegistrosVisiveis().map(extrairDadosRegistro);
+        var discente = obterDadosDiscente();
+
+        var linhasHtml = registros.map(function (item) {
+            return '<tr>' +
+                '<td><strong>' + escaparHtml(item.disciplina) + '</strong> (' + escaparHtml(item.codigo) + ')</td>' +
+                '<td>' + escaparHtml(item.professor) + '</td>' +
+                '<td>' + escaparHtml(item.carga) + '</td>' +
+                '<td>' + escaparHtml(item.presencas) + '</td>' +
+                '<td>' + escaparHtml(item.faltas) + '</td>' +
+                '<td>' + escaparHtml(item.atrasos) + '</td>' +
+                '<td><strong>' + escaparHtml(item.frequencia) + '</strong></td>' +
+                '<td>' + escaparHtml(item.status) + '</td>' +
+                '</tr>';
+        }).join('');
+
+        return '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">' +
+            '<title>Relatório de Frequência - Portal do Aluno</title>' +
+            '<style>' +
+            'body{font-family:Arial,sans-serif;margin:36px auto;max-width:880px;color:#0f172a;line-height:1.5}' +
+            '.topo{border-bottom:2px solid #e2e8f0;padding-bottom:14px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:flex-end}' +
+            '.topo h1{margin:0;font-size:20px}.topo p{margin:4px 0 0;font-size:13px;color:#475569}' +
+            '.aluno{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px 16px;margin-bottom:18px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}' +
+            'table{width:100%;border-collapse:collapse;font-size:13px}' +
+            'th,td{padding:10px 12px;border:1px solid #e2e8f0;text-align:left}' +
+            'th{background:#f8fafc;font-size:11px;text-transform:uppercase;color:#475569}' +
+            '</style></head><body>' +
+            '<div class="topo"><div><h1>Relatório Individual de Frequência</h1><p>Portal do Aluno · Semestre 2026/2</p></div>' +
+            '<p>Emitido em ' + formatarData(dataISO()) + ' às ' + horaAtual() + '</p></div>' +
+            '<div class="aluno"><span><strong>Estudante:</strong> ' + escaparHtml(discente.nome) + '</span>' +
+            '<span><strong>Matrícula:</strong> ' + escaparHtml(discente.matricula) + '</span>' +
+            '<span><strong>Turma:</strong> ' + escaparHtml(discente.curso) + '</span></div>' +
+            '<table><thead><tr><th>Disciplina</th><th>Professor</th><th>Carga</th><th>Presenças</th><th>Faltas</th><th>Atrasos</th><th>Frequência</th><th>Status</th></tr></thead>' +
+            '<tbody>' + linhasHtml + '</tbody></table></body></html>';
+    }
+
+    function exportarFrequenciaHtml() {
+        var nomeArquivo = 'relatorio-frequencia-' + dataISO() + '.html';
+        baixarArquivo(nomeArquivo, construirRelatorioHtmlFrequencia(), 'text/html;charset=utf-8');
+        fecharModalExportar();
+        mostrarAviso('Relatório ' + nomeArquivo + ' baixado com sucesso!');
+    }
+
+    function imprimirFrequenciaPdf() {
+        var html = construirRelatorioHtmlFrequencia();
+        var janela = window.open('', '_blank', 'width=920,height=680');
+        if (!janela) {
+            fecharModalExportar();
+            window.print();
+            return;
+        }
+        janela.document.write(html);
+        janela.document.close();
+        janela.focus();
+        janela.print();
+        fecharModalExportar();
+        mostrarAviso('Relatório preparado para impressão / PDF.');
+    }
+
+    // ==========================================================================
+    // 2. AVISOS E JUSTIFICATIVA DE FALTA
+    // ==========================================================================
 
     function mostrarAviso(texto) {
         var aviso = qs(SEL.aviso);
@@ -304,19 +463,34 @@
 
         temporizadorAviso = setTimeout(function () {
             aviso.classList.remove('visivel');
-        }, 6000);
+        }, 4500);
     }
 
-    function abrirJustificativa() {
+    function exibirErroJustificativa(mensagem) {
+        var box = qs(SEL.erroJustificativa);
+        var texto = qs(SEL.textoErroJustificativa);
+        if (texto) texto.textContent = mensagem;
+        if (box) box.hidden = false;
+    }
+
+    function limparErroJustificativa() {
+        var box = qs(SEL.erroJustificativa);
+        var motivo = qs(SEL.modalMotivo);
+        if (box) box.hidden = true;
+        if (motivo) motivo.classList.remove('erro');
+    }
+
+    function abrirJustificativa(disciplinaSelecionada) {
         var modal = qs(SEL.modal);
         if (!modal || modal.open) {
             return;
         }
 
+        limparErroJustificativa();
+
         var motivo = qs(SEL.modalMotivo);
         if (motivo) {
             motivo.value = '';
-            motivo.classList.remove('erro');
         }
 
         var arquivo = qs(SEL.modalArquivo);
@@ -329,9 +503,19 @@
             nomeArquivo.textContent = '';
         }
 
+        var seletorDisciplina = qs(SEL.modalDisciplina);
+        if (seletorDisciplina && typeof disciplinaSelecionada === 'string') {
+            var existeOpcao = Array.prototype.some.call(seletorDisciplina.options, function (opt) {
+                return opt.value === disciplinaSelecionada;
+            });
+            if (existeOpcao) {
+                seletorDisciplina.value = disciplinaSelecionada;
+            }
+        }
+
         var protocolo = qs(SEL.modalProtocolo);
         if (protocolo) {
-            protocolo.textContent = '• Protocolo 2026-' + PROTOCOLO_BASE;
+            protocolo.textContent = '• Protocolo 2026-' + protocoloAtual;
         }
 
         if (typeof modal.showModal === 'function') {
@@ -376,8 +560,21 @@
 
     function enviarJustificativa() {
         var motivo = qs(SEL.modalMotivo);
+        var data = qs(SEL.modalData);
+        var disciplina = qs(SEL.modalDisciplina);
+        var arquivo = qs(SEL.modalArquivo);
+        var pendentes = qs(SEL.modalPendentes);
 
-        if (!motivo || !motivo.value.trim()) {
+        limparErroJustificativa();
+
+        if (!data || !data.value) {
+            exibirErroJustificativa('Informe a data da falta que deseja justificar.');
+            if (data) data.focus();
+            return;
+        }
+
+        if (!motivo || motivo.value.trim().length < 5) {
+            exibirErroJustificativa('Descreva o motivo da ausência (mínimo de 5 caracteres).');
             if (motivo) {
                 motivo.classList.add('erro');
                 motivo.focus();
@@ -385,24 +582,23 @@
             return;
         }
 
-        motivo.classList.remove('erro');
-
-        var disciplina = qs(SEL.modalDisciplina);
-        var data = qs(SEL.modalData);
-        var pendentes = qs(SEL.modalPendentes);
-
         var nomeDisciplina = disciplina ? disciplina.value : 'Disciplina';
-        var dataFalta = data ? formatarData(data.value) : '—';
+        var dataFalta = formatarData(data.value);
         var hoje = formatarData(dataISO());
+        var nomeAnexo = arquivo && arquivo.files && arquivo.files.length ? arquivo.files[0].name : '';
+        var numeroProtocolo = '2026-' + protocoloAtual;
+        protocoloAtual += 1;
+
+        var textoAnexo = nomeAnexo ? ' · Anexo: ' + escaparHtml(nomeAnexo) : '';
 
         var item = document.createElement('div');
         item.className = 'item-justificativa';
         item.innerHTML =
-            '<div class="icone-justificativa"><i class="fa-solid fa-hourglass-half"></i></div>' +
+            '<div class="icone-justificativa"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i></div>' +
             '<div class="dados-justificativa">' +
-            '<strong>' + nomeDisciplina + '</strong>' +
+            '<strong>' + escaparHtml(nomeDisciplina) + '</strong>' +
             '<small>Falta em ' + dataFalta + ' · Enviada em ' + hoje +
-            ' · Protocolo 2026-' + PROTOCOLO_BASE + '</small>' +
+            ' · Protocolo ' + numeroProtocolo + textoAnexo + '</small>' +
             '</div>' +
             '<span class="etiqueta-status amarelo">Em análise</span>';
 
@@ -425,7 +621,7 @@
 
         atualizarContadorJustificativas();
         fecharJustificativa();
-        mostrarAviso('Justificativa enviada para análise em ' + hoje + ' às ' + horaAtual() + '.');
+        mostrarAviso('Justificativa (' + numeroProtocolo + ') enviada para análise em ' + hoje + ' às ' + horaAtual() + '.');
     }
 
     function atualizarContadorJustificativas() {
@@ -446,6 +642,10 @@
 
         alvo.textContent = textoTotal + ' · ' + textoAnalise;
     }
+
+    // ==========================================================================
+    // 3. DETALHES POR DISCIPLINA
+    // ==========================================================================
 
     function construirModalDetalhes() {
         if (modalDetalhes) {
@@ -503,8 +703,9 @@
             }
 
             if (evento.target.closest('[data-acao="justificar"]')) {
+                var tituloDisciplina = textoDe(modal, '[data-campo="titulo"]');
                 modal.close();
-                abrirJustificativa();
+                abrirJustificativa(tituloDisciplina);
             }
         });
 
@@ -597,16 +798,31 @@
 
         var arquivo = qs(SEL.modalArquivo);
         var nome = qs(SEL.arquivoNome);
-
         if (arquivo && nome) {
             arquivo.addEventListener('change', function () {
                 nome.textContent = arquivo.files && arquivo.files.length ? arquivo.files[0].name : '';
             });
         }
 
-        var botaoExportar = qs(SEL.botaoExportar);
-        if (botaoExportar) {
-            botaoExportar.addEventListener('click', exportarFrequencia);
+        var motivo = qs(SEL.modalMotivo);
+        if (motivo) {
+            motivo.addEventListener('input', limparErroJustificativa);
+        }
+
+        qs(SEL.botaoExportar)?.addEventListener('click', abrirModalExportar);
+        qs('#fechar-modal-exportar')?.addEventListener('click', fecharModalExportar);
+        qs('#cancelar-modal-exportar')?.addEventListener('click', fecharModalExportar);
+        qs('#btn-exportar-csv')?.addEventListener('click', exportarFrequencia);
+        qs('#btn-exportar-html')?.addEventListener('click', exportarFrequenciaHtml);
+        qs('#btn-exportar-pdf')?.addEventListener('click', imprimirFrequenciaPdf);
+
+        var modalExportar = qs(SEL.modalExportar);
+        if (modalExportar) {
+            modalExportar.addEventListener('click', function (evento) {
+                if (evento.target === modalExportar) {
+                    fecharModalExportar();
+                }
+            });
         }
 
         atualizarContadorJustificativas();

@@ -22,7 +22,7 @@
 
   <main class="page-content">
 
-
+    <!-- CABEÇALHO DO MÓDULO -->
     <section class="page-header">
       <div class="header-title-group">
         <div class="tags-group">
@@ -33,26 +33,26 @@
       </div>
       <div class="acoes-cabecalho">
         <button type="button" class="botao-cabecalho secundario" id="botao-exportar">
-          <i class="fa-solid fa-download"></i> Exportar
+          <i class="fa-solid fa-download" aria-hidden="true"></i> Exportar
         </button>
-        <button type="button" class="botao-cabecalho primario" onclick="abrirJustificativa()">
-          <i class="fa-solid fa-file-circle-plus"></i> Justificar falta
+        <button type="button" class="botao-cabecalho primario" id="botao-justificar-topo" onclick="abrirJustificativa()">
+          <i class="fa-solid fa-file-circle-plus" aria-hidden="true"></i> Justificar falta
         </button>
       </div>
     </section>
 
-
-    <div class="aviso-sucesso" id="aviso-sucesso" role="status">
-      <i class="fa-solid fa-circle-check"></i>
+    <!-- BANNER / TOAST DE AVISO -->
+    <div class="aviso-sucesso" id="aviso-sucesso" role="status" aria-live="polite">
+      <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
       <span id="aviso-texto"></span>
     </div>
 
-
+    <!-- 4 CARDS INFORMATIVOS DE RESUMO -->
     <section class="grade-resumo" aria-label="Resumo da minha frequência">
       <div class="cartao-resumo azul">
         <div class="topo-resumo">
           <span>Frequência geral</span>
-          <div class="icone-resumo"><i class="fa-solid fa-chart-simple"></i></div>
+          <div class="icone-resumo"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i></div>
         </div>
         <strong class="numero-resumo">87,8%</strong>
         <small class="legenda-resumo">Mínimo exigido: 75%</small>
@@ -61,7 +61,7 @@
       <div class="cartao-resumo verde">
         <div class="topo-resumo">
           <span>Presenças</span>
-          <div class="icone-resumo"><i class="fa-regular fa-circle-check"></i></div>
+          <div class="icone-resumo"><i class="fa-regular fa-circle-check" aria-hidden="true"></i></div>
         </div>
         <strong class="numero-resumo">137</strong>
         <small class="legenda-resumo"><span class="ponto-cor"></span> em 156 aulas registradas</small>
@@ -70,7 +70,7 @@
       <div class="cartao-resumo amarelo">
         <div class="topo-resumo">
           <span>Atrasos</span>
-          <div class="icone-resumo"><i class="fa-regular fa-clock"></i></div>
+          <div class="icone-resumo"><i class="fa-regular fa-clock" aria-hidden="true"></i></div>
         </div>
         <strong class="numero-resumo">05</strong>
         <small class="legenda-resumo"><span class="ponto-cor"></span> 2 nos últimos 15 dias</small>
@@ -78,28 +78,32 @@
 
       <div class="cartao-resumo vermelho">
         <div class="topo-resumo">
-          <span><i class="fa-solid fa-triangle-exclamation"></i> Faltas</span>
-          <div class="icone-resumo"><i class="fa-regular fa-calendar-xmark"></i></div>
+          <span><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Faltas</span>
+          <div class="icone-resumo"><i class="fa-regular fa-calendar-xmark" aria-hidden="true"></i></div>
         </div>
         <strong class="numero-resumo">14</strong>
         <small class="legenda-resumo"><span class="ponto-cor"></span> 3 sem justificativa</small>
       </div>
     </section>
 
-
+    <!-- BARRA DE BUSCA E FILTROS -->
     <section class="barra-filtros" aria-label="Busca e filtros de frequência">
       <div class="campo-busca">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="search" id="campo-busca" placeholder="Buscar residente ou matrícula..."
-          oninput="filtrarFrequencia()">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input
+          type="search"
+          id="campo-busca"
+          placeholder="Buscar disciplina ou professor..."
+          oninput="filtrarFrequencia()"
+        >
       </div>
       <div class="controles-filtro">
         <select id="filtro-disciplina" class="seletor-filtro" onchange="filtrarFrequencia()">
           <option value="todas">Todas as Disciplinas</option>
           <option value="Banco de Dados">Banco de Dados</option>
-          <option value="Cálculo Numérico">Cálculo Numérico</option>
           <option value="3° ano do EM">3° ano do EM</option>
           <option value="Redes de Computadores">Redes de Computadores</option>
+          <option value="Cálculo Numérico">Cálculo Numérico</option>
           <option value="Tutoria / Mentoria">Tutoria / Mentoria</option>
         </select>
         <select id="filtro-status" class="seletor-filtro" onchange="filtrarFrequencia()">
@@ -115,12 +119,12 @@
           <option value="nome">Nome (A–Z)</option>
         </select>
         <button type="button" class="botao-limpar" onclick="limparFiltros()">
-          <i class="fa-solid fa-rotate-left"></i> Limpar filtros
+          <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Limpar filtros
         </button>
       </div>
     </section>
 
-
+    <!-- TABELA DE DISCIPLINAS -->
     <section class="cartao-tabela" aria-label="Minhas disciplinas">
       <div class="topo-tabela">
         <div class="titulo-tabela">
@@ -146,8 +150,7 @@
             </tr>
           </thead>
           <tbody id="corpo-tabela">
-            <tr class="linha-frequencia" data-disciplina="Banco de Dados" data-status="regular" data-frequencia="94"
-              data-carga="36">
+            <tr class="linha-frequencia" data-disciplina="Banco de Dados" data-status="regular" data-frequencia="94" data-carga="36">
               <td>
                 <div class="celula-disciplina">
                   <div class="avatar-disciplina">BD</div>
@@ -169,17 +172,15 @@
                 </div>
               </td>
               <td><span class="etiqueta-status verde">Regular</span></td>
-              <td><button type="button" class="botao-detalhes">Detalhes <i class="fa-solid fa-arrow-right"></i></button>
-              </td>
+              <td><button type="button" class="botao-detalhes">Detalhes <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></td>
             </tr>
 
-            <tr class="linha-frequencia" data-disciplina="Engenharia de Software" data-status="regular"
-              data-frequencia="93" data-carga="40">
+            <tr class="linha-frequencia" data-disciplina="3° ano do EM" data-status="regular" data-frequencia="93" data-carga="40">
               <td>
                 <div class="celula-disciplina">
                   <div class="avatar-disciplina">ES</div>
                   <div>
-                    <strong class="nome-disciplina">Engenharia de Software</strong>
+                    <strong class="nome-disciplina">3° ano do EM</strong>
                     <small class="codigo-disciplina">ES410</small>
                   </div>
                 </div>
@@ -196,11 +197,10 @@
                 </div>
               </td>
               <td><span class="etiqueta-status verde">Regular</span></td>
-              <td><button type="button" class="botao-detalhes">Detalhes <i class="fa-solid fa-arrow-right"></i></button>
-              </td>
+              <td><button type="button" class="botao-detalhes">Detalhes <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></td>
             </tr>
 
-            <tr class="linha-frequencia" data-turma="R3" data-disciplina="Engenharia de Software" data-status="regular">
+            <tr class="linha-frequencia" data-disciplina="Redes de Computadores" data-status="atencao" data-frequencia="84" data-carga="39">
               <td>
                 <div class="celula-disciplina">
                   <div class="avatar-disciplina">RC</div>
@@ -210,11 +210,11 @@
                   </div>
                 </div>
               </td>
-              <td><span class="tag-turma">R3</span></td>
-              <td>Engenharia de Software</td>
-              <td>40</td>
-              <td>0</td>
-              <td>0</td>
+              <td>Prof. Daniel Torres</td>
+              <td><span class="tag-turma">39h</span></td>
+              <td>34</td>
+              <td>4</td>
+              <td>1</td>
               <td>
                 <div class="celula-frequencia">
                   <div class="barra-frequencia amarelo"><span class="preenchimento" style="width: 84%"></span></div>
@@ -222,12 +222,10 @@
                 </div>
               </td>
               <td><span class="etiqueta-status amarelo">Atenção</span></td>
-              <td><button type="button" class="botao-detalhes">Detalhes <i class="fa-solid fa-arrow-right"></i></button>
-              </td>
+              <td><button type="button" class="botao-detalhes">Detalhes <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></td>
             </tr>
 
-            <tr class="linha-frequencia" data-disciplina="Cálculo Numérico" data-status="critico" data-frequencia="70"
-              data-carga="30">
+            <tr class="linha-frequencia" data-disciplina="Cálculo Numérico" data-status="critico" data-frequencia="70" data-carga="30">
               <td>
                 <div class="celula-disciplina">
                   <div class="avatar-disciplina">CN</div>
@@ -249,12 +247,10 @@
                 </div>
               </td>
               <td><span class="etiqueta-status vermelho">Crítico</span></td>
-              <td><button type="button" class="botao-detalhes">Detalhes <i class="fa-solid fa-arrow-right"></i></button>
-              </td>
+              <td><button type="button" class="botao-detalhes">Detalhes <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></td>
             </tr>
 
-            <tr class="linha-frequencia" data-disciplina="Tutoria / Mentoria" data-status="regular"
-              data-frequencia="100" data-carga="18">
+            <tr class="linha-frequencia" data-disciplina="Tutoria / Mentoria" data-status="regular" data-frequencia="100" data-carga="11">
               <td>
                 <div class="celula-disciplina">
                   <div class="avatar-disciplina">TM</div>
@@ -264,100 +260,10 @@
                   </div>
                 </div>
               </td>
-              <td><span class="tag-turma">R2</span></td>
-              <td>Tutoria / Mentoria</td>
-              <td>37</td>
-              <td>2</td>
-              <td>1</td>
-              <td>
-                <div class="celula-frequencia">
-                  <div class="barra-frequencia"><span class="preenchimento" style="width: 92%"></span></div>
-                  <span class="valor-frequencia">92%</span>
-                </div>
-              </td>
-              <td><span class="etiqueta-status verde">Regular</span></td>
-              <td>
-                <div class="celula-acoes">
-                  <button type="button" class="botao-icone"><i class="fa-solid fa-ellipsis"></i></button>
-                  <button type="button" class="botao-detalhes">Ver <i class="fa-solid fa-arrow-right"></i></button>
-                </div>
-              </td>
-            </tr>
-
-            <tr class="linha-frequencia" data-turma="R3" data-disciplina="Banco de Dados" data-status="regular">
-              <td>
-                <div class="celula-residente">
-                  <div class="avatar-residente">LR</div>
-                  <div>
-                    <strong class="nome-residente">Lucas Prado Rezende</strong>
-                    <small class="matricula-residente">2023-0876</small>
-                  </div>
-                </div>
-              </td>
-              <td><span class="tag-turma">R3</span></td>
-              <td>Banco de Dados</td>
-              <td>36</td>
-              <td>3</td>
-              <td>1</td>
-              <td>
-                <div class="celula-frequencia">
-                  <div class="barra-frequencia"><span class="preenchimento" style="width: 90%"></span></div>
-                  <span class="valor-frequencia">90%</span>
-                </div>
-              </td>
-              <td><span class="etiqueta-status verde">Regular</span></td>
-              <td>
-                <div class="celula-acoes">
-                  <button type="button" class="botao-icone"><i class="fa-solid fa-ellipsis"></i></button>
-                  <button type="button" class="botao-detalhes">Ver <i class="fa-solid fa-arrow-right"></i></button>
-                </div>
-              </td>
-            </tr>
-
-            <tr class="linha-frequencia" data-turma="R1" data-disciplina="Engenharia de Software" data-status="atencao">
-              <td>
-                <div class="celula-residente">
-                  <div class="avatar-residente">IL</div>
-                  <div>
-                    <strong class="nome-residente">Isadora Camargo Lima</strong>
-                    <small class="matricula-residente">2024-1215</small>
-                  </div>
-                </div>
-              </td>
-              <td><span class="tag-turma">R1</span></td>
-              <td>Engenharia de Software</td>
-              <td>34</td>
-              <td>4</td>
-              <td>2</td>
-              <td>
-                <div class="celula-frequencia">
-                  <div class="barra-frequencia amarelo"><span class="preenchimento" style="width: 85%"></span></div>
-                  <span class="valor-frequencia">85%</span>
-                </div>
-              </td>
-              <td><span class="etiqueta-status amarelo">Atenção</span></td>
-              <td>
-                <div class="celula-acoes">
-                  <button type="button" class="botao-icone"><i class="fa-solid fa-ellipsis"></i></button>
-                  <button type="button" class="botao-detalhes">Ver <i class="fa-solid fa-arrow-right"></i></button>
-                </div>
-              </td>
-            </tr>
-
-            <tr class="linha-frequencia" data-turma="R3" data-disciplina="Redes de Computadores" data-status="regular">
-              <td>
-                <div class="celula-residente">
-                  <div class="avatar-residente">PA</div>
-                  <div>
-                    <strong class="nome-residente">Pedro Henrique Assis</strong>
-                    <small class="matricula-residente">2023-0911</small>
-                  </div>
-                </div>
-              </td>
-              <td><span class="tag-turma">R3</span></td>
-              <td>Redes de Computadores</td>
-              <td>39</td>
-              <td>1</td>
+              <td>Coordenação Acadêmica</td>
+              <td><span class="tag-turma">11h</span></td>
+              <td>11</td>
+              <td>0</td>
               <td>0</td>
               <td>
                 <div class="celula-frequencia">
@@ -366,8 +272,7 @@
                 </div>
               </td>
               <td><span class="etiqueta-status verde">Regular</span></td>
-              <td><button type="button" class="botao-detalhes">Detalhes <i class="fa-solid fa-arrow-right"></i></button>
-              </td>
+              <td><button type="button" class="botao-detalhes">Detalhes <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></td>
             </tr>
           </tbody>
         </table>
@@ -379,7 +284,7 @@
       </div>
     </section>
 
-
+    <!-- HISTÓRICO DE JUSTIFICATIVAS -->
     <section class="cartao-tabela" aria-label="Histórico de justificativas">
       <div class="topo-tabela">
         <div class="titulo-tabela">
@@ -391,7 +296,7 @@
 
       <div class="lista-justificativas" id="lista-justificativas">
         <div class="item-justificativa">
-          <div class="icone-justificativa"><i class="fa-solid fa-hourglass-half"></i></div>
+          <div class="icone-justificativa"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i></div>
           <div class="dados-justificativa">
             <strong>Cálculo Numérico</strong>
             <small>Falta em 17/11/2026 · Enviada em 18/11/2026 · Protocolo 2026-1194</small>
@@ -400,7 +305,7 @@
         </div>
 
         <div class="item-justificativa">
-          <div class="icone-justificativa"><i class="fa-solid fa-file-circle-check"></i></div>
+          <div class="icone-justificativa"><i class="fa-solid fa-file-circle-check" aria-hidden="true"></i></div>
           <div class="dados-justificativa">
             <strong>Redes de Computadores</strong>
             <small>Falta em 14/11/2026 · Enviada em 14/11/2026 · Protocolo 2026-1181</small>
@@ -409,7 +314,7 @@
         </div>
 
         <div class="item-justificativa">
-          <div class="icone-justificativa"><i class="fa-solid fa-file-circle-xmark"></i></div>
+          <div class="icone-justificativa"><i class="fa-solid fa-file-circle-xmark" aria-hidden="true"></i></div>
           <div class="dados-justificativa">
             <strong>Cálculo Numérico</strong>
             <small>Falta em 10/11/2026 · Enviada em 11/11/2026 · Protocolo 2026-1163</small>
@@ -419,7 +324,7 @@
       </div>
     </section>
 
-
+    <!-- GRADE INFERIOR DE APOIO -->
     <section class="grade-apoio">
 
       <div class="cartao-bloco">
@@ -467,7 +372,7 @@
 
       <aside class="cartao-alertas vermelho">
         <div class="topo-bloco">
-          <h3><i class="fa-solid fa-triangle-exclamation"></i> Pendências</h3>
+          <h3><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Pendências</h3>
           <span class="etiqueta-status" id="badge-pendencias">3 pendentes</span>
         </div>
 
@@ -499,30 +404,34 @@
         </div>
 
         <button type="button" class="botao-justificar" onclick="abrirJustificativa()">
-          <i class="fa-solid fa-file-circle-plus"></i> Justificar falta
+          <i class="fa-solid fa-file-circle-plus" aria-hidden="true"></i> Justificar falta
         </button>
       </aside>
 
     </section>
   </main>
 
-
+  <!-- MODAL DE JUSTIFICATIVA DE FALTA -->
   <dialog id="modal-justificativa" class="modal-detalhes" onclick="fecharAoClicarFora(event)">
     <div class="conteudo-modal">
 
       <header class="cabecalho-modal">
         <div class="identificacao-modal">
           <span class="etiqueta-status azul">JUSTIFICATIVA</span>
-          <span class="codigo-atividade" id="protocolo-justificativa">• Protocolo 2026-1187</span>
+          <span class="codigo-atividade" id="protocolo-justificativa">• Protocolo 2026-1195</span>
         </div>
-        <button type="button" class="botao-fechar-modal" onclick="fecharJustificativa()"
-          aria-label="Fechar justificativa">
-          <i class="fa-solid fa-xmark"></i>
+        <button type="button" class="botao-fechar-modal" onclick="fecharJustificativa()" aria-label="Fechar justificativa">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
         </button>
       </header>
 
       <div class="corpo-modal">
         <h2>Justificar falta</h2>
+
+        <div id="erro-justificativa" class="erro-justificativa" role="alert" hidden>
+          <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+          <span id="texto-erro-justificativa"></span>
+        </div>
 
         <div class="campo-form">
           <label for="just-disciplina">Disciplina</label>
@@ -530,6 +439,7 @@
             <option value="Cálculo Numérico">Cálculo Numérico · 6 faltas</option>
             <option value="Redes de Computadores">Redes de Computadores · 4 faltas</option>
             <option value="Banco de Dados">Banco de Dados · 2 faltas</option>
+            <option value="3° ano do EM">3° ano do EM · 2 faltas</option>
           </select>
         </div>
 
@@ -540,12 +450,12 @@
 
         <div class="campo-form">
           <label for="just-motivo">Motivo</label>
-          <textarea id="just-motivo" rows="3" placeholder="Descreva o motivo da ausência..."></textarea>
+          <textarea id="just-motivo" rows="3" placeholder="Descreva o motivo da ausência (ex.: consulta médica ou exame laboratorial)..."></textarea>
         </div>
 
         <label class="area-envio" for="just-arquivo">
           <input type="file" id="just-arquivo" hidden accept=".pdf,.jpg,.jpeg,.png">
-          <div class="icone-envio"><i class="fa-regular fa-file-arrow-up"></i></div>
+          <div class="icone-envio"><i class="fa-regular fa-file-arrow-up" aria-hidden="true"></i></div>
           <strong>Anexar atestado ou comprovante</strong>
           <small>PDF, JPG ou PNG até 5 MB</small>
           <span class="arquivo-selecionado" id="arquivo-selecionado"></span>
@@ -558,14 +468,53 @@
         </div>
         <div class="acoes-modal">
           <button type="button" class="botao-cancelar" onclick="fecharJustificativa()">Cancelar</button>
-          <button type="button" class="botao-enviar" onclick="enviarJustificativa()">
-            <i class="fa-regular fa-paper-plane"></i> Enviar justificativa
+          <button type="button" class="botao-enviar" id="botao-enviar-justificativa" onclick="enviarJustificativa()">
+            <i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Enviar justificativa
           </button>
         </div>
       </footer>
 
     </div>
   </dialog>
+
+  <!-- MODAL DE EXPORTAÇÃO DE FREQUÊNCIA -->
+  <dialog id="modal-exportar-frequencia" class="modal-detalhes modal-exportar" aria-labelledby="titulo-modal-exportar">
+    <div class="conteudo-modal">
+      <header class="cabecalho-modal">
+        <div class="identificacao-modal">
+          <span class="etiqueta-status azul">EXPORTAÇÃO</span>
+          <span class="codigo-atividade" id="resumo-itens-exportar">• 5 disciplinas selecionadas</span>
+        </div>
+        <button type="button" class="botao-fechar-modal" id="fechar-modal-exportar" aria-label="Fechar exportação">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </header>
+
+      <div class="corpo-modal">
+        <h2 id="titulo-modal-exportar">Exportar relatório de frequência</h2>
+        <p class="descricao-exportar">Escolha o formato desejado para baixar ou imprimir o registro das disciplinas filtradas.</p>
+        <div id="previa-exportacao-frequencia" class="previa-exportacao"></div>
+      </div>
+
+      <footer class="rodape-modal">
+        <div class="acoes-modal">
+          <button type="button" class="botao-cancelar" id="cancelar-modal-exportar">Cancelar</button>
+        </div>
+        <div class="acoes-modal">
+          <button type="button" class="botao-cabecalho secundario" id="btn-exportar-pdf">
+            <i class="fa-solid fa-print" aria-hidden="true"></i> Imprimir / PDF
+          </button>
+          <button type="button" class="botao-cabecalho secundario" id="btn-exportar-html">
+            <i class="fa-regular fa-file-code" aria-hidden="true"></i> Baixar HTML
+          </button>
+          <button type="button" class="botao-enviar" id="btn-exportar-csv">
+            <i class="fa-solid fa-file-csv" aria-hidden="true"></i> Baixar CSV
+          </button>
+        </div>
+      </footer>
+    </div>
+  </dialog>
+
 </body>
 
 </html>
