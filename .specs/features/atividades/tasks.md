@@ -32,7 +32,7 @@
 
 - [x] **Tarefa 4: Implementar a barra de busca, filtros e limpador em `pages/atividades.html`**
   - Adicionar campo de busca por nome da atividade.
-  - Adicionar filtro de disciplinas com as matérias da tela de Horários (*Banco de Dados*, *Cálculo Numérico*, *Engenharia de Software*, *Redes de Computadores* e *Tutoria / Mentoria*).
+  - Adicionar filtro de disciplinas com as matérias da tela de Horários (*Banco de Dados*, *Cálculo Numérico*, *3° ano do EM*, *Redes de Computadores* e *Tutoria / Mentoria*).
   - Adicionar filtros de status e de semestre.
   - Adicionar botão limpador (`Limpar filtros`) para restaurar a busca, os filtros e a listagem.
 
@@ -40,7 +40,7 @@
   - Criar os cards de atividades com as 4 cores de status solicitadas:
     - **Amarelo (`Pendente`)**: *Trabalho de Banco de Dados* (*Banco de Dados*).
     - **Vermelho (`Atrasada`)**: *Lista de Exercícios 03 – Integrais Duplas* (*Cálculo Numérico*).
-    - **Azul (`Em breve`)**: *Projeto Final – Sprint 3 Entrega de Arquitetura* (*Engenharia de Software*).
+    - **Azul (`Em breve`)**: *Projeto Final – Sprint 3 Entrega de Arquitetura* (*3° ano do EM*).
     - **Azul (`Em breve`)**: *Seminário sobre Protocolo BGP e Roteamento* (*Redes de Computadores*).
     - **Verde (`Concluída`)**: *Artigo de Revisão e Plano de Estudos* (*Tutoria / Mentoria*).
   - Incluir o botão `Ver detalhes` em cada card e o card informativo de *Monitoria & Laboratórios*.

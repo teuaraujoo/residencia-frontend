@@ -1,6 +1,6 @@
 # Manual do Usuário — Portal do Aluno
 **Sistema de Gestão Acadêmica Integrada**  
-**Projeto:** Residência Tecnológica em Engenharia de Software  
+**Projeto:** Residência Tecnológica em 3° ano do EM  
 **Squad:** Squad 5  
 **Versão da Aplicação:** 2.4 | **Semestre:** 2026/2  
 
@@ -59,7 +59,7 @@
 ## 1. Introdução
 
 ### 1.1. Propósito do Documento
-Este manual tem por finalidade apresentar de forma completa, didática e padronizada as instruções de uso, as funcionalidades, a navegação e as características técnicas da interface do **Portal do Aluno**. O documento consolida as entregas das etapas de desenvolvimento da Residência em Engenharia de Software, oferecendo suporte tanto aos estudantes quanto aos docentes e avaliadores.
+Este manual tem por finalidade apresentar de forma completa, didática e padronizada as instruções de uso, as funcionalidades, a navegação e as características técnicas da interface do **Portal do Aluno**. O documento consolida as entregas das etapas de desenvolvimento da Residência em 3° ano do EM, oferecendo suporte tanto aos estudantes quanto aos docentes e avaliadores.
 
 ### 1.2. Escopo do Sistema
 O **Portal do Aluno** é uma aplicação web voltada à centralização e visualização das principais demandas acadêmicas do estudante de graduação. Dentre suas atribuições, destacam-se:
@@ -71,7 +71,7 @@ O **Portal do Aluno** é uma aplicação web voltada à centralização e visual
 - Emissão digital autenticada de documentos acadêmicos (Histórico Escolar e Declaração de Matrícula).
 
 ### 1.3. Público-Alvo
-- **Estudantes de Graduação:** Usuários primários da aplicação, representados no ambiente pelo estudante de graduação *Lucas Albuquerque* (Matrícula: `202301489`, 6º período de Engenharia de Software);
+- **Estudantes de Graduação:** Usuários primários da aplicação, representados no ambiente pelo estudante de graduação *Lucas Albuquerque* (Matrícula: `202301489`, 6º período de 3° ano do EM);
 - **Professores e Coordenadores:** Responsáveis pelo acompanhamento de turmas, lançamentos e orientações;
 - **Equipe da Secretaria Acadêmica:** Operadores das solicitações de protocolo e atestados.
 
@@ -189,7 +189,7 @@ A aplicação dispensa qualquer instalação local de dependências (como Node.j
 Ao iniciar o sistema através de `index.html`, o usuário visualiza a tela de boas-vindas do **Portal do Aluno**.
 - **Identificação do Aluno:** O estudante de referência cadastrado na base acadêmica é **Lucas Albuquerque**;
 - **Matrícula:** `202301489`;
-- **Vínculo:** Graduação em Engenharia de Software (Semestre Letivo 2026/2);
+- **Vínculo:** Graduação em 3° ano do EM (Semestre Letivo 2026/2);
 - Para prosseguir para a área acadêmica, clique em entrar. A sessão iniciará diretamente no **Painel Geral (Home)**.
 
 ### 4.3. Compreendendo a Interface e Navegando pelos Menus
@@ -220,7 +220,7 @@ A interface do Portal do Aluno divide-se em três zonas ergonômicas fundamentai
    - **Card da Secretaria Virtual:** Botão inferior para emissão rápida de atestado e exibição da versão do sistema (`Ano Letivo 2026 • v2.4`).
 
 2. **Barra Superior (Topbar):**
-   - **Pílula de Semestre:** Exibe o semestre vigente (`Semestre 2026/2 — Engenharia de Software`) acompanhado de ponto verde de status ativo;
+   - **Pílula de Semestre:** Exibe o semestre vigente (`Semestre 2026/2 — 3° ano do EM`) acompanhado de ponto verde de status ativo;
    - **Menu de Ajuda (Ícone `?`):** Abre o dropdown de Dúvidas Frequentes (FAQ) acadêmicas;
    - **Central de Notificações (Ícone de Sino):** Exibe as notificações recentes de notas, prazos e avisos de sala, com badge numérico interativo;
    - **Perfil do Usuário:** Apresenta o avatar de Lucas Albuquerque, matrícula, dados cadastrais e o botão seguro **Sair da conta**.
@@ -234,7 +234,7 @@ A interface do Portal do Aluno divide-se em três zonas ergonômicas fundamentai
 **Cenário Real:** *O estudante deseja consultar sua próxima aula e realizar a submissão do Trabalho Prático 2 da disciplina de Banco de Dados.*
 
 1. **Passo 1 — Acessar a Tela Inicial:**
-   - Ao abrir o sistema, observe no topo da tela [Home](file:///c:/Users/teco0/Documents/GitHub/residencia-frontend/pages/home.html) o card banner escuro com a notificação da sua próxima aula: *Engenharia de Software às 19:00 no Laboratório 02*;
+   - Ao abrir o sistema, observe no topo da tela [Home](file:///c:/Users/teco0/Documents/GitHub/residencia-frontend/pages/home.html) o card banner escuro com a notificação da sua próxima aula: *3° ano do EM às 19:00 no Laboratório 02*;
 2. **Passo 2 — Navegar até o Módulo de Atividades:**
    - No menu lateral esquerdo, clique no item **Atividades (com badge 4)** ou no botão "Detalhes" do card de tarefas urgentes da Home;
 3. **Passo 3 — Localizar a Tarefa no Módulo:**
@@ -277,7 +277,7 @@ A interface do Portal do Aluno divide-se em três zonas ergonômicas fundamentai
   │ Olá, Lucas! • Quarta-feira, 18 de novembro de 2026                     │
   │ [CRG: 8,6 (+0,4)] [Frequência: 94%] [Pendentes: 05] [Disciplinas: 05]  │
   │ ┌────────────────────────────────────────────────────────────────────┐ │
-  │ │ ● SUA PRÓXIMA AULA: Engenharia de Software (ES601) - 19:00 Lab 02  │ │
+  │ │ ● SUA PRÓXIMA AULA: 3° ano do EM (ES601) - 19:00 Lab 02  │ │
   │ └────────────────────────────────────────────────────────────────────┘ │
   │ [Cronograma do Dia] [Atividades Urgentes] | [Acesso Rápido] [Eventos]  │
   └────────────────────────────────────────────────────────────────────────┘
@@ -392,7 +392,7 @@ A interface do Portal do Aluno divide-se em três zonas ergonômicas fundamentai
 4. **Armazenamento de Arquivos Grandes (Storage):** O upload de arquivos na tela de atividades aceita extensões `.pdf`, `.zip` e `.sql`, mas a retenção física dos bytes em bucket de armazenamento em nuvem está prevista para a etapa seguinte da residência.
 
 ### 6.2. Restrições de Utilização
-- A aplicação encontra-se configurada para exibição dos dados de referência do estudante **Lucas Albuquerque** no curso de **Engenharia de Software (Semestre 2026/2)**;
+- A aplicação encontra-se configurada para exibição dos dados de referência do estudante **Lucas Albuquerque** no curso de **3° ano do EM (Semestre 2026/2)**;
 - Os cálculos de notas e frequências consideram a matriz curricular específica do curso de graduação da residência;
 - A execução requer navegadores web modernos com suporte a CSS Flexbox, CSS Grid e JavaScript ES6. Navegadores legados (como Internet Explorer 11) não são suportados.
 
@@ -461,5 +461,5 @@ Nunca deixe sua sessão aberta em máquinas públicas. Clique na sua foto de per
 
 ---
 
-*Manual elaborado pela Squad 5 — Residência em Engenharia de Software 2026/2.*  
+*Manual elaborado pela Squad 5 — Residência em 3° ano do EM 2026/2.*  
 *Documento homologado para entrega acadêmica.*

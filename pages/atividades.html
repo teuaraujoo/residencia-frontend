@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,264 +20,237 @@
   <script src="../assets/js/main.js" defer></script>
   <script src="../assets/js/pages/atividades.js" defer></script>
 </head>
+
 <body>
   <!-- CONTEÚDO DA PÁGINA DE ATIVIDADES -->
   <main class="page-content">
 
-        <!-- CABEÇALHO DO MÓDULO (PADRÃO DA TELA DE HORÁRIOS) -->
-        <section class="page-header">
-          <div class="header-title-group">
-            <div class="tags-group">
-              <span class="tag-label">GESTÃO ACADÊMICA</span>
-            </div>
-            <h1>Atividades</h1>
-            <p>Acompanhe seus trabalhos, provas e prazos acadêmicos.</p>
-          </div>
+    <!-- CABEÇALHO DO MÓDULO (PADRÃO DA TELA DE HORÁRIOS) -->
+    <section class="page-header">
+      <div class="header-title-group">
+        <div class="tags-group">
+          <span class="tag-label">GESTÃO ACADÊMICA</span>
+        </div>
+        <h1>Atividades</h1>
+        <p>Acompanhe seus trabalhos, provas e prazos acadêmicos.</p>
+      </div>
 
-          <div class="acoes-cabecalho">
-            <button type="button" class="botao-cabecalho primario">
-              <i class="fa-solid fa-download"></i> Exportar Grade
-            </button>
-          </div>
-        </section>
+    </section>
 
-        <!-- 4 CARDS INFORMATIVOS DE RESUMO -->
-        <section class="grade-resumo" aria-label="Resumo de atividades">
-          <div class="cartao-resumo azul">
-            <div class="topo-resumo">
-              <span>Total de Atividades</span>
-              <div class="icone-resumo"><i class="fa-regular fa-folder"></i></div>
-            </div>
-            <strong class="numero-resumo">18</strong>
-            <small class="legenda-resumo">18 atividades cadastradas</small>
-          </div>
+    <!-- 4 CARDS INFORMATIVOS DE RESUMO -->
+    <section class="grade-resumo" aria-label="Resumo de atividades">
+      <div class="cartao-resumo azul">
+        <div class="topo-resumo">
+          <span>Total de Atividades</span>
+          <div class="icone-resumo"><i class="fa-regular fa-folder"></i></div>
+        </div>
+        <strong class="numero-resumo">18</strong>
+        <small class="legenda-resumo">18 atividades cadastradas</small>
+      </div>
 
-          <div class="cartao-resumo amarelo">
-            <div class="topo-resumo">
-              <span>Pendentes</span>
-              <div class="icone-resumo"><i class="fa-regular fa-calendar-check"></i></div>
-            </div>
-            <strong class="numero-resumo">05</strong>
-            <small class="legenda-resumo"><span class="ponto-cor"></span> Aguardando submissão</small>
-          </div>
+      <div class="cartao-resumo amarelo">
+        <div class="topo-resumo">
+          <span>Pendentes</span>
+          <div class="icone-resumo"><i class="fa-regular fa-calendar-check"></i></div>
+        </div>
+        <strong class="numero-resumo">05</strong>
+        <small class="legenda-resumo"><span class="ponto-cor"></span> Aguardando submissão</small>
+      </div>
 
-          <div class="cartao-resumo vermelho">
-            <div class="topo-resumo">
-              <span><i class="fa-solid fa-triangle-exclamation"></i> Atrasadas</span>
-              <div class="icone-resumo"><i class="fa-regular fa-calendar-xmark"></i></div>
-            </div>
-            <strong class="numero-resumo">02</strong>
-            <small class="legenda-resumo"><span class="ponto-cor"></span> Prazo expirado • Urgente</small>
-          </div>
+      <div class="cartao-resumo vermelho">
+        <div class="topo-resumo">
+          <span><i class="fa-solid fa-triangle-exclamation"></i> Atrasadas</span>
+          <div class="icone-resumo"><i class="fa-regular fa-calendar-xmark"></i></div>
+        </div>
+        <strong class="numero-resumo">02</strong>
+        <small class="legenda-resumo"><span class="ponto-cor"></span> Prazo expirado • Urgente</small>
+      </div>
 
-          <div class="cartao-resumo verde">
-            <div class="topo-resumo">
-              <span>Concluídas</span>
-              <div class="icone-resumo"><i class="fa-regular fa-circle-check"></i></div>
-            </div>
-            <strong class="numero-resumo">11</strong>
-            <small class="legenda-resumo"><span class="ponto-cor"></span> 61% do semestre concluído</small>
-          </div>
-        </section>
+      <div class="cartao-resumo verde">
+        <div class="topo-resumo">
+          <span>Concluídas</span>
+          <div class="icone-resumo"><i class="fa-regular fa-circle-check"></i></div>
+        </div>
+        <strong class="numero-resumo">11</strong>
+        <small class="legenda-resumo"><span class="ponto-cor"></span> 61% do semestre concluído</small>
+      </div>
+    </section>
 
-        <!-- BARRA DE BUSCA, FILTROS E LIMPADOR -->
-        <section class="barra-filtros" aria-label="Busca e filtros de atividades">
-          <div class="campo-busca">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input
-              type="search"
-              id="campo-busca"
-              placeholder="Buscar por nome da atividade..."
-              oninput="filtrarAtividades()"
-            >
-          </div>
+    <!-- BARRA DE BUSCA, FILTROS E LIMPADOR -->
+    <section class="barra-filtros" aria-label="Busca e filtros de atividades">
+      <div class="campo-busca">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" class="seletor-filtro" id="campo-busca" placeholder="Buscar por nome da atividade..."
+          oninput="filtrarAtividades()">
+      </div>
 
-          <div class="controles-filtro">
-            <select id="filtro-disciplina" class="seletor-filtro" onchange="filtrarAtividades()">
-              <option value="todas">Todas as Disciplinas</option>
-              <option value="Banco de Dados">Banco de Dados</option>
-              <option value="Cálculo Numérico">Cálculo Numérico</option>
-              <option value="Engenharia de Software">Engenharia de Software</option>
-              <option value="Redes de Computadores">Redes de Computadores</option>
-              <option value="Tutoria / Mentoria">Tutoria / Mentoria</option>
-            </select>
+      <div class="controles-filtro">
+        <select id="filtro-disciplina" class="seletor-filtro" onchange="filtrarAtividades()">
+          <option value="todas">Todas as Disciplinas</option>
+          <option value="Banco de Dados">Banco de Dados</option>
+          <option value="Cálculo Numérico">Cálculo Numérico</option>
+          <option value="3° ano do EM">3° ano do EM</option>
+          <option value="Redes de Computadores">Redes de Computadores</option>
+          <option value="Tutoria / Mentoria">Tutoria / Mentoria</option>
+        </select>
 
-            <select id="filtro-status" class="seletor-filtro" onchange="filtrarAtividades()">
-              <option value="todos">Todos os status</option>
-              <option value="pendente">Pendente</option>
-              <option value="atrasada">Atrasada</option>
-              <option value="em-breve">Em breve</option>
-              <option value="concluida">Concluída</option>
-            </select>
+        <select id="filtro-status" class="seletor-filtro" onchange="filtrarAtividades()">
+          <option value="todos">Todos os status</option>
+          <option value="pendente">Pendente</option>
+          <option value="atrasada">Atrasada</option>
+          <option value="em-breve">Em breve</option>
+          <option value="concluida">Concluída</option>
+        </select>
 
-            <select id="filtro-periodo" class="seletor-filtro" onchange="filtrarAtividades()">
-              <option value="semestre">Todo o semestre</option>
-              <option value="setembro">Setembro / 2026</option>
-              <option value="outubro">Outubro / 2026</option>
-            </select>
+        <select id="filtro-periodo" class="seletor-filtro" onchange="filtrarAtividades()">
+          <option value="semestre">Todo o semestre</option>
+          <option value="setembro">Setembro / 2026</option>
+          <option value="outubro">Outubro / 2026</option>
+        </select>
 
-            <button type="button" class="botao-limpar" onclick="limparFiltros()">
-              <i class="fa-solid fa-rotate-left"></i> Limpar filtros
-            </button>
-          </div>
-        </section>
+        <button type="button" class="botao-limpar" onclick="limparFiltros()">
+          <i class="fa-solid fa-rotate-left"></i> Limpar filtros
+        </button>
+      </div>
+    </section>
 
-        <!-- GRADE DE CARDS DE ATIVIDADES -->
-        <section class="grade-atividades" id="lista-atividades">
+    <!-- GRADE DE CARDS DE ATIVIDADES -->
+    <section class="grade-atividades" id="lista-atividades">
 
-          <!-- CARD 1: AMARELO (PENDENTE) - BANCO DE DADOS -->
-          <article
-            class="cartao-atividade amarelo"
-            data-disciplina="Banco de Dados"
-            data-status="pendente"
-            data-periodo="setembro"
-          >
-            <div class="topo-cartao">
-              <span class="etiqueta-status">PENDENTE</span>
-              <span class="tipo-atividade">Trabalho Prático</span>
-            </div>
+      <!-- CARD 1: AMARELO (PENDENTE) - BANCO DE DADOS -->
+      <article class="cartao-atividade amarelo" data-disciplina="Banco de Dados" data-status="pendente"
+        data-periodo="setembro">
+        <div class="topo-cartao">
+          <span class="etiqueta-status">PENDENTE</span>
+          <span class="tipo-atividade">Trabalho Prático</span>
+        </div>
 
-            <h3>Trabalho de Banco de Dados</h3>
-            <p class="nome-disciplina">Banco de Dados</p>
+        <h3>Trabalho de Banco de Dados</h3>
+        <p class="nome-disciplina">Banco de Dados</p>
 
-            <div class="etiqueta-prazo">
-              <i class="fa-regular fa-clock"></i> Entrega: 12/09/2026
-            </div>
+        <div class="etiqueta-prazo">
+          <i class="fa-regular fa-clock"></i> Entrega: 12/09/2026
+        </div>
 
-            <div class="rodape-cartao">
-              <span class="info-extra"><i class="fa-solid fa-paperclip"></i> 2 anexos</span>
-              <button type="button" class="botao-detalhes" onclick="abrirDetalhes(0)">
-                Ver detalhes <i class="fa-solid fa-arrow-right"></i>
-              </button>
-            </div>
-          </article>
+        <div class="rodape-cartao">
+          <span class="info-extra"><i class="fa-solid fa-paperclip"></i> 2 anexos</span>
+          <button type="button" class="botao-detalhes" onclick="abrirDetalhes(0)">
+            Ver detalhes <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </article>
 
-          <!-- CARD 2: VERMELHO (ATRASADA) - CÁLCULO NUMÉRICO -->
-          <article
-            class="cartao-atividade vermelho"
-            data-disciplina="Cálculo Numérico"
-            data-status="atrasada"
-            data-periodo="setembro"
-          >
-            <div class="topo-cartao">
-              <span class="etiqueta-status">• ATRASADA</span>
-              <span class="tipo-atividade">Exercício</span>
-            </div>
+      <!-- CARD 2: VERMELHO (ATRASADA) - CÁLCULO NUMÉRICO -->
+      <article class="cartao-atividade vermelho" data-disciplina="Cálculo Numérico" data-status="atrasada"
+        data-periodo="setembro">
+        <div class="topo-cartao">
+          <span class="etiqueta-status">• ATRASADA</span>
+          <span class="tipo-atividade">Exercício</span>
+        </div>
 
-            <h3>Lista de Exercícios 03 – Integrais Duplas</h3>
-            <p class="nome-disciplina">Cálculo Numérico</p>
+        <h3>Lista de Exercícios 03 – Integrais Duplas</h3>
+        <p class="nome-disciplina">Cálculo Numérico</p>
 
-            <div class="etiqueta-prazo">
-              <i class="fa-regular fa-clock"></i> Entrega: 05/09/2026 (Expirado)
-            </div>
+        <div class="etiqueta-prazo">
+          <i class="fa-regular fa-clock"></i> Entrega: 05/09/2026 (Expirado)
+        </div>
 
-            <div class="rodape-cartao">
-              <span class="info-extra destaque-erro"><i class="fa-solid fa-circle-exclamation"></i> Atraso de 4 dias</span>
-              <button type="button" class="botao-detalhes" onclick="abrirDetalhes(1)">
-                Ver detalhes <i class="fa-solid fa-arrow-right"></i>
-              </button>
-            </div>
-          </article>
+        <div class="rodape-cartao">
+          <span class="info-extra destaque-erro"><i class="fa-solid fa-circle-exclamation"></i> Atraso de 4 dias</span>
+          <button type="button" class="botao-detalhes" onclick="abrirDetalhes(1)">
+            Ver detalhes <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </article>
 
-          <!-- CARD 3: AZUL (EM BREVE) - ENGENHARIA DE SOFTWARE -->
-          <article
-            class="cartao-atividade azul"
-            data-disciplina="Engenharia de Software"
-            data-status="em-breve"
-            data-periodo="setembro"
-          >
-            <div class="topo-cartao">
-              <span class="etiqueta-status">EM BREVE</span>
-              <span class="tipo-atividade">Projeto</span>
-            </div>
+      <!-- CARD 3: AZUL (EM BREVE) - ENGENHARIA DE SOFTWARE -->
+      <article class="cartao-atividade azul" data-disciplina="3° ano do EM" data-status="em-breve"
+        data-periodo="setembro">
+        <div class="topo-cartao">
+          <span class="etiqueta-status">EM BREVE</span>
+          <span class="tipo-atividade">Projeto</span>
+        </div>
 
-            <h3>Projeto Final – Sprint 3 Entrega de Arquitetura</h3>
-            <p class="nome-disciplina">Engenharia de Software</p>
+        <h3>Projeto Final – Sprint 3 Entrega de Arquitetura</h3>
+        <p class="nome-disciplina">3° ano do EM</p>
 
-            <div class="etiqueta-prazo">
-              <i class="fa-regular fa-calendar"></i> Entrega: 25/09/2026
-            </div>
+        <div class="etiqueta-prazo">
+          <i class="fa-regular fa-calendar"></i> Entrega: 25/09/2026
+        </div>
 
-            <div class="rodape-cartao">
-              <span class="info-extra"><i class="fa-solid fa-user-group"></i> Em grupo (4 integrantes)</span>
-              <button type="button" class="botao-detalhes" onclick="abrirDetalhes(2)">
-                Ver detalhes <i class="fa-solid fa-arrow-right"></i>
-              </button>
-            </div>
-          </article>
+        <div class="rodape-cartao">
+          <span class="info-extra"><i class="fa-solid fa-user-group"></i> Em grupo (4 integrantes)</span>
+          <button type="button" class="botao-detalhes" onclick="abrirDetalhes(2)">
+            Ver detalhes <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </article>
 
-          <!-- CARD 4: AZUL (EM BREVE) - REDES DE COMPUTADORES -->
-          <article
-            class="cartao-atividade azul"
-            data-disciplina="Redes de Computadores"
-            data-status="em-breve"
-            data-periodo="setembro"
-          >
-            <div class="topo-cartao">
-              <span class="etiqueta-status">EM BREVE</span>
-              <span class="tipo-atividade">Apresentação</span>
-            </div>
+      <!-- CARD 4: AZUL (EM BREVE) - REDES DE COMPUTADORES -->
+      <article class="cartao-atividade azul" data-disciplina="Redes de Computadores" data-status="em-breve"
+        data-periodo="setembro">
+        <div class="topo-cartao">
+          <span class="etiqueta-status">EM BREVE</span>
+          <span class="tipo-atividade">Apresentação</span>
+        </div>
 
-            <h3>Seminário sobre Protocolo BGP e Roteamento</h3>
-            <p class="nome-disciplina">Redes de Computadores</p>
+        <h3>Seminário sobre Protocolo BGP e Roteamento</h3>
+        <p class="nome-disciplina">Redes de Computadores</p>
 
-            <div class="etiqueta-prazo">
-              <i class="fa-regular fa-calendar"></i> Entrega: 30/09/2026
-            </div>
+        <div class="etiqueta-prazo">
+          <i class="fa-regular fa-calendar"></i> Entrega: 30/09/2026
+        </div>
 
-            <div class="rodape-cartao">
-              <span class="info-extra"><i class="fa-regular fa-clock"></i> Apresentação 15 min</span>
-              <button type="button" class="botao-detalhes" onclick="abrirDetalhes(3)">
-                Ver detalhes <i class="fa-solid fa-arrow-right"></i>
-              </button>
-            </div>
-          </article>
+        <div class="rodape-cartao">
+          <span class="info-extra"><i class="fa-regular fa-clock"></i> Apresentação 15 min</span>
+          <button type="button" class="botao-detalhes" onclick="abrirDetalhes(3)">
+            Ver detalhes <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </article>
 
-          <!-- CARD 5: VERDE (CONCLUÍDA) - TUTORIA / MENTORIA -->
-          <article
-            class="cartao-atividade verde"
-            data-disciplina="Tutoria / Mentoria"
-            data-status="concluida"
-            data-periodo="setembro"
-          >
-            <div class="topo-cartao">
-              <span class="etiqueta-status">CONCLUÍDA</span>
-              <span class="etiqueta-nota"><i class="fa-solid fa-check-double"></i> Nota: 9.5</span>
-            </div>
+      <!-- CARD 5: VERDE (CONCLUÍDA) - TUTORIA / MENTORIA -->
+      <article class="cartao-atividade verde" data-disciplina="Tutoria / Mentoria" data-status="concluida"
+        data-periodo="setembro">
+        <div class="topo-cartao">
+          <span class="etiqueta-status">CONCLUÍDA</span>
+          <span class="etiqueta-nota"><i class="fa-solid fa-check-double"></i> Nota: 9.5</span>
+        </div>
 
-            <h3>Artigo de Revisão e Plano de Carreira</h3>
-            <p class="nome-disciplina">Tutoria / Mentoria</p>
+        <h3>Artigo de Revisão e Plano de Carreira</h3>
+        <p class="nome-disciplina">Tutoria / Mentoria</p>
 
-            <div class="etiqueta-prazo">
-              <i class="fa-solid fa-check"></i> Entregue em: 01/09/2026
-            </div>
+        <div class="etiqueta-prazo">
+          <i class="fa-solid fa-check"></i> Entregue em: 01/09/2026
+        </div>
 
-            <div class="rodape-cartao">
-              <span class="info-extra destaque-sucesso"><i class="fa-regular fa-circle-check"></i> Avaliado pelo docente</span>
-              <button type="button" class="botao-detalhes" onclick="abrirDetalhes(4)">
-                Ver detalhes <i class="fa-solid fa-arrow-right"></i>
-              </button>
-            </div>
-          </article>
+        <div class="rodape-cartao">
+          <span class="info-extra destaque-sucesso"><i class="fa-regular fa-circle-check"></i> Avaliado pelo
+            docente</span>
+          <button type="button" class="botao-detalhes" onclick="abrirDetalhes(4)">
+            Ver detalhes <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </article>
 
-          <!-- CARD AUXILIAR: MONITORIA E LABORATÓRIOS -->
-          <aside class="cartao-monitoria">
-            <div class="icone-monitoria">
-              <i class="fa-solid fa-chalkboard-user"></i>
-            </div>
-            <h3>Monitoria &amp; Laboratórios</h3>
-            <p>
-              Precisa de auxílio na entrega de listas ou exercícios de Cálculo e Banco de Dados?
-              Acesse os plantões de dúvidas semanais.
-            </p>
-            <a href="horarios.html" class="link-monitoria">
-              Ver horários de monitoria <i class="fa-solid fa-arrow-up-right-from-square"></i>
-            </a>
-          </aside>
+      <!-- CARD AUXILIAR: MONITORIA E LABORATÓRIOS -->
+      <aside class="cartao-monitoria">
+        <div class="icone-monitoria">
+          <i class="fa-solid fa-chalkboard-user"></i>
+        </div>
+        <h3>Monitoria &amp; Laboratórios</h3>
+        <p>
+          Precisa de auxílio na entrega de listas ou exercícios de Cálculo e Banco de Dados?
+          Acesse os plantões de dúvidas semanais.
+        </p>
+        <a href="horarios.html" class="link-monitoria">
+          Ver horários de monitoria <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </aside>
 
-        </section>
+    </section>
 
-      </main>
+  </main>
 
   <!-- TELA (MODAL) DE DETALHES DA ATIVIDADE -->
   <dialog id="modal-detalhes" class="modal-detalhes" onclick="fecharAoClicarFora(event)">
@@ -405,4 +379,5 @@
     </div>
   </dialog>
 </body>
+
 </html>

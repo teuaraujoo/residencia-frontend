@@ -4,7 +4,7 @@
 const DADOS_ALUNO = {
   nome: "Lucas Albuquerque",
   matricula: "202301489",
-  curso: "Engenharia de Software",
+  curso: "3° ano do EM",
   turma: "ES–4A",
   nivel: "Graduação - Bacharelado",
   instituicao: "Faculdade de Tecnologia e Engenharia",
@@ -22,7 +22,7 @@ const HISTORICO_TRAJETORIA = [
 ];
 
 const DISCIPLINAS_BOLETIM = [
-  { nome: "Engenharia de Software", notas: [8.5, 9.0, 8.8, 9.2], cargaHoraria: 80, presencas: 76 },
+  { nome: "3° ano do EM", notas: [8.5, 9.0, 8.8, 9.2], cargaHoraria: 80, presencas: 76 },
   { nome: "Banco de Dados", notas: [8.0, 8.5, 9.0, 8.2], cargaHoraria: 80, presencas: 75 },
   { nome: "Cálculo Numérico", notas: [7.5, 8.0, 7.8, 8.2], cargaHoraria: 80, presencas: 74 },
   { nome: "Redes de Computadores", notas: [8.5, 9.0, 8.7, 9.0], cargaHoraria: 80, presencas: 78 },
@@ -317,7 +317,7 @@ function renderizarAtestadoFrequencia() {
         com as diretrizes regimentais do curso.
       </p>
       <div class="assinatura-documento">
-        <strong>Coordenação do Curso de Engenharia de Software</strong>
+        <strong>Coordenação do Curso de 3° ano do EM</strong>
         <span>Autenticado digitalmente em ${dataHoje}</span>
       </div>
     </div>

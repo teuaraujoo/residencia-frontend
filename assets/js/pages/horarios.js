@@ -26,7 +26,7 @@ const scheduleData = [
         code: "banco-dados"
       },
       quarta: {
-        title: "Engenharia de Software",
+        title: "3° ano do EM",
         modality: "Teórica",
         status: "alterada",
         statusText: "Alterada",
@@ -75,7 +75,7 @@ const scheduleData = [
         code: "banco-dados"
       },
       quarta: {
-        title: "Engenharia de Software",
+        title: "3° ano do EM",
         modality: "Teórica",
         prof: "Prof. Marcos Mendes",
         room: "Sala 14 – Bloco C",
@@ -108,7 +108,7 @@ const scheduleData = [
     period: "3º Horário",
     classes: {
       segunda: {
-        title: "Engenharia de Software",
+        title: "3° ano do EM",
         modality: "Teórica",
         prof: "Prof. Marcos Mendes",
         room: "Sala 08 – Bloco B",
@@ -139,7 +139,7 @@ const scheduleData = [
         code: "calculo"
       },
       sexta: {
-        title: "Engenharia de Software",
+        title: "3° ano do EM",
         modality: "Laboratório",
         prof: "Prof. Marcos Mendes",
         room: "Lab 4 – Desenvolvimento",
@@ -153,7 +153,7 @@ const scheduleData = [
     period: "4º Horário",
     classes: {
       segunda: {
-        title: "Engenharia de Software",
+        title: "3° ano do EM",
         modality: "Teórica",
         prof: "Prof. Marcos Mendes",
         room: "Sala 08 – Bloco B",
@@ -183,7 +183,7 @@ const scheduleData = [
         code: "calculo"
       },
       sexta: {
-        title: "Engenharia de Software",
+        title: "3° ano do EM",
         modality: "Laboratório",
         prof: "Prof. Marcos Mendes",
         room: "Lab 4 – Desenvolvimento",
@@ -236,9 +236,9 @@ const scheduleData = [
 // Mapeamento exclusivo dos 4 status da legenda
 const statusConfig = {
   "em-andamento": { badge: "badge-green", card: "card-green" },
-  "a-seguir":     { badge: "badge-blue",  card: "card-next" },
-  "alterada":     { badge: "badge-orange", card: "card-orange" },
-  "cancelada":    { badge: "badge-red",   card: "card-red" }
+  "a-seguir": { badge: "badge-blue", card: "card-next" },
+  "alterada": { badge: "badge-orange", card: "card-orange" },
+  "cancelada": { badge: "badge-red", card: "card-red" }
 };
 
 const allDays = ["segunda", "terca", "quarta", "quinta", "sexta"];
@@ -337,11 +337,10 @@ function renderSchedule(dayFilter = "all", disciplineFilter = "all") {
               >
                 <div class="card-top">
                   <span class="card-modality">${item.modality || ""}</span>
-                  ${
-                    statusStyle
-                      ? `<span class="badge-status ${statusStyle.badge}">${item.statusText}</span>`
-                      : ""
-                  }
+                  ${statusStyle
+              ? `<span class="badge-status ${statusStyle.badge}">${item.statusText}</span>`
+              : ""
+            }
                 </div>
                 <h4>${item.title}</h4>
                 <span class="card-room">

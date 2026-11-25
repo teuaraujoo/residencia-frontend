@@ -2,7 +2,7 @@
 
 ## 1. Visão Geral
 
-A tela de **Atividades** do **Portal do Aluno** permite que o estudante acompanhe seus trabalhos práticos, listas de exercícios, projetos, seminários e prazos acadêmicos do semestre vigente (**Semestre 2026/2 — Engenharia de Software**).
+A tela de **Atividades** do **Portal do Aluno** permite que o estudante acompanhe seus trabalhos práticos, listas de exercícios, projetos, seminários e prazos acadêmicos do semestre vigente (**Semestre 2026/2 — 3° ano do EM**).
 
 A interface mantém total consistência visual e estrutural com a tela de **Horários** (`pages/horarios.html`), preservando a barra lateral de navegação (`sidebar`), a barra superior (`topbar`) e o padrão de cabeçalho de página, utilizando uma sintaxe HTML e CSS simples, limpa e direta.
 
@@ -23,7 +23,7 @@ A interface mantém total consistência visual e estrutural com a tela de **Hor�
    - Filtro por **Disciplina** contendo as mesmas matérias da tela de Horários:
      - *Banco de Dados*
      - *Cálculo Numérico*
-     - *Engenharia de Software*
+     - *3° ano do EM*
      - *Redes de Computadores*
      - *Tutoria / Mentoria*
    - Filtro por **Status** (*Todos os status*, *Pendente*, *Atrasada*, *Em breve*, *Concluída*).

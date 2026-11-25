@@ -13,13 +13,13 @@ Para atender ao requisito de **sintaxe HTML e CSS mais simples** e à restriçã
 
 Todas as atividades utilizam rigorosamente as disciplinas e os professores da tela `pages/horarios.html`:
 
-| Disciplina | Professor(a) | Status do Card | Cor |
-| :--- | :--- | :--- | :--- |
-| **Banco de Dados** | Profa. Renata Lima | `PENDENTE` | Amarelo |
-| **Cálculo Numérico** | Prof. Carlos Silva | `ATRASADA` | Vermelho |
-| **Engenharia de Software** | Prof. Marcos Mendes | `EM BREVE` | Azul |
-| **Redes de Computadores** | Prof. Daniel Torres | `EM BREVE` | Azul |
-| **Tutoria / Mentoria** | Coordenação ES | `CONCLUÍDA` | Verde |
+| Disciplina                | Professor(a)        | Status do Card | Cor      |
+| :------------------------ | :------------------ | :------------- | :------- |
+| **Banco de Dados**        | Profa. Renata Lima  | `PENDENTE`     | Amarelo  |
+| **Cálculo Numérico**      | Prof. Carlos Silva  | `ATRASADA`     | Vermelho |
+| **3° ano do EM**          | Prof. Marcos Mendes | `EM BREVE`     | Azul     |
+| **Redes de Computadores** | Prof. Daniel Torres | `EM BREVE`     | Azul     |
+| **Tutoria / Mentoria**    | Coordenação ES      | `CONCLUÍDA`    | Verde    |
 
 ## 3. Estrutura de Componentes HTML e Classes CSS
 
