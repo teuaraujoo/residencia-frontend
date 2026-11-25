@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,128 +20,198 @@
   <script src="../assets/js/main.js" defer></script>
   <script src="../assets/js/pages/notas.js" defer></script>
 </head>
+
 <body>
-  <!-- A navegação lateral é adicionada pelo layout compartilhado do portal -->
-  <div class="main-container">
-    <main class="page-content">
+  <!-- A navegação lateral e a barra superior são injetadas pelo main.js -->
+  <main class="page-content">
 
-      <!-- Cabeçalho da página -->
-      <header class="abertura page-header">
-        <div>
-          <div class="identificacao tags-group">ACOMPANHAMENTO DE RENDIMENTO <span class="bullet">•</span> SEMESTRE 2026/2</div>
-          <h1>Notas e Avaliações</h1>
-          <p class="descricao">Veja suas médias e acompanhe as disciplinas que precisam de atenção.</p>
+    <!-- Cabeçalho padrão da página -->
+    <section class="page-header">
+      <div class="header-title-group">
+        <div class="tags-group">
+          <span class="tag-label">ACOMPANHAMENTO DE RENDIMENTO</span>
+          <span class="bullet">•</span>
+          <span>SEMESTRE 2026/2</span>
         </div>
-        <div class="seletor-vinculo">
-          <label for="vinculo-academico">Vínculo acadêmico ativo</label>
-          <select id="vinculo-academico">
-            <option>Lucas Albuquerque — Engenharia de Software</option>
-          </select>
-        </div>
-        <div class="acoes-abertura">
-          <button type="button" class="botao secundario" data-aviso="Use a opção de impressão do navegador para salvar o boletim em PDF."><i class="fa-regular fa-file-pdf" aria-hidden="true"></i> Baixar boletim</button>
-          <button type="button" class="botao principal" id="abrir-simulador"><i class="fa-solid fa-calculator" aria-hidden="true"></i> Simular média final</button>
-        </div>
-      </header>
+        <h1>Notas e Avaliações</h1>
+        <p>Veja suas médias e acompanhe as disciplinas que precisam de atenção.</p>
+      </div>
 
-      <!-- Resumo do rendimento acadêmico -->
-      <section class="resumos student-info-grid" aria-label="Resumo acadêmico">
-        <article class="cartao resumo">
+      <div class="acoes-cabecalho">
+        <button type="button" class="botao-cabecalho secundario" id="baixar-boletim">
+          <i class="fa-regular fa-file-pdf" aria-hidden="true"></i> Baixar boletim
+        </button>
+        <button type="button" class="botao-cabecalho primario" id="abrir-simulador">
+          <i class="fa-solid fa-calculator" aria-hidden="true"></i> Simular média final
+        </button>
+      </div>
+    </section>
+
+    <!-- Resumo do rendimento acadêmico -->
+    <section class="resumos" aria-label="Resumo acadêmico">
+      <article class="cartao resumo azul">
+        <div class="topo-resumo">
+          <h2>Coeficiente Geral (CRG)</h2>
           <span class="icon-box"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span>
-          <h2>Coeficiente geral (CRG)</h2>
-          <p class="numero azul">8,6 <span class="variacao">+0,4</span></p>
-          <p>Acima da média geral do curso, que é 7,4.</p>
-          <div class="barra"><span style="width: 86%"></span></div>
-        </article>
-        <article class="cartao resumo">
-          <span class="icon-box"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
-          <h2>Status das disciplinas</h2>
-          <p class="numero">5 <span class="complemento">disciplinas em curso</span></p>
-          <div class="situacoes"><span>3 seguras</span><span>1 em atenção</span><span>1 em risco</span></div>
-          <div class="barra dividida"><span></span><span></span><span></span></div>
-        </article>
-<article class="cartao alerta-resumo">
-          <span class="icon-box icone-alerta"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></span>
-          <p class="rotulo-alerta">Alerta de fechamento</p>
-          <h2>Cálculo Numérico (MAT204)</h2>
-          <p>Nota necessária de <strong>7,4</strong> na Prova Oficial 2 para evitar exame final.</p>
-          <a href="#calculo-numerico">Ver disciplina</a>
-        </article>
-      </section>
+        </div>
+        <p class="numero azul">8,6 <span class="variacao">+0,4</span></p>
+        <p class="legenda-cartao">Acima da média geral do curso, que é 7,4.</p>
+        <div class="barra"><span style="width: 86%"></span></div>
+      </article>
 
-      <!-- Filtros da lista de disciplinas -->
-      <section class="ferramentas filters-and-legend" aria-label="Filtrar disciplinas">
-        <div>
-          <label class="seletor-curso" for="curso">Curso</label>
-          <select id="curso" class="seletor-curso-opcao">
-            <option>2026/2 — Engenharia de Software</option>
-          </select>
-          <div class="filtros" role="group" aria-label="Filtrar por situação">
-            <button type="button" class="filtro ativo" data-filtro="todas">Todas (5)</button>
-            <button type="button" class="filtro" data-filtro="aprovadas">Aprovadas (3)</button>
-            <button type="button" class="filtro" data-filtro="risco">Em risco (1)</button>
-            <button type="button" class="filtro" data-filtro="pendentes">Pendentes (1)</button>
+      <article class="cartao resumo verde">
+        <div class="topo-resumo">
+          <h2>Status das Disciplinas</h2>
+          <span class="icon-box"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
+        </div>
+        <p class="numero">5 <span class="complemento">disciplinas em curso</span></p>
+        <div class="situacoes">
+          <span>3 seguras</span>
+          <span>1 em atenção</span>
+          <span>1 em risco</span>
+        </div>
+        <div class="barra dividida"><span></span><span></span><span></span></div>
+      </article>
+
+      <article class="cartao resumo alerta-resumo vermelho">
+        <div class="topo-resumo">
+          <h2><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Alerta de Fechamento</h2>
+          <span class="icon-box icone-alerta"><i class="fa-solid fa-bell" aria-hidden="true"></i></span>
+        </div>
+        <h3 class="titulo-alerta">Cálculo Numérico (MAT204)</h3>
+        <p class="legenda-cartao">Nota necessária de <strong>7,4</strong> na Prova Oficial 2 para evitar exame final.
+        </p>
+        <a href="#calculo-numerico" class="link-alerta">Ver disciplina <i class="fa-solid fa-arrow-right"
+            aria-hidden="true"></i></a>
+      </article>
+    </section>
+
+    <!-- Filtros da lista de disciplinas (padrão barra-filtros do portal) -->
+    <section class="ferramentas" aria-label="Filtrar disciplinas">
+      <label class="campo-busca" for="busca-disciplina">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input id="busca-disciplina" type="search" placeholder="Buscar disciplina por nome ou código...">
+      </label>
+
+      <div class="controles-filtro">
+        <div class="filtros" role="group" aria-label="Filtrar por situação">
+          <button type="button" class="filtro ativo" data-filtro="todas">Todas (5)</button>
+          <button type="button" class="filtro" data-filtro="aprovadas">Aprovadas (3)</button>
+          <button type="button" class="filtro" data-filtro="risco">Em risco (1)</button>
+          <button type="button" class="filtro" data-filtro="pendentes">Pendentes (1)</button>
+        </div>
+
+        <select id="curso" class="seletor-filtro" aria-label="Selecionar curso e semestre">
+          <option>2026/2 — 3° ano do EM</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Os cartões das disciplinas são preenchidos por notas.js -->
+    <section id="lista-disciplinas" class="lista-disciplinas" aria-live="polite"></section>
+
+    <!-- Regras acadêmicas e solicitação de revisão -->
+    <section class="parte-inferior">
+      <article class="cartao regras">
+        <h2>Regras regimentais e prazos acadêmicos</h2>
+        <div class="regras-colunas">
+          <div class="regra">
+            <h3>Revisão de prova (48 horas)</h3>
+            <p>O aluno pode solicitar vista ou revisão em até 48 horas úteis após a publicação oficial da nota.</p>
+            <small>Não há prazo de revisão aberto no momento.</small>
+          </div>
+          <div class="regra">
+            <h3>Cálculo do exame final</h3>
+            <p>Para média semestral entre 4,0 e 6,9, a média final é calculada assim:</p>
+            <p class="formula">(Média semestral + nota do exame) ÷ 2 ≥ 5,0</p>
           </div>
         </div>
-        <label class="busca" for="busca-disciplina"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Buscar disciplina
-          <input id="busca-disciplina" type="search" placeholder="Nome ou código">
-        </label>
-      </section>
+        <p class="manual">Manual do Aluno 2026/2 · Resolução CONSEPE nº 14/2024</p>
+      </article>
 
-      <!-- Os cartões das disciplinas são preenchidos por notas.js -->
-      <section id="lista-disciplinas" class="lista-disciplinas" aria-live="polite"></section>
-
-      <!-- Regras acadêmicas e solicitação de revisão -->
-      <section class="parte-inferior">
-        <article class="cartao regras">
-          <h2>Regras regimentais e prazos acadêmicos</h2>
-          <div class="regras-colunas">
-            <div class="regra">
-              <h3>Revisão de prova (48 horas)</h3>
-              <p>O aluno pode solicitar vista ou revisão em até 48 horas úteis após a publicação oficial da nota.</p>
-              <small>Não há prazo de revisão aberto no momento.</small>
-            </div>
-            <div class="regra">
-              <h3>Cálculo do exame final</h3>
-              <p>Para média semestral entre 4,0 e 6,9, a média final é calculada assim:</p>
-              <p class="formula">(Média semestral + nota do exame) ÷ 2 ≥ 5,0</p>
-            </div>
-          </div>
-          <p class="manual">Manual do Aluno 2026/2 · Resolução CONSEPE nº 14/2024</p>
-        </article>
-        <article class="cartao revisao">
-          <h2>Discorda de alguma nota?</h2>
-          <p>Solicite revisão de nota ou vista de avaliação à coordenação de Engenharia de Software.</p>
-          <button type="button" class="botao principal" data-aviso="A solicitação de revisão foi iniciada."><i class="fa-regular fa-clipboard" aria-hidden="true"></i> Solicitar revisão de nota</button>
-          <small>Prazo médio de resposta: 3 dias úteis.</small>
-        </article>
-      </section>
-    </main>
-  </div>
+      <article class="cartao revisao">
+        <h2>Discorda de alguma nota?</h2>
+        <p>Solicite revisão de nota ou vista de avaliação à coordenação de 3° ano do EM.</p>
+        <button type="button" class="botao principal" data-aviso="A solicitação de revisão foi iniciada.">
+          <i class="fa-regular fa-clipboard" aria-hidden="true"></i> Solicitar revisão de nota
+        </button>
+        <small>Prazo médio de resposta: 3 dias úteis.</small>
+      </article>
+    </section>
+  </main>
 
   <!-- Janela do simulador de média -->
-  <dialog id="modal-simulador">
-    <form method="dialog" class="formulario-modal">
-      <button class="fechar-modal" value="fechar" aria-label="Fechar janela">Fechar</button>
-      <h2>Simulador de média final</h2>
-      <p>Informe a média semestral e a nota do exame para estimar o resultado.</p>
-      <label for="disciplina-simulador">Disciplina</label>
-      <select id="disciplina-simulador">
-        <option value="5.8">Cálculo Numérico</option>
-        <option value="8.8">Banco de Dados</option>
-        <option value="9.2">Engenharia de Software</option>
-        <option value="7.5">Redes de Computadores</option>
-      </select>
-      <label for="media-atual">Média semestral</label>
-      <input id="media-atual" type="number" min="0" max="10" step="0.1" value="5.8">
-      <label for="nota-exame">Nota do exame</label>
-      <input id="nota-exame" type="number" min="0" max="10" step="0.1" value="6">
-      <p id="resultado-simulador" class="resultado">Média final estimada: 5,9</p>
-      <button class="botao principal" value="fechar">Concluir</button>
+  <dialog id="modal-simulador" class="modal-simulador" aria-labelledby="titulo-simulador">
+    <form method="dialog" class="conteudo-modal-notas" id="formulario-simulador">
+      <header class="cabecalho-modal-notas">
+        <div class="identificacao-modal-notas">
+          <i class="fa-solid fa-calculator" aria-hidden="true"></i>
+          <h2 id="titulo-simulador">Simulador de média final</h2>
+        </div>
+        <button type="button" class="botao-fechar-modal-notas" id="fechar-simulador" aria-label="Fechar janela">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </header>
+
+      <div class="corpo-modal-notas">
+        <p>Selecione a disciplina ou ajuste as notas abaixo para simular sua situação final segundo o regimento.</p>
+
+        <div class="campo-modal-notas">
+          <label for="disciplina-simulador">Disciplina</label>
+          <select id="disciplina-simulador"></select>
+        </div>
+
+        <div class="grade-campos-modal">
+          <div class="campo-modal-notas">
+            <label for="media-atual">Média semestral (0 a 10)</label>
+            <input id="media-atual" type="number" min="0" max="10" step="0.1" value="5.8">
+          </div>
+
+          <div class="campo-modal-notas">
+            <label for="nota-exame">Nota do exame final (0 a 10)</label>
+            <input id="nota-exame" type="number" min="0" max="10" step="0.1" value="6.0">
+          </div>
+        </div>
+
+        <div id="resultado-simulador" class="resultado aprovado" role="status" aria-live="polite"></div>
+        <p id="dica-simulador" class="dica-simulador"></p>
+      </div>
+
+      <footer class="rodape-modal-notas">
+        <button type="button" class="botao secundario-modal" id="resetar-simulador">Restaurar nota</button>
+        <button type="button" class="botao primario-modal" id="concluir-simulador">Concluir</button>
+      </footer>
     </form>
+  </dialog>
+
+  <!-- Janela de visualização e download do boletim -->
+  <dialog id="modal-boletim" class="modal-boletim" aria-labelledby="titulo-modal-boletim">
+    <div class="conteudo-modal-notas">
+      <header class="cabecalho-modal-notas">
+        <div class="identificacao-modal-notas">
+          <i class="fa-regular fa-file-pdf" aria-hidden="true"></i>
+          <h2 id="titulo-modal-boletim">Boletim Escolar — Semestre 2026/2</h2>
+        </div>
+        <button type="button" class="botao-fechar-modal-notas" id="fechar-boletim" aria-label="Fechar boletim">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </header>
+
+      <div class="corpo-modal-notas" id="conteudo-previa-boletim"></div>
+
+      <footer class="rodape-modal-notas">
+        <button type="button" class="botao secundario-modal" id="cancelar-boletim">Fechar</button>
+        <button type="button" class="botao secundario-modal" id="imprimir-boletim-pdf">
+          <i class="fa-solid fa-print" aria-hidden="true"></i> Imprimir / Salvar PDF
+        </button>
+        <button type="button" class="botao primario-modal" id="confirmar-download-boletim">
+          <i class="fa-solid fa-download" aria-hidden="true"></i> Baixar Boletim
+        </button>
+      </footer>
+    </div>
   </dialog>
 
   <div id="mensagem" class="mensagem" role="status"></div>
 </body>
-</html>
 
+</html>
