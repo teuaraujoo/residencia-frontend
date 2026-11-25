@@ -286,9 +286,23 @@ const LISTA_DE_EVENTOS = [
 ];
 
 // Estado atual do calendário (inicialmente Novembro de 2026, dia 18)
-let anoAtual = 2026;
-let mesAtual = 10; // Novembro (0 a 11)
-let diaSelecionado = 18;
+const ANO_REFERENCIA = 2026;
+const MES_REFERENCIA = 10;
+const DIA_REFERENCIA = 18;
+
+let anoAtual = ANO_REFERENCIA;
+let mesAtual = MES_REFERENCIA; // Novembro (0 a 11)
+let diaSelecionado = DIA_REFERENCIA;
+let filtroTipoAtivo = "todos";
+
+function obterEventosFiltrados() {
+  if (filtroTipoAtivo === "todos") {
+    return LISTA_DE_EVENTOS;
+  }
+  return LISTA_DE_EVENTOS.filter(function (evento) {
+    return evento.tipo === filtroTipoAtivo;
+  });
+}
 
 // 1. ATUALIZA O CABEÇALHO DO MÊS E ANO
 function atualizarCabecalhoMes() {
@@ -343,10 +357,15 @@ function desenharGradeCalendario() {
 
     if (dia === diaSelecionado) {
       botaoDia.classList.add("dia-selecionado");
+      botaoDia.setAttribute("aria-current", "date");
     }
 
-    // Filtra eventos deste dia específico
-    const eventosDoDia = LISTA_DE_EVENTOS.filter(function (evento) {
+    if (anoAtual === ANO_REFERENCIA && mesAtual === MES_REFERENCIA && dia === DIA_REFERENCIA) {
+      botaoDia.classList.add("dia-hoje");
+    }
+
+    // Filtra eventos deste dia específico conforme categoria ativa
+    const eventosDoDia = obterEventosFiltrados().filter(function (evento) {
       return evento.ano === anoAtual && evento.mes === mesAtual && evento.dia === dia;
     });
 
@@ -383,7 +402,7 @@ function mostrarCompromissosDoDia() {
 
   if (!container) return;
 
-  const eventosDoDia = LISTA_DE_EVENTOS.filter(function (evento) {
+  const eventosDoDia = obterEventosFiltrados().filter(function (evento) {
     return evento.ano === anoAtual && evento.mes === mesAtual && evento.dia === diaSelecionado;
   });
 
@@ -418,8 +437,10 @@ function mostrarProximosCompromissos() {
 
   const dataAtualReferencia = new Date(anoAtual, mesAtual, diaSelecionado);
 
+  const eventosBase = obterEventosFiltrados();
+
   // Filtra todos os eventos a partir da data atual selecionada em ordem cronológica
-  let proximos = LISTA_DE_EVENTOS.filter(function (evento) {
+  let proximos = eventosBase.filter(function (evento) {
     const dataEvento = new Date(evento.ano, evento.mes, evento.dia);
     return dataEvento > dataAtualReferencia;
   }).sort(function (a, b) {
@@ -428,7 +449,7 @@ function mostrarProximosCompromissos() {
 
   // Se não houver eventos futuros a partir dessa data, busca os eventos posteriores no ano ou gerais
   if (proximos.length === 0) {
-    proximos = LISTA_DE_EVENTOS.filter(function (evento) {
+    proximos = eventosBase.filter(function (evento) {
       return evento.ano === anoAtual && evento.mes === mesAtual;
     });
   }
@@ -452,7 +473,8 @@ function mostrarProximosCompromissos() {
     const mesFormatado = String(evento.mes + 1).padStart(2, "0");
 
     return `
-      <article
+      <button
+        type="button"
         class="item-proximo ${evento.tipo}"
         onclick="selecionarDataCompleta(${evento.ano}, ${evento.mes}, ${evento.dia})"
         title="Clique para ir até este dia no calendário"
@@ -463,7 +485,7 @@ function mostrarProximosCompromissos() {
           <span class="hora-item">${evento.horario}</span>
           <span class="local-item">${evento.local}</span>
         </div>
-      </article>
+      </button>
     `;
   }).join("");
 
@@ -499,7 +521,7 @@ function mudarMes(direcao) {
   }
 
   // Verifica se no novo mês existe algum compromisso para focar nele; caso contrário, foca no dia 1
-  const primeiroEventoDoMes = LISTA_DE_EVENTOS.find(function (evento) {
+  const primeiroEventoDoMes = obterEventosFiltrados().find(function (evento) {
     return evento.ano === anoAtual && evento.mes === mesAtual;
   });
 
@@ -509,6 +531,21 @@ function mudarMes(direcao) {
     diaSelecionado = 1;
   }
 
+  atualizarInterfaceCalendario();
+}
+
+function irParaDataReferencia() {
+  anoAtual = ANO_REFERENCIA;
+  mesAtual = MES_REFERENCIA;
+  diaSelecionado = DIA_REFERENCIA;
+  atualizarInterfaceCalendario();
+}
+
+function filtrarPorTipoEvento(tipo) {
+  filtroTipoAtivo = tipo || "todos";
+  document.querySelectorAll(".filtro-legenda").forEach(function (botao) {
+    botao.classList.toggle("ativo", botao.dataset.tipo === filtroTipoAtivo);
+  });
   atualizarInterfaceCalendario();
 }
 

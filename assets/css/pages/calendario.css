@@ -1,6 +1,6 @@
 /* ==========================================================================
    ESTILOS DA TELA DE CALENDÁRIO ACADÊMICO
-   Fiel ao design de referência do Portal do Aluno
+   Padronizado com os tokens visuais e espaçamentos do Portal do Aluno
    ========================================================================== */
 
 :root {
@@ -8,35 +8,79 @@
   --cor-atividade: #2563eb;
   --cor-evento: #12935f;
   --cor-dia-selecionado: #0f1b3d;
-  --cor-fundo-item: #f4f6fb;
-  --cor-fundo-item-hover: #eef2f9;
-  --cor-borda-suave: #eef1f6;
-  --cor-texto-escuro: #0f172a;
-  --cor-texto-corpo: #334155;
-  --cor-texto-cinza: #64748b;
-  --cor-texto-claro: #94a3b8;
+  --cor-fundo-item: #f8fafc;
+  --cor-fundo-item-hover: #f1f5f9;
 }
 
 /* ==========================================================================
-   1. CABEÇALHO DA PÁGINA
+   1. CABEÇALHO PADRÃO DA PÁGINA
    ========================================================================== */
-.cabecalho-pagina-calendario {
-  margin-bottom: 1.75rem;
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+  width: 100%;
 }
 
-.cabecalho-pagina-calendario h1 {
-  font-size: 2rem;
+.header-title-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.tags-group {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.68rem;
   font-weight: 700;
-  color: var(--cor-texto-escuro);
-  letter-spacing: -0.02em;
-  margin: 0 0 0.35rem 0;
+  color: var(--primary);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.2rem;
+}
+
+.page-header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-title);
   line-height: 1.2;
 }
 
-.cabecalho-pagina-calendario p {
-  font-size: 0.95rem;
-  color: var(--cor-texto-cinza);
-  margin: 0;
+.page-header p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+.acoes-cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.botao-cabecalho {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-md);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid var(--primary);
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.botao-cabecalho.primario {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.botao-cabecalho:hover {
+  opacity: 0.92;
 }
 
 /* ==========================================================================
@@ -45,14 +89,14 @@
 .layout-calendario {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
-  gap: 1.5rem;
+  gap: 1.25rem;
   align-items: start;
 }
 
 .coluna-principal-calendario {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.25rem;
   min-width: 0;
 }
 
@@ -60,13 +104,13 @@
   min-width: 0;
 }
 
-/* Card Branco Padrão do Calendário */
+/* Card Padrão do Portal */
 .card-calendario {
-  background-color: #ffffff;
-  border-radius: 20px;
-  padding: 1.75rem 2rem;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.02);
-  border: 1px solid rgba(226, 232, 240, 0.6);
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.4rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  border: 1px solid var(--border-color);
 }
 
 /* ==========================================================================
@@ -76,47 +120,47 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
 }
 
 .titulo-mes {
-  font-size: 1.5rem;
+  font-size: 1.2rem;
   font-weight: 700;
-  color: var(--cor-texto-escuro);
+  color: var(--text-title);
   letter-spacing: -0.01em;
   margin: 0;
 }
 
 .titulo-mes .texto-ano {
-  color: var(--cor-texto-claro);
-  font-weight: 400;
-  margin-left: 0.35rem;
+  color: var(--text-light);
+  font-weight: 500;
+  margin-left: 0.3rem;
 }
 
 .nav-mes {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
 }
 
 .botao-nav-mes {
   width: 34px;
   height: 34px;
-  border-radius: 8px;
-  border: 1px solid #e2e8f0;
-  background-color: #ffffff;
-  color: var(--cor-texto-cinza);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-muted);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .botao-nav-mes:hover {
   background-color: #f8fafc;
-  color: var(--cor-texto-escuro);
+  color: var(--text-title);
   border-color: #cbd5e1;
 }
 
@@ -125,58 +169,67 @@
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   text-align: center;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.5rem;
 }
 
 .grade-semana span {
-  font-size: 0.825rem;
-  font-weight: 500;
-  color: var(--cor-texto-cinza);
-  padding: 0.35rem 0;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-light);
+  padding: 0.3rem 0;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 
 /* Grade de Dias do Mês */
 .grade-dias {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 0.5rem 0.35rem;
+  gap: 0.4rem 0.3rem;
 }
 
 .espaco-vazio-dia {
-  height: 56px;
+  height: 48px;
 }
 
 .botao-dia {
-  height: 56px;
-  border-radius: 12px;
-  border: none;
+  height: 48px;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
   background-color: transparent;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.3rem;
+  gap: 0.25rem;
   cursor: pointer;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
   position: relative;
   padding: 0;
 }
 
 .botao-dia:hover:not(.dia-selecionado) {
   background-color: #f8fafc;
+  border-color: var(--border-color);
+}
+
+.botao-dia.dia-hoje:not(.dia-selecionado) {
+  border-color: var(--primary-border);
+  background-color: var(--primary-light);
 }
 
 .numero-dia {
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: var(--cor-texto-escuro);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-title);
   line-height: 1;
 }
 
 /* Dia Atualmente Selecionado */
 .botao-dia.dia-selecionado {
   background-color: var(--cor-dia-selecionado) !important;
-  border-radius: 12px;
+  border-color: var(--cor-dia-selecionado);
+  border-radius: 10px;
 }
 
 .botao-dia.dia-selecionado .numero-dia {
@@ -189,7 +242,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 3.5px;
   height: 6px;
 }
 
@@ -213,64 +266,77 @@
   background-color: var(--cor-evento);
 }
 
-/* Legenda do Calendário */
+/* Legenda e Filtros por Categoria */
 .legenda-calendario {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
-  margin-top: 1.5rem;
-  padding-top: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.15rem;
+  padding-top: 1rem;
   border-top: 1px solid #f1f5f9;
-  list-style: none;
-  padding-left: 0;
-  margin-bottom: 0;
 }
 
-.legenda-calendario li {
-  display: flex;
+.filtro-legenda {
+  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.78rem;
-  color: var(--cor-texto-cinza);
+  gap: 0.45rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background-color: #f8fafc;
+  font-size: 0.75rem;
   font-weight: 500;
+  color: var(--text-muted);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.filtro-legenda:hover {
+  background-color: #f1f5f9;
+  color: var(--text-title);
+}
+
+.filtro-legenda.ativo {
+  background-color: var(--primary-light);
+  border-color: var(--primary-border);
+  color: var(--primary);
+  font-weight: 600;
 }
 
 /* ==========================================================================
    4. CARD DE COMPROMISSOS DO DIA
    ========================================================================== */
 .titulo-secao-dia {
-  font-size: 1.25rem;
+  font-size: 1rem;
   font-weight: 700;
-  color: var(--cor-texto-escuro);
-  margin: 0 0 1.25rem 0;
+  color: var(--text-title);
+  margin: 0 0 0.9rem 0;
   letter-spacing: -0.01em;
 }
 
 .titulo-secao-dia .data-secundaria {
-  font-size: 0.95rem;
-  font-weight: 400;
-  color: var(--cor-texto-cinza);
-  margin-left: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-left: 0.4rem;
 }
 
 .lista-compromissos-dia {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 
 .item-compromisso-dia {
   background-color: var(--cor-fundo-item);
-  border-radius: 12px;
-  padding: 1rem 1.25rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.3rem;
   position: relative;
-  border-left: 4px solid var(--cor-texto-claro);
-  border-top: 0;
-  border-right: 0;
-  border-bottom: 0;
+  border-left: 4px solid var(--text-light);
 }
 
 .item-compromisso-dia.prova {
@@ -286,9 +352,9 @@
 }
 
 .titulo-compromisso {
-  font-size: 0.95rem;
+  font-size: 0.88rem;
   font-weight: 700;
-  color: var(--cor-texto-escuro);
+  color: var(--text-title);
   margin: 0;
   line-height: 1.35;
 }
@@ -296,18 +362,19 @@
 .meta-compromisso {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
-  font-size: 0.825rem;
-  color: var(--cor-texto-cinza);
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  font-size: 0.76rem;
+  color: var(--text-muted);
 }
 
 .meta-compromisso .hora-item {
-  font-weight: 500;
-  color: #475569;
+  font-weight: 600;
+  color: var(--text-body);
 }
 
 .meta-compromisso .local-item {
-  color: var(--cor-texto-cinza);
+  color: var(--text-muted);
 }
 
 /* ==========================================================================
@@ -315,26 +382,26 @@
    ========================================================================== */
 .card-lateral-calendario {
   position: sticky;
-  top: 1.5rem;
+  top: 84px;
   display: flex;
   flex-direction: column;
-  max-height: calc(100vh - 120px);
+  max-height: calc(100vh - 108px);
 }
 
 .titulo-proximos {
-  font-size: 1.25rem;
+  font-size: 1rem;
   font-weight: 700;
-  color: var(--cor-texto-escuro);
-  margin: 0 0 1.25rem 0;
+  color: var(--text-title);
+  margin: 0 0 0.9rem 0;
   letter-spacing: -0.01em;
 }
 
 .lista-proximos-container {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.65rem;
   overflow-y: auto;
-  padding-right: 0.35rem;
+  padding-right: 0.25rem;
   scrollbar-width: thin;
   scrollbar-color: #cbd5e1 transparent;
 }
@@ -353,19 +420,19 @@
 }
 
 .item-proximo {
+  width: 100%;
   background-color: var(--cor-fundo-item);
-  border-radius: 12px;
-  padding: 1rem 1.25rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  border-left: 4px solid var(--cor-texto-claro);
-  border-top: 0;
-  border-right: 0;
-  border-bottom: 0;
+  gap: 0.2rem;
+  border-left: 4px solid var(--text-light);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
   text-align: left;
+  font: inherit;
 }
 
 .item-proximo:hover {
@@ -386,19 +453,20 @@
 }
 
 .data-proximo {
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--cor-texto-cinza);
-  margin-bottom: 0.15rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 0.1rem;
 }
 
 .vazio-mensagem {
-  padding: 1.5rem;
+  padding: 1.25rem;
   text-align: center;
-  color: var(--cor-texto-cinza);
-  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-size: 0.82rem;
   background-color: var(--cor-fundo-item);
-  border-radius: 12px;
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-md);
 }
 
 /* ==========================================================================
@@ -415,22 +483,20 @@
   }
 
   .lista-proximos-container {
-    max-height: 480px;
+    max-height: 460px;
   }
 }
 
 @media (max-width: 560px) {
   .card-calendario {
-    padding: 1.25rem 1rem;
+    padding: 1rem;
   }
 
   .botao-dia {
-    height: 48px;
+    height: 42px;
   }
 
   .legenda-calendario {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.65rem;
+    gap: 0.4rem;
   }
 }

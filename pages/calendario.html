@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,14 +20,33 @@
   <script src="../assets/js/main.js" defer></script>
   <script src="../assets/js/pages/calendario.js" defer></script>
 </head>
+
 <body>
   <main class="page-content">
 
-    <!-- CABEÇALHO DA PÁGINA -->
-    <header class="cabecalho-pagina-calendario">
-      <h1>Calendário Acadêmico</h1>
-      <p>Semestre 2026/2 — Engenharia de Software</p>
-    </header>
+    <!-- CABEÇALHO PADRÃO DO PORTAL -->
+    <section class="page-header">
+      <div class="header-title-group">
+        <div class="tags-group">
+          <span class="tag-label">PLANEJAMENTO ACADÊMICO</span>
+          <span class="bullet">•</span>
+          <span>SEMESTRE 2026/2</span>
+        </div>
+        <h1>Calendário Acadêmico</h1>
+        <p>Acompanhe provas, prazos de entregas e eventos do 3° ano do EM.</p>
+      </div>
+
+      <div class="acoes-cabecalho">
+        <button
+          type="button"
+          class="botao-cabecalho primario"
+          id="botao-hoje-calendario"
+          onclick="irParaDataReferencia()"
+        >
+          <i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Hoje (18/11)
+        </button>
+      </div>
+    </section>
 
     <!-- LAYOUT DO CALENDÁRIO EM DUAS COLUNAS -->
     <div class="layout-calendario">
@@ -35,17 +55,17 @@
       <div class="coluna-principal-calendario">
 
         <!-- CARD 1: CALENDÁRIO MENSAL -->
-        <section class="card-calendario">
+        <section class="card-calendario" aria-label="Grade mensal do calendário">
           <div class="cabecalho-mes">
             <h2 class="titulo-mes" id="titulo-mes-ano">
               <span id="nome-mes-atual">Novembro</span> <span class="texto-ano" id="ano-atual">2026</span>
             </h2>
             <div class="nav-mes">
               <button type="button" class="botao-nav-mes" aria-label="Mês anterior" onclick="mudarMes(-1)">
-                <i class="fa-solid fa-chevron-left"></i>
+                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
               </button>
               <button type="button" class="botao-nav-mes" aria-label="Próximo mês" onclick="mudarMes(1)">
-                <i class="fa-solid fa-chevron-right"></i>
+                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
               </button>
             </div>
           </div>
@@ -64,16 +84,25 @@
           <!-- GRADE DINÂMICA DE DIAS -->
           <div class="grade-dias" id="grade-calendario"></div>
 
-          <!-- LEGENDA DE CORES -->
-          <ul class="legenda-calendario">
-            <li><span class="ponto-evento prova"></span> Provas</li>
-            <li><span class="ponto-evento atividade"></span> Atividades e entregas</li>
-            <li><span class="ponto-evento evento"></span> Eventos</li>
-          </ul>
+          <!-- LEGENDA E FILTRO RÁPIDO POR TIPO -->
+          <div class="legenda-calendario" role="group" aria-label="Filtrar compromissos por categoria">
+            <button type="button" class="filtro-legenda ativo" data-tipo="todos" onclick="filtrarPorTipoEvento('todos')">
+              Todos
+            </button>
+            <button type="button" class="filtro-legenda" data-tipo="prova" onclick="filtrarPorTipoEvento('prova')">
+              <span class="ponto-evento prova"></span> Provas
+            </button>
+            <button type="button" class="filtro-legenda" data-tipo="atividade" onclick="filtrarPorTipoEvento('atividade')">
+              <span class="ponto-evento atividade"></span> Atividades e entregas
+            </button>
+            <button type="button" class="filtro-legenda" data-tipo="evento" onclick="filtrarPorTipoEvento('evento')">
+              <span class="ponto-evento evento"></span> Eventos
+            </button>
+          </div>
         </section>
 
         <!-- CARD 2: COMPROMISSOS DO DIA SELECIONADO -->
-        <section class="card-calendario">
+        <section class="card-calendario" aria-live="polite">
           <h2 class="titulo-secao-dia">
             Compromissos do dia <span class="data-secundaria" id="texto-data-selecionada">18 de novembro</span>
           </h2>
@@ -94,4 +123,5 @@
 
   </main>
 </body>
+
 </html>
