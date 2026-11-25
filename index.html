@@ -4,18 +4,143 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login | Portal do Aluno</title>
+
+    <!-- Fontes e Ícones FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Estilos do Projeto -->
     <link rel="stylesheet" href="assets/css/global.css">
     <link rel="stylesheet" href="assets/css/pages/login.css">
+
+    <!-- Scripts do Projeto -->
     <script src="assets/js/main.js" defer></script>
     <script src="assets/js/pages/login.js" defer></script>
   </head>
-  <body>
-    <header>
-      <h1>Portal do Aluno</h1>
-    </header>
+  <body class="pagina-de-login">
+    <main class="tela-de-acesso">
+      <!-- Painel institucional à esquerda -->
+      <section class="painel-institucional" aria-label="Apresentação do Portal do Aluno">
+        <div class="camada-de-cor"></div>
+        <div class="conteudo-institucional">
+          <div class="marca-do-portal">
+            <div class="icone-da-marca">
+              <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+            </div>
+            <div>
+              <h1>Portal do Aluno</h1>
+              <span class="subtitulo-marca">Graduação • Residência Tecnológica</span>
+            </div>
+          </div>
 
-    <main>
-      <h2>Login</h2>
+          <div class="texto-institucional">
+            <span class="selo-informativo">
+              <span class="ponto-de-status"></span>
+              Semestre 2026/2 — 3° ano do EM
+            </span>
+            <h2>Sua jornada acadêmica organizada em um só lugar.</h2>
+            <p>
+              Acompanhe horários de aulas, frequência, notas parciais, prazos de entregas e emita
+              atestados digitais autenticados com praticidade.
+            </p>
+          </div>
+
+          <ul class="lista-de-recursos" aria-label="Recursos disponíveis no portal">
+            <li><i class="fa-regular fa-clock" aria-hidden="true"></i> Horários</li>
+            <li><i class="fa-solid fa-chart-simple" aria-hidden="true"></i> Frequência</li>
+            <li><i class="fa-regular fa-clipboard" aria-hidden="true"></i> Notas</li>
+            <li><i class="fa-regular fa-rectangle-list" aria-hidden="true"></i> Atividades</li>
+            <li><i class="fa-regular fa-file-lines" aria-hidden="true"></i> Documentos</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Área do formulário de login à direita -->
+      <section class="area-do-formulario" aria-label="Autenticação do estudante">
+        <div class="cartao-de-login">
+          <header class="cabecalho-do-login">
+            <div class="grupo-de-etiquetas">
+              <span>PORTAL ACADÊMICO</span>
+              <span class="separador">•</span>
+              <span>ACESSO RESTRITO</span>
+            </div>
+            <h2>Entrar no Portal</h2>
+            <p>Informe seu e-mail institucional e senha para acessar o ambiente do aluno.</p>
+          </header>
+
+          <div id="mensagem-de-erro" class="mensagem-de-erro" role="alert" hidden>
+            <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+            <span id="texto-do-erro">Credenciais inválidas.</span>
+          </div>
+
+          <div id="mensagem-informativa" class="mensagem-informativa" role="status" hidden>
+            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+            <span id="texto-informativo"></span>
+          </div>
+
+          <form id="formulario-de-login" novalidate>
+            <div class="grupo-do-campo">
+              <label for="campo-usuario" class="rotulo-do-campo">E-mail</label>
+              <div class="caixa-do-campo">
+                <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                <input
+                  type="email"
+                  id="campo-usuario"
+                  name="email"
+                  placeholder="lucas@email.com"
+                  autocomplete="email"
+                  required
+                >
+              </div>
+            </div>
+
+            <div class="grupo-do-campo">
+              <label for="campo-senha" class="rotulo-do-campo">Senha</label>
+              <div class="caixa-do-campo">
+                <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                <input
+                  type="password"
+                  id="campo-senha"
+                  name="senha"
+                  placeholder="Digite sua senha"
+                  autocomplete="current-password"
+                  required
+                >
+                <button
+                  type="button"
+                  id="botao-mostrar-senha"
+                  class="botao-mostrar-senha"
+                  aria-label="Mostrar senha"
+                >
+                  <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="opcoes-do-login">
+              <label class="opcao-lembrar">
+                <input type="checkbox" id="opcao-lembrar-usuario">
+                <span>Manter conectado</span>
+              </label>
+              <button type="button" id="botao-recuperar-senha" class="link-recuperar-senha">
+                Esqueci minha senha
+              </button>
+            </div>
+
+            <button type="submit" id="botao-entrar" class="botao-entrar">
+              <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
+              <span>Entrar no Portal</span>
+            </button>
+          </form>
+
+          <p class="rodape-do-login">
+            Problemas com seu acesso? Procure a
+            <button type="button" id="botao-ajuda-secretaria" class="link-rodape-login">Secretaria Acadêmica</button>.
+          </p>
+        </div>
+      </section>
     </main>
   </body>
 </html>
